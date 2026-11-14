@@ -1,0 +1,3 @@
+parameter	library	ag_scale	independence_unit	n_unique_sequences	inference_note	n	pearson_r	pearson_p_two_sided	spearman_rho	spearman_p_two_sided
+basal_strength	pooled	aligned	sequence_within_library	301	descriptive pooled correlation; shared sequences are repeated	325	0.6336392305804605		0.7075866861704067	
+basal_strength	pooled	raw	sequence_within_library	301	descriptive pooled correlation; shared sequences are repeated	325	0.6336392305804606		0.7075866861704067	

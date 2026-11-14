@@ -1,0 +1,63 @@
+{
+  "captured": "2026-11-14",
+  "scope": "S1-S4; S5 excluded",
+  "source_base": "workspace root",
+  "files": [
+    {
+      "figure": "S1",
+      "file": "figure_s1/reference/figure_s1.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/figure_s1.png",
+      "bytes": 725757,
+      "sha256": "40d24821ab437c5d3b430bf469fe3ab7919946b0c4fafb4af1f41444401b69c0"
+    },
+    {
+      "figure": "S1",
+      "file": "figure_s1/reference/figure_s1.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/figure_s1.svg",
+      "bytes": 524307,
+      "sha256": "ae6dfcd0b70d559976e64f66cc3df438bdfb12a4c1799413a990b125abd08249"
+    },
+    {
+      "figure": "S2",
+      "file": "figure_s2/reference/figure_s2.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/figure_s2.png",
+      "bytes": 1216748,
+      "sha256": "90d726a591683a3afd97bcf73f24e8f3d577ce60f613a2ae0782096b8a4aa229"
+    },
+    {
+      "figure": "S2",
+      "file": "figure_s2/reference/figure_s2.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/figure_s2.svg",
+      "bytes": 748864,
+      "sha256": "b203dee53480b1052c61fede4e09eb8afd320618b27261581d086bcc6776ae43"
+    },
+    {
+      "figure": "S3",
+      "file": "figure_s3/reference/figure_s3.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_3/figure_s3.png",
+      "bytes": 1546528,
+      "sha256": "4fb2c0448fc86fe07ed95d4ec4a8ecd3db9b842b5f2d0fafdd2e95341055445e"
+    },
+    {
+      "figure": "S3",
+      "file": "figure_s3/reference/figure_s3.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_3/figure_s3.svg",
+      "bytes": 2602572,
+      "sha256": "794252e7bfcf4626cad8dc58b3dc6e9f25fc8e8a711088e358d0221ebeeeef18"
+    },
+    {
+      "figure": "S4",
+      "file": "figure_s4/reference/figure_s4.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4.png",
+      "bytes": 338374,
+      "sha256": "78c57cf637aa80546dabc6dd184974feaed3a703131b67953a1618025c9ae589"
+    },
+    {
+      "figure": "S4",
+      "file": "figure_s4/reference/figure_s4.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4.svg",
+      "bytes": 1097036,
+      "sha256": "5c5394305407a8f3c8c6775d53ce1a645b5c504f3b7ab0cdabb0b7223e57d034"
+    }
+  ]
+}

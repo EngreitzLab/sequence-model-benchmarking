@@ -1,0 +1,342 @@
+# Source map for author-side staging of CRISPRi release artifacts.
+#
+# Used only by workflow/scripts/release/stage_crispri.py. Source paths are
+# relative to `research_root` (config/local.yaml). Staging selects rows,
+# columns and file formats; it never changes a scientific value. Text-table
+# sources are read and written as text, so numbers keep their source
+# representation. Parquet sources are written with shortest round-trip
+# float formatting. Every selection is described in `selection`.
+#
+# Handlers:
+#   copy        byte-identical copy of one file
+#   table       column selection from one or more delimited/parquet sources;
+#               several sources are concatenated after an optional constant
+#               column is added (`add`)
+#   abc_dnase_candidates
+#               rows of the ENCODE-rE2G DNase LOCOCV prediction file that
+#               overlap a K562 CRISPRi element for the same normalized gene
+
+area: crispri
+
+artifacts:
+  crispri_k562_benchmark_v1:
+    kind: observation
+    description: >-
+      K562 CRISPRi enhancer-gene benchmark (EPCrisprBenchmark training set,
+      GRCh38; 10,356 tested links, 471 Regulated). Labels, ValidConnection,
+      distance to TSS and the source annotation columns.
+    files:
+      k562_crispri_benchmark.tsv.gz:
+        handler: copy
+        source: CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz
+        sha256: 9eddfe18f6797ba33db8ba7e75378cc6af6b79cbb83f62d470c6e0cefed79405
+        selection: Byte-identical copy.
+
+  crispri_heldout_benchmark_v1:
+    kind: observation
+    description: >-
+      Held-out CRISPRi benchmark for GM12878, HCT116, Jurkat and WTC11 (K562
+      removed; 2,460 tested links). Includes the frozen direct-effect case
+      weights (direct_vs_indirect_negative).
+    files:
+      heldout_crispri_benchmark.tsv.gz:
+        handler: copy
+        source: sp_analysis/data/CRISPRi/heldout/EPCrisprBenchmark_combined_data.heldout_4_cell_types_noK562.GRCh38.tsv.gz
+        sha256: 4610462e3f341227fcc70c8a59bb3ee3b89813e054582a87fe229ebe68fae090
+        selection: Byte-identical copy.
+
+  alphagenome_crispri_k562_scores_v1:
+    kind: prediction
+    description: >-
+      Pair-level AlphaGenome scores for the K562 CRISPRi links: midpoint and
+      element-centered permutation (track 571, ten 2 kb dinucleotide shuffles,
+      seed 42), dual-window and gene-centered RNA-gradient, and the Task 5
+      fixed-context sweeps used by Supplementary Fig. S1f/h. Includes
+      context, failure and permutation-count fields.
+    files:
+      permutation_midpoint_10perm.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_permutation/scores/scores_midpoint_centered_10perm.tsv
+            sha256: 0e058208588499b9ffdc9602dc8b8ff7604badd80101faaca1e1c82aee7915f2
+        columns: &perm_columns [chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId, name,
+          chr, start, end, TargetGene, TargetGeneEnsemblID, gene_chr, gene_start, gene_end, gene_strand,
+          distance, CellType, track_index, track_strand, track_assay_title, center_strategy, shuffle_mode,
+          permute_width, seed, context_window, mean_lfc, score_oriented, std_lfc, n_permutations,
+          is_within_context, failure_reason]
+        selection: Scorer columns only; merged CRISPRi annotation columns dropped. All rows (10,353).
+      permutation_element_centered_10perm.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_permutation/scores/scores_element_centered.tsv
+            sha256: 4f85d13f37ac61ae30438376dac6af4536f3ca3acb06f4e0007d0cf5430f7865
+        columns: *perm_columns
+        selection: Scorer columns only. All rows.
+      rna_gradient_dual_window_1mb.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_rna_grad/scores/rna_grad_dual_window_v3.tsv
+            sha256: 91082b219c6d64c64c6a80ac57894339419431aff2b48171c5fda33323e1e5c7
+        columns: &grad_columns [chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId, name,
+          chr, start, end, TargetGene, TargetGeneEnsemblID, gene_chr, gene_start, gene_end, gene_strand,
+          distance, CellType, raw_score, normalized_score, mean_abs_gradient, is_within_context, score_window]
+        selection: Scorer columns only. All rows. This file has no failure_reason field.
+      rna_gradient_gene_centered_1mb.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_rna_grad/scores/rna_grad_centered_v3.tsv
+            sha256: 8b096308838155a948d0c565a1af8e4caeb277bdfe39428d18469671943b5bde
+        columns: *grad_columns
+        selection: Scorer columns only. All rows.
+      permutation_fixed_context.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_128kb.tsv
+            sha256: c0ca64f0c7032eceb2e5fc3075f64b243e173fe14ff2a4a5301b5a94cbf98ae4
+            add: {context_bp: "131072"}
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_256kb_40gb_64g.tsv
+            sha256: 7083f64a05ac327e9c828c28e9e71e50c51efc03f104e7c668a049981d4bad92
+            add: {context_bp: "262144"}
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_512kb_80gb_128g.tsv
+            sha256: e8bad34fda4eb1de90d88285337b59c9737242f89643ce1003f177791dc577f0
+            add: {context_bp: "524288"}
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_1mb_80gb_64g.tsv
+            sha256: 35df46d687db788a0b13fefb638d756924ed88b122f7712e554116a87a7ddda6
+            add: {context_bp: "1048576"}
+        columns: [context_bp, chr, start, end, TargetGeneEnsemblID, TargetGene, chrom, chromStart, chromEnd,
+          measuredGeneSymbol, name, track_config, track_indices, center_strategy, shuffle_mode, permute_width,
+          seed, context_window, fixed_context, mean_lfc, score_oriented, std_lfc, n_permutations,
+          is_within_context, failure_reason]
+        selection: >-
+          Four Task 5 fixed-context runs concatenated with a context_bp label.
+          The 1,048,576 bp file is the fixed-context reference used by S1f,
+          not the adaptive mainline scorer. Scorer columns only.
+      rna_gradient_dual_window_short_context.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_128kb__scores.tsv
+            sha256: 0fcf77a098db5b1e57257bff1373c243f52ef76e46eab1eebf2c815d91afd936
+            add: {context_bp: "131072"}
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_256kb__scores.tsv
+            sha256: 5658f77e5e1d7dc4f26cf77fe13d91cdaa27cf59583ddbdf1032ba220f107783
+            add: {context_bp: "262144"}
+          - path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_512kb__scores.tsv
+            sha256: a10492adf4e0657cbc52f130e174b3fdf54c1e12c4e0fcdc7ed8f465d68a484e
+            add: {context_bp: "524288"}
+        columns: [context_bp, chr, start, end, TargetGeneEnsemblID, TargetGene, chrom, chromStart, chromEnd,
+          measuredGeneSymbol, name, context_window, dual_window, dual_window_padding, nan_out_of_context,
+          ontology_curie, raw_score, normalized_score, mean_abs_gradient, is_within_context, score_window,
+          failure_reason]
+        selection: >-
+          Three Task 5 dual-window runs concatenated with a context_bp label.
+          The 1,048,576 bp reference for S1h is rna_gradient_dual_window_1mb.tsv.gz.
+
+  alphagenome_crispri_heldout_scores_v1:
+    kind: prediction
+    description: >-
+      Pair-level AlphaGenome scores for the held-out CRISPRi links:
+      dual-window RNA-gradient (cell-matched RNA-seq tracks) and midpoint
+      permutation with per-track mean log fold changes, from which the
+      analysis selects one unstranded RNA track per cell type.
+    files:
+      rna_gradient_dual_window_1mb.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_benchmarking/inputs/r5_heldout/ag_rna_dual_window_noK562.tsv.gz
+            sha256: dc9d41084c135647b0e93c5959c5c91be3882154997817862dd15cf4e84d6acb
+        columns: [ExperimentCellType, chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId,
+          name, chr, start, end, TargetGene, TargetGeneEnsemblID, gene_strand, CellType, raw_score,
+          normalized_score, mean_abs_gradient, is_within_context, score_window]
+        selection: Scorer columns of the pooled four-cell input used by sp_benchmarking round r5_heldout.
+      permutation_midpoint_10perm_tracks.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_GM12878.tsv
+            sha256: 403c58e94bf0380b10f56cb185dcc1431e0873a7b66df6d893cc9c697443f46a
+          - path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_HCT116.tsv
+            sha256: e083f8fdad35e41ea9e589b0eebf94b1395661fbbf234b13ef9d4e3c33797196
+          - path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_Jurkat.tsv
+            sha256: 932772a03b0d58bb91326f1fff3cfeccc7ab1921b0198cb2e882edcf874b0de6
+          - path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_WTC11.tsv
+            sha256: 2b861a2fb4af16134ac82fb561d6ffd72217e3b6ad4ae035fff597f797f37425
+        columns: [CellType, chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId, name,
+          chr, start, end, TargetGene, TargetGeneEnsemblID, gene_strand, track_mode, track_config,
+          track_indices, center_strategy, shuffle_mode, permute_width, seed, context_window, mean_lfc,
+          score_oriented, std_lfc, n_permutations, is_within_context, failure_reason, track_mean_lfcs]
+        selection: >-
+          Four per-cell custom-track runs concatenated. Per-track means
+          (track_mean_lfcs) are retained as written by the scorer (six
+          decimal places); mean_lfc averages the listed tracks.
+
+  cerberus_crispri_scores_v1:
+    kind: prediction
+    description: >-
+      Pair-level Cerberus RNA-gradient and permutation scores (Task 14 r1,
+      eight checkpoints f0c0-f7c0, 786,432 bp input) for the K562 and
+      held-out (GM12878, HCT116, Jurkat, WTC11) CRISPRi links.
+    files:
+      rna_gradient.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/primary_K562/gradient/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/primary_K562/gradient/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_GM12878/gradient/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_GM12878/gradient/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_HCT116/gradient/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_HCT116/gradient/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_Jurkat/gradient/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_Jurkat/gradient/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_WTC11/gradient/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_WTC11/gradient/complete.json
+        columns: all
+        selection: >-
+          Five cohorts concatenated (primary_K562 and four held-out cells);
+          the unused heldout_K562 run is not staged. Each source checksum
+          matches its complete.json marker.
+      permutation.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/primary_K562/permutation/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/primary_K562/permutation/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_GM12878/permutation/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_GM12878/permutation/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_HCT116/permutation/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_HCT116/permutation/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_Jurkat/permutation/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_Jurkat/permutation/complete.json
+          - path: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_WTC11/permutation/scores.tsv
+            complete_marker: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026/production/heldout_WTC11/permutation/complete.json
+        columns: all
+        selection: Five cohorts concatenated, as for rna_gradient.tsv.gz.
+
+  crispri_comparator_scores_v1:
+    kind: prediction
+    description: >-
+      Pair-level comparator scores: ENCODE-rE2G Extended and DNase (K562
+      LOCOCV), ABC Extended and distance to TSS for K562 from
+      sp_benchmarking round r8_mainline_ag; ENCODE-rE2G DNase, ABC DNase and
+      distance for the held-out cells from round r5_heldout; raw K562 ABC
+      DNase candidate rows for the summed overlap aggregation; and the
+      ENCODE-rE2G Extended LOCOCV CRISPRi prediction table used by S2a.
+    files:
+      k562_comparators.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_benchmarking/results/secondary/r8_mainline_ag/analysis_matrix.parquet
+            sha256: efc212269e5148fc8ea906a73d105dfe1b5ccab97dca5338b254462c12dbae66
+        columns: [chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId, ExperimentCellType,
+          Regulated, ValidConnection, distanceToTSS,
+          score_oriented__rE2G-ext, eligible__rE2G-ext, override_category__rE2G-ext, raw_match_count__rE2G-ext, score_source__rE2G-ext,
+          score_oriented__rE2G-DNase, eligible__rE2G-DNase, override_category__rE2G-DNase, raw_match_count__rE2G-DNase, score_source__rE2G-DNase,
+          score_oriented__ABC, eligible__ABC, override_category__ABC, raw_match_count__ABC, score_source__ABC,
+          score_oriented__baseline-distToTSS, eligible__baseline-distToTSS]
+        selection: >-
+          Comparator columns of the r8 secondary analysis matrix (CRISPR_comparison
+          overlap/aggregation with the shadow-QC Ensembl override table applied
+          upstream). In r8 the column family `ABC` is ABC Extended
+          (DNase x H3K27ac activity, K562 intact Hi-C). AlphaGenome columns are
+          not staged; AlphaGenome scores come from the raw scorer outputs.
+      heldout_comparators.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_benchmarking/results/secondary/r5_heldout/analysis_matrix.parquet
+            sha256: ebba2834ffcfb2706dd71b50374b7cae671e9b6ce38d1f61e2de9ba5376f52f5
+        columns: [ExperimentCellType, chrom, chromStart, chromEnd, measuredGeneSymbol, measuredGeneEnsemblId,
+          Regulated, ValidConnection, distanceToTSS,
+          score_oriented__rE2G-DNase, eligible__rE2G-DNase, override_category__rE2G-DNase, raw_match_count__rE2G-DNase, score_source__rE2G-DNase,
+          score_oriented__ABC, eligible__ABC, override_category__ABC, raw_match_count__ABC, score_source__ABC,
+          score_oriented__baseline-distToTSS]
+        selection: >-
+          Comparator columns of the r5 secondary analysis matrix. In r5 the
+          column family `ABC` is ABC DNase (ABC.Score.Feature of the
+          cell-type ENCODE-rE2G DNase full predictions).
+      k562_abc_dnase_candidates.tsv.gz:
+        handler: abc_dnase_candidates
+        source: ../../Projects/Benchmarking/Revisions/Predictors/ENCODE-rE2G/dhs_only/encode_re2g_K562_LOCOCV_full_predictions.tsv.gz
+        sha256: d54312cce954c2cc422098cb2bd1105a436758259337887f09434ab965bb6bac
+        benchmark: CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz
+        columns: ["#chr", start, end, name, TargetGene, TargetGeneEnsemblID, CellType, ABC.Score.Feature]
+        selection: >-
+          Rows whose chromosome, version-stripped TargetGeneEnsemblID and
+          CellType (K562) match a K562 CRISPRi link and whose half-open
+          interval overlaps that link's element. This is the complete input
+          of the summed ABC DNase aggregation; other rows cannot contribute.
+      k562_re2g_extended_lococv_crispr.tsv.gz:
+        handler: table
+        sources:
+          - path: ../../Projects/Benchmarking/Revisions/Predictors/ENCODE-rE2G/extended/rE2G_LOCOV_crispr_predictions.tsv.gz
+            sha256: 232ff6eef10a8390478e3ed9cba3284bc23f297c5c0fa7a38dc1e4d794a4c075
+        columns: ["#chr", start, end, TargetGene, TargetGeneEnsemblID, CellType, Score]
+        selection: >-
+          Identifier and score columns of the ENCODE-rE2G Extended K562 LOCOCV
+          CRISPRi prediction table read by the S2a analysis. The file is
+          byte-identical to the r8 source additional_models/formatted/Extended/K562/
+          encode_re2g_extended_K562_LOCOCV_crispr_predictions.tsv.gz.
+
+  crispri_k562_feature_table_v1:
+    kind: intermediate
+    description: >-
+      ENCODE-rE2G input features for the 9,710 K562 links with in-context
+      AlphaGenome permutation scores: the eight ENCODE-rE2G DNase features
+      (Fig. 2c) and nine ENCODE-rE2G Extended features (Fig. S2a), as
+      aggregated per CRISPRi link by the Task 9 interpretability analyses.
+    files:
+      dnase_features.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task9_AG_interpretability/distillation_dnaseabc_dedup_v1/cache/cohort_001bb4792ac11c5a.parquet
+            sha256: 085a657179f488a58343577acf80a35341bc881287375c6f12ab059081e2506c
+        columns: [chrom, chromStart, chromEnd, measuredGeneEnsemblId, measuredGeneSymbol, name, Regulated,
+          score_oriented, native__rE2G-DNase, source_eligible__rE2G-DNase,
+          DNASE::distanceToTSS.Feature, DNASE::contactFrequency.Feature, DNASE::ubiquitousExpressedGene.Feature,
+          DNASE::normalizedDNase_prom.Feature, DNASE::numTSSEnhGene.Feature, DNASE::numCandidateEnhGene.Feature,
+          DNASE::sumNearbyEnhancers.Feature, DNASE::ABC.Score.Feature]
+        selection: >-
+          Keys, the eight plotted DNase features and three cross-check columns
+          (AlphaGenome score_oriented, native rE2G DNase score and its source
+          eligibility). The analysis uses scores from the prediction artifacts
+          and verifies them against these columns.
+      extended_features.tsv.gz:
+        handler: table
+        sources:
+          - path: sp_analysis/sp_AlphaGenome/results/task9_AG_interpretability/diff_enrichment/tables/AG_feature_analysis_table.tsv.gz
+            sha256: 0dc6e16ae415b8817d37873fbe4b4e44f49cbe441d82c3ca4bc32488cc53cd0a
+        columns: [chrom, chromStart, chromEnd, measuredGeneEnsemblId, measuredGeneSymbol, name, Regulated,
+          score_oriented, distanceToTSS.Feature, 3DContact.Feature, inTAD.Feature,
+          ubiquitousExpressedGene.Feature, P2PromoterClass.Feature, normalizedDNase_prom.Feature,
+          normalizedEP300_enh.Feature, normalizedDNase_enh.Feature, normalizedH3K27ac_enh.Feature]
+        selection: >-
+          Keys, the nine plotted Extended features and the AlphaGenome
+          score_oriented cross-check column.
+
+# Frozen publication tables copied into figures/<figure>/source_data/ for
+# comparison with regenerated results (stage_crispri.py --source-data).
+# `columns` selects a compact subset; values are copied as text.
+source_data:
+  figures/figure_1/source_data/1b_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1b1/statistics.tsv}
+  figures/figure_1/source_data/1b_cohort_links.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1b1/source_data.tsv, columns: [name, Regulated]}
+  figures/figure_1/source_data/1b1_pvalues.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1b1/pvalues.tsv}
+  figures/figure_1/source_data/1b2_pvalues.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1b2/pvalues.tsv}
+  figures/figure_1/source_data/1c_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1c/statistics.tsv}
+  figures/figure_1/source_data/1c_100kb_1mb_pvalues.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/k562_100kb_1mb_pvalues_20261031/pvalues.tsv}
+  figures/figure_1/source_data/1d_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1d/statistics.tsv}
+  figures/figure_1/source_data/1d_pvalues.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_1/1d/pvalues.tsv}
+  figures/figure_1/source_data/1d_cohort_links.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1c/source_data.tsv, columns: [cell, name, Regulated, weight]}
+  figures/supplementary/figure_s1/source_data/s1c_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1c/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1d_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1d/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1e_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1e/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1f_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1f/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1g_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1g/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1h_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1h/statistics.tsv}
+  figures/supplementary/figure_s1/source_data/s1e_points.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1e/source_data.tsv, columns: [name, x, y]}
+  figures/supplementary/figure_s1/source_data/s1g_points.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1g/source_data.tsv, columns: [name, x, y]}
+  figures/supplementary/figure_s1/source_data/s1f_points.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1f/source_data.tsv, columns: [context_kb, chr, start, end, TargetGeneEnsemblID, x, y]}
+  figures/supplementary/figure_s1/source_data/s1h_points.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_1_cerb/S1h/source_data.tsv, columns: [context_kb, chr, start, end, TargetGeneEnsemblID, x, y]}
+  figures/figure_2/source_data/2b_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_2/2b/statistics.tsv}
+  figures/figure_2/source_data/2c_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_2/2c/statistics.tsv}
+  figures/figure_2/source_data/2c_intervals.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_2/2c/cliffs_delta_intervals.tsv}
+  figures/figure_2/source_data/2c_pvalues.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_2/2c/pvalues.tsv}
+  figures/figure_2/source_data/2c_classification.tsv: {source: sp_analysis/sp_AlphaGenome/figures/figure_2/2c/classification_statistics.tsv}
+  figures/supplementary/figure_s2/source_data/s2a_statistics.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2a/statistics.tsv}
+  figures/supplementary/figure_s2/source_data/s2a_intervals.tsv: {source: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2a/cliffs_delta_intervals.tsv}
+  figures/supplementary/figure_s2/source_data/s2a_classification.tsv: {source: sp_analysis/sp_AlphaGenome/figures/_shared/analyses/k562_ag_re2g_call_feature_distributions_v1/classification_statistics.tsv}

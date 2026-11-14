@@ -1,0 +1,2 @@
+panel	comparison	x_method	y_method	n	spearman_r	pearson_r	slope	intercept
+g	r4_grad_singlevsdual	RNA-Grad-Single	RNA-Grad-Dual	6653	0.9793968161971318	0.986493613352165	1.1115227321209766	0.2535244229564073

@@ -1,0 +1,75 @@
+# CTCF-architecture analyses (Figure 2j-n, Supplementary Figure 4).
+# See docs/benchmarks/ctcf.md for definitions and provenance.
+
+artifacts:
+  car2_observed: ctcf_car2_observed_v1
+  car2_alphagenome: ctcf_car2_alphagenome_v1
+  human_alphagenome: ctcf_human_alphagenome_v1
+  simulation: ctcf_cohesin_simulation_v1
+
+architectures:
+  order: ["I", "P+I", "E+I", "P+E+I", "baseline", "P", "E", "P+E"]
+  numbers: ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)"]
+  baseline: baseline
+
+car2:
+  assembly: mm10
+  conditions: [I58, P_I58, E_I58, P_E_I58, deltaCE1, P, E, P_E]
+  baseline_condition: deltaCE1
+  rna: {head: rna_seq, track_index: 26, region: Car2_exon_union, resolution_bp: 1,
+        normalization: "condition sum / deltaCE1 sum"}
+  observed: {source: "Foldes et al. 2026 Fig. 5B, untreated", normalization: "digitized value / deltaCE1 bar"}
+  contact: {head: contact_maps, track_index: 3, regions: [CE2, Car2_TSS_1kb], bin_bp: 2048,
+            readout: "exp(mean log enrichment - deltaCE1 mean log enrichment)"}
+  chip: {head: chip_tf, track_index: 96, resolution_bp: 128, alignment_allele: P_E_I58,
+         contrast: "condition minus deltaCE1"}
+
+human:
+  assembly: hg38
+  loci: [ccnd2, decr1, ppp1r14c, rab31, st3gal5, syngr1, syt10, tfrc, tpd52l1, trim24]
+  backgrounds:
+    Native: {baseline_condition: native}
+    Scrubbed: {baseline_condition: clean_base}
+  rna:
+    tracks_by_strand: {"+": 119, "-": 390}
+    region: target_promoter_exon_union
+    promoter_tss_tolerance_bp: 500
+    normalization: "within locus and background: condition sum / no-cassette sum, no pseudocount"
+    summary: "arithmetic mean across 10 loci; SEM = sample SD / sqrt(10)"
+  contact:
+    track_index: 2
+    proxy_for: K562
+    bin_bp: 2048
+    enhancer_regions: "target_enhancer_domain, else target_enhancer_E*"
+    promoter_region: target_promoter_1kb
+    pixel_rule: "every bin overlapped by either interval: [start // 2048, ceil(end / 2048))"
+    log_base: natural_log_inferred
+    log_base_verified: false
+    reinterpretation_affected_panels: [2l, S4b]
+    readout_2n: "mean log enrichment minus matched no-cassette mean (model units)"
+    readout_s4b: "exp of that difference (natural log inferred)"
+    summary: "arithmetic mean of per-locus differences; SEM = sample SD / sqrt(10)"
+  figure_2_background: Native
+
+simulation:
+  bootstrap_draws: 5000
+  bootstrap_seed: 20261105
+  interval: [0.025, 0.975]
+  selected:
+    capture_probability: 0.90
+    processivity_bp: 110000
+    threshold_bp: 10000
+    alpha: 0.20
+    geometry_family: construct
+    lattice_bp: 500
+
+display:
+  figure_2_car2_axis: "identity through 1, sixfold compression above 1"
+  s4b_axis: "identity through 2, eightfold compression to 10, fortyfold above 10"
+  s4b_xlim: [-0.03, 35]
+  figure_2m_xlim: [-0.03, 1.8424769527778448]
+  figure_2m_ticks: [0.0, 0.5, 1.0, 1.5]
+  figure_2n_xlim: [-1.05, 1.4963782614469527]
+  figure_2n_ticks: [-0.8, 0.0, 0.8]
+  car2_chip_xlim_kb: [-50, 200]
+  car2_chip_ylim: [-1000, 4000]

@@ -1,0 +1,2 @@
+assay	model	n	pearson_r	spearman_rho	rmse	n_outside_display
+ag	equal_compatibility	5592	0.9366580568520458	0.9364032723093456	0.7559063594256221	274

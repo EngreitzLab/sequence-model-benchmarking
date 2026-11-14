@@ -1,0 +1,5 @@
+dataset_id	description	experimental_context	species	assembly	artifact_ids	citation
+k562_regional_ablations	AlphaGenome permutation scores on native and exon-protected regional reference ablations of CRISPRi-tested K562 pairs	K562 CRISPRi benchmark (ENCODE EPCrisprBenchmark training set)	human	GRCh38	ablations_regional_k562_v1	UNRESOLVED
+k562_feature_ablations	AlphaGenome permutation scores on feature-specific actual and translated-control ablations	K562 CRISPRi benchmark	human	GRCh38	ablations_feature_k562_v1	UNRESOLVED
+k562_composition_controls	AlphaGenome permutation scores on internal composition-control backgrounds	K562 CRISPRi benchmark	human	GRCh38	ablations_composition_k562_v1	UNRESOLVED
+k562_ablation_inference_designs	Exact scorer pair order, reference masks and compact perturbation recipes for regional, feature and composition controls	K562 CRISPRi benchmark	human	GRCh38	ablations_inference_designs_v1	UNRESOLVED

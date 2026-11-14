@@ -1,0 +1,65 @@
+[
+  {
+    "file": "figures/figure_2/source_data/2k_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2k/plot_data.tsv",
+    "source_sha256": "6db0798dbe4a932ca0f7db12339edec1e22da04244f08d8dc27a3589d120c255",
+    "sha256": "9c801439dd4f02e8f26dc7dce4b01afa1850a6ee7e22469c7cdd399125126053",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/figure_2/source_data/2l_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2l/source_data.tsv",
+    "source_sha256": "06c4f12428abbef4dd5e797fa74eb5e9cec3f90049a01c282e4d770df49f20a2",
+    "sha256": "60d6482d75c9bc808a4ff49d56897f9562240126bf05cde3c3f2ddde71ff68f3",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/figure_2/source_data/2m_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2m/statistics.tsv",
+    "source_sha256": "8907c16f6cb713fd0758cb002c1a4df12c86dd6b8de8d3d262754074cbf9c3e0",
+    "sha256": "4a5ca68865786c0d6127ece7571d81e3ce362b9a6f7e4aa2f4c5b1d21ab23216",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/figure_2/source_data/2n_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2n/statistics.tsv",
+    "source_sha256": "ba71a376a1802e1aebc69549b6481e8ea87c4f0ed1dad8deb448bb9b8e0555d0",
+    "sha256": "3f0147dd2c614ec715512a0df9ae6fd340ef72507b76d4438b62c832c519c183",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/supplementary/figure_s4/source_data/s4b_rna_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/S4a/source_data.tsv",
+    "source_sha256": "07f923c672bae7f7210a0438cf53a329fcf53985a3bc89eae1b667128737f19f",
+    "sha256": "12ec31ae8406df1d5ddc9c7ce7aa7c72db10fe3c8980c5760b9ee354ba8d6765",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/supplementary/figure_s4/source_data/s4b_contact_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_contact_source_data.tsv",
+    "source_sha256": "52800b6f0a957035a972b6436af03158f4b529d024c2cb0c2b68d2293e6ef358",
+    "sha256": "f71e3e698f387f2505e7572f992760a37e3b4e2796a03d1f8808261a57ca0136",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/supplementary/figure_s4/source_data/s4b_simulation_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/analysis/simulation_predictions.tsv",
+    "source_sha256": "aeb1690fd9ad26aa64d62512e1034a38ec34f374c3be626c45547b00f1add5a2",
+    "sha256": "0beede2d5c8e8c4c85d3db54ffa235d84afb9b0b5543e23461580ce53845141e",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/supplementary/figure_s4/source_data/s4a_summary_reference.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_summary.tsv",
+    "source_sha256": "00896c0b3d6c0b079e6901671d80c938f0337b84cd8bc9605b238c7fe35b1ef3",
+    "sha256": "170061394d319d9268d7edd3b878ec68b34449ae97e4835bcecac9ecd3bb8741",
+    "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
+  },
+  {
+    "file": "figures/supplementary/figure_s4/source_data/s4a_profiles_reference.npz",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_source_data.npz",
+    "source_sha256": "12da75e642c8ccb69773387d1accc3806ced02571339f4357cc6259684e8a252",
+    "sha256": "04c519b46148a9ae4bac77b1f13901fdd07b9d469d28bce931579b45119388f6",
+    "selection": "Selected named arrays; values and dtypes unchanged"
+  }
+]

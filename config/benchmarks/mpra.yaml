@@ -1,0 +1,115 @@
+# MPRA promoter-responsiveness benchmark (Figure 2e-i, Supplementary Figure S3).
+# Definitions follow sp_AlphaGenome/figures/_shared/analysis_configs/
+# upstream_mpra_parameters_logmeans_v2.json and the S3 analysis records.
+
+artifacts:
+  observations: mpra_reporter_observations_v1
+  constructs: mpra_reporter_constructs_v1
+  reporter_predictions: mpra_reporter_alphagenome_v1
+  ingenome_predictions: mpra_ingenome_alphagenome_v1
+  annotations: mpra_promoter_annotations_v1
+
+reporter:
+  track: {head: rna_seq, track_index: 571}
+  construct_condition: full_construct
+  region: reporter_exon_union_with_barcode
+  construct_length_bp: 16384
+  epsilon: 1.0e-6                 # log2(raw exon sum + epsilon); no other pseudocount
+  # Pair filters, applied in this order; the first matching reason is recorded.
+  exclusions:
+    missing_source_parameters: "presp or basal missing"
+    seq14780: "enhancer_id contains seq14780 (case-insensitive)"
+    gabpa: "enhancer_id contains gabpa (case-insensitive)"
+    barcode_count_below_10: "BC_count < 10"
+  minimum_barcode_count: 10
+  # Alignment: match mean and sample SD of log2 predictions to measured
+  # median_log2p1_bc_score, pooled across both libraries on the retained pairs.
+  alignment_cohort: retained_pairs_both_libraries
+  negative_enhancers: [seq5999, noTFBS, CTCF]   # exact enhancer IDs
+  minimum_promoters_per_enhancer: 15
+  minimum_enhancers_per_promoter_fit: 4
+  expected:
+    retained_pairs: 10405
+    kept_counts:
+      203Ex78P: {pairs: 5725, promoters: 39, enhancers: 181}
+      30Ex500P: {pairs: 4680, promoters: 290, enhancers: 18}
+    enhancer_estimates: 186
+    promoter_estimates: 325
+    expression_records: 17067
+
+residuals:
+  model: "responsiveness ~ intercept + own log2 basal strength"
+  fit_groups: [assay, library]
+  standardize: false
+
+reconstructions:
+  library: 203Ex78P
+  expected_pairs: 5592
+  display_limits: [-5.8, 4.4]
+  models:
+    equal_compatibility: "log2 Expr = b + a"
+    responsiveness_model: "log2 Expr = b + R * a"
+    inverse_basal: "log2 Expr = b - b * a   (Expr = P_basal * E_act ** (-log2 P_basal))"
+
+ingenome:
+  epsilon: 1.0e-6
+  replicates: 3
+  # Calibration cohort: reporter-eligible pairs (parameter_eligible_prior) without
+  # construction or primary exclusion and with scored predictions.
+  expected:
+    calibration_pairs: 7151
+    calibration_pairs_by_library: {203Ex78P: 4663, 30Ex500P: 2488}
+    expression_records: 12122
+    enhancer_estimates: 145
+    responsiveness_estimates: 321
+    host_basal_values: 3419
+    hosts: 42
+    host_basal_missing_reference: 1312
+    mean_basal_estimates: 325
+    mean_basal_promoters: 301
+    mean_basal_missing_reference: 38
+  minimum_promoters_per_enhancer: 15
+  minimum_enhancers_per_promoter_fit: 4
+
+gene_class:
+  feature_column: ubiquitousExpressedGene.Feature
+  classes: {housekeeping: 1, non_housekeeping: 0}
+  expected_estimates_per_assay: 165
+  expected_class_counts: {housekeeping: 77, non_housekeeping: 88}
+
+motifs:
+  families: [TATA, ETS, YY1]      # single-family estimates only
+  expected: {mpra: 178, ag_mpra: 178, ag_endogenous: 175}
+
+highlights:
+  promoters:   # Figure 2g/h and S3k/l/n
+    chr8:128748255-128748519-promoter: MYC
+    chr19:54704497-54704761-promoter: RPS9
+    chr19:49457907-49458171-promoter: BAX
+    chr11:5275990-5276254-promoter: HBG2
+  formula_promoters:   # Figure 2e/i and S3d-i; the MYC fragment differs from the one above
+    BAX: chr19:49457907-49458171-promoter
+    FTH1: chr11:61734996-61735260-promoter
+    GTSF1: "9443"
+    HBG2: chr11:5275990-5276254-promoter
+    MYC: chr8:128748335-128748599-promoter
+    RPS9: chr19:54704497-54704761-promoter
+  enhancer_series:
+    mpra_negative_enhancers: [seq5999, noTFBS, CTCF]
+    mpra_globin_enhancers: [chr11:5226079-5226343-enhancer, chr11:5305882-5306146-enhancer,
+      chr11:5297085-5297349-enhancer, chr11:5312584-5312848-enhancer, chr11:5309362-5309626-enhancer,
+      chr11:5312484-5312748-enhancer, chr11:5301835-5302099-enhancer]
+    mpra_myc_negative: [chr8:129189014-129189278-enhancer, chr8:129188814-129189078-enhancer,
+      chr8:129189414-129189678-enhancer, chr8:129189314-129189578-enhancer,
+      chr8:129189114-129189378-enhancer]
+    mpra_myc_enhancers: [chr8:129057283-129057547-enhancer, chr8:128911540-128911804-enhancer,
+      chr8:130705191-130705455-enhancer, chr8:129057153-129057417-enhancer,
+      chr8:130595135-130595399-enhancer, chr8:130701686-130701950-enhancer,
+      chr8:130595623-130595887-enhancer, chr8:129061161-129061425-enhancer,
+      chr8:128911058-128911322-enhancer, chr8:130595293-130595557-enhancer,
+      chr8:130705004-130705268-enhancer, chr8:129061430-129061694-enhancer,
+      chr8:128972679-128972943-enhancer, chr8:130704567-130704831-enhancer,
+      chr8:130594382-130594646-enhancer, chr8:128911658-128911922-enhancer,
+      chr8:130595809-130596073-enhancer, chr8:128910674-128910938-enhancer,
+      chr8:128972566-128972830-enhancer, chr8:129060711-129060975-enhancer,
+      chr8:128972446-128972710-enhancer, chr8:128973195-128973459-enhancer]

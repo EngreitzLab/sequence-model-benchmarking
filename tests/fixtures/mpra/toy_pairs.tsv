@@ -1,0 +1,7 @@
+library	enhancer_id	promoter_id	log2_expression
+L1	CTCF	P1	0
+L1	E1	P1	1
+L1	E2	P1	2
+L1	CTCF	P2	-2
+L1	E1	P2	1
+L1	E2	P2	4

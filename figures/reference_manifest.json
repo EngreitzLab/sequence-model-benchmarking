@@ -1,0 +1,35 @@
+{
+  "captured": "2026-11-14",
+  "scope": "Figures 1 and 2",
+  "source_base": "workspace root",
+  "files": [
+    {
+      "figure": "1",
+      "file": "figure_1/reference/figure_1.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/figure_1/figure_1.png",
+      "bytes": 753129,
+      "sha256": "b8ce37779773bda90b2600147dc0a31b113ea13f2d7f41f891227dfe73d1c3c4"
+    },
+    {
+      "figure": "1",
+      "file": "figure_1/reference/figure_1.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/figure_1/figure_1.svg",
+      "bytes": 3392574,
+      "sha256": "cdeb7e8daadb1b3703b22e96ab8b9308e9b032bdf6b6910b0485589f66976472"
+    },
+    {
+      "figure": "2",
+      "file": "figure_2/reference/figure_2.png",
+      "source": "sp_analysis/sp_AlphaGenome/figures/figure_2/figure_2.png",
+      "bytes": 841085,
+      "sha256": "c6cc1f5a812fbd29c8c41c6717dd6e5273da9d4f2cc5ef40a5fdaf5b5306c6fa"
+    },
+    {
+      "figure": "2",
+      "file": "figure_2/reference/figure_2.svg",
+      "source": "sp_analysis/sp_AlphaGenome/figures/figure_2/figure_2.svg",
+      "bytes": 676722,
+      "sha256": "82b5f5f7d4608c89e62d48ea0fe8dfe01fac6ef84da1ade13db68112e50c7f53"
+    }
+  ]
+}

@@ -1,0 +1,786 @@
+{
+  "ENCSR673UKZ": {
+    "accession": "ENCSR673UKZ",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens WTC11",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR673UKZ/",
+    "libraries": [
+      {
+        "accession": "ENCLB366GPZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB122OCH",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB979NPE",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 3,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEP": {
+    "accession": "ENCSR000AEP",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEP/",
+    "libraries": [
+      {
+        "accession": "ENCLB061ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB062ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR151NGC": {
+    "accession": "ENCSR151NGC",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR151NGC/",
+    "libraries": [
+      {
+        "accession": "ENCLB994RBL",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEQ": {
+    "accession": "ENCSR000AEQ",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEQ/",
+    "libraries": [
+      {
+        "accession": "ENCLB063ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB064ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEE": {
+    "accession": "ENCSR000AEE",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEE/",
+    "libraries": [
+      {
+        "accession": "ENCLB040ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB039ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR297UBP": {
+    "accession": "ENCSR297UBP",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR297UBP/",
+    "libraries": [
+      {
+        "accession": "ENCLB732DFW",
+        "strand_specificity": "forward",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB529ELW",
+        "strand_specificity": "forward",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEC": {
+    "accession": "ENCSR000AEC",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEC/",
+    "libraries": [
+      {
+        "accession": "ENCLB036ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB035ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR450EXF": {
+    "accession": "ENCSR450EXF",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens WTC11",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR450EXF/",
+    "libraries": [
+      {
+        "accession": "ENCLB480EGW",
+        "strand_specificity": "reverse",
+        "biological_replicate": 3,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB045XLK",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB872CWU",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR820PHH": {
+    "accession": "ENCSR820PHH",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR820PHH/",
+    "libraries": [
+      {
+        "accession": "ENCLB750VUP",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB883QSZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEO": {
+    "accession": "ENCSR000AEO",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEO/",
+    "libraries": [
+      {
+        "accession": "ENCLB059ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB060ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR889TRN": {
+    "accession": "ENCSR889TRN",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR889TRN/",
+    "libraries": [
+      {
+        "accession": "ENCLB360EJW",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB855HEY",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR885DVH": {
+    "accession": "ENCSR885DVH",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR885DVH/",
+    "libraries": [
+      {
+        "accession": "ENCLB728XIS",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB381UET",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000EYN": {
+    "accession": "ENCSR000EYN",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000EYN/",
+    "libraries": [
+      {
+        "accession": "ENCLB700LMU",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB150CGC",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEN": {
+    "accession": "ENCSR000AEN",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEN/",
+    "libraries": [
+      {
+        "accession": "ENCLB057ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB058ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR792OIJ": {
+    "accession": "ENCSR792OIJ",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR792OIJ/",
+    "libraries": [
+      {
+        "accession": "ENCLB113NQK",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB900ASP",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEM": {
+    "accession": "ENCSR000AEM",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEM/",
+    "libraries": [
+      {
+        "accession": "ENCLB055ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB056ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000CPH": {
+    "accession": "ENCSR000CPH",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000CPH/",
+    "libraries": [
+      {
+        "accession": "ENCLB555ALR",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB555AKN",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR615EEK": {
+    "accession": "ENCSR615EEK",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR615EEK/",
+    "libraries": [
+      {
+        "accession": "ENCLB067SQT",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR077AZT": {
+    "accession": "ENCSR077AZT",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR077AZT/",
+    "libraries": [
+      {
+        "accession": "ENCLB858EYY",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000EYO": {
+    "accession": "ENCSR000EYO",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000EYO/",
+    "libraries": [
+      {
+        "accession": "ENCLB912OTZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB296STQ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEF": {
+    "accession": "ENCSR000AEF",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEF/",
+    "libraries": [
+      {
+        "accession": "ENCLB042ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB041ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000COQ": {
+    "accession": "ENCSR000COQ",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000COQ/",
+    "libraries": [
+      {
+        "accession": "ENCLB555AQG",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB555AQH",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR109IQO": {
+    "accession": "ENCSR109IQO",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR109IQO/",
+    "libraries": [
+      {
+        "accession": "ENCLB374EGQ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB822JYE",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000BXX": {
+    "accession": "ENCSR000BXX",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens Jurkat, Clone E6-1",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000BXX/",
+    "libraries": [
+      {
+        "accession": "ENCLB675DTP",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB438QWV",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEL": {
+    "accession": "ENCSR000AEL",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEL/",
+    "libraries": [
+      {
+        "accession": "ENCLB054ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB053ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEG": {
+    "accession": "ENCSR000AEG",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEG/",
+    "libraries": [
+      {
+        "accession": "ENCLB044ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB043ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR698RPL": {
+    "accession": "ENCSR698RPL",
+    "assay_title": "total RNA-seq",
+    "biosample_summary": "Homo sapiens HCT116",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR698RPL/",
+    "libraries": [
+      {
+        "accession": "ENCLB041DJG",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000CWM": {
+    "accession": "ENCSR000CWM",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens HCT116",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000CWM/",
+    "libraries": [
+      {
+        "accession": "ENCLB308ZDI",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB330KCB",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR637VLS": {
+    "accession": "ENCSR637VLS",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens K562",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR637VLS/",
+    "libraries": [
+      {
+        "accession": "ENCLB866SQE",
+        "strand_specificity": "forward",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB424IFK",
+        "strand_specificity": "forward",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AED": {
+    "accession": "ENCSR000AED",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AED/",
+    "libraries": [
+      {
+        "accession": "ENCLB037ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB038ZZZ",
+        "strand_specificity": "reverse",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR843RJV": {
+    "accession": "ENCSR843RJV",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR843RJV/",
+    "libraries": [
+      {
+        "accession": "ENCLB919DEB",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB518OAU",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  },
+  "ENCSR000AEH": {
+    "accession": "ENCSR000AEH",
+    "assay_title": "polyA plus RNA-seq",
+    "biosample_summary": "Homo sapiens GM12878",
+    "status": "released",
+    "source_url": "https://www.encodeproject.org/experiments/ENCSR000AEH/",
+    "libraries": [
+      {
+        "accession": "ENCLB046ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 2,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      },
+      {
+        "accession": "ENCLB045ZZZ",
+        "strand_specificity": "unstranded",
+        "biological_replicate": 1,
+        "fraction": null,
+        "treatments": [],
+        "modifications": []
+      }
+    ]
+  }
+}

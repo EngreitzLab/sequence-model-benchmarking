@@ -1,0 +1,3 @@
+dataset_id	description	experimental_context	species	assembly	artifact_ids	citation
+variant_effects_ppif	222 distinct PPIF promoter/enhancer edits;219 TableS3+3 IGVF	THP-1	human	GRCh38	sequence_edits_observations_v1;sequence_edits_predictions_v1;sequence_edits_profile_crops_v1	Variant-EFFECTS;mmc4.xlsx TableS3;IGVFFI4333XLOF;IGVFFI2440ESUS;IGVFFI4057VSBO
+swap_seq_ppif	109 edits;464 designed cassettes;452 retained weighted constructs	THP-1	human	GRCh38	sequence_edits_observations_v1;sequence_edits_predictions_v1;sequence_edits_profile_crops_v1	SWAP-seq;media-3.xlsx;media-4.xlsx;media-8.xlsx

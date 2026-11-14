@@ -1,0 +1,47 @@
+# Author-side source map for workflow/scripts/release/stage_mpra.py.
+# Paths are relative to research_root (config/local.yaml). Staging selects
+# rows, columns and formats only; it never changes scientific values.
+
+reporter_run: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10
+ingenome_run: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2
+
+sources:
+  # Experimental observations (Tan et al. 2026 upstream ExP MPRA).
+  expression_203Ex78P: sp_analysis/data/promoter_responsiveness/processed_expression_203Ex78P.tsv
+  expression_30Ex500P: sp_analysis/data/promoter_responsiveness/processed_expression_30Ex500P.tsv
+  responsiveness_source: sp_analysis/data/promoter_responsiveness/260404_combined_promoter_responsiveness.tsv
+  # Reporter scorer outputs (2026-11-10 exact-sequence correction).
+  reporter_pair_manifest: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/pair_manifest_chromatin.tsv
+  reporter_construct_manifest: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/construct_manifest_chromatin.tsv
+  reporter_scores: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/scores_chromatin.parquet
+  reporter_run_metadata: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/scores_chromatin.parquet.run.json
+  reporter_track_report: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/track_report_chromatin.tsv
+  reporter_score_validation: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/score_validation.json
+  reporter_environment: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/inputs/environment.json
+  reporter_scorer_snapshot: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/upstream_mpra_sequence_corrected_2026-11-10/inputs/score_mpra_constructs.py
+  construct_template: sp_analysis/data/promoter_responsiveness/full-integrated-upstream-exp-mpra-construct.gb
+  enhancer_sequences: sp_analysis/data/promoter_responsiveness/enhancer_sequences_verified.tsv
+  sequence_changes: sp_analysis/sp_AlphaGenome/config/mpra_sequence_correction_2026-11-10/sequence_changes.tsv
+  # In-genome (end_cont_presp2) build and scores.
+  ingenome_pair_inventory: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/pair_inventory.tsv
+  ingenome_pair_to_sequence: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/pair_to_sequence.tsv
+  ingenome_sequence_manifest: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/sequence_manifest.tsv
+  ingenome_host_manifest: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/host_manifest.tsv
+  ingenome_shuffle_blocks: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/shuffle_blocks.tsv
+  ingenome_build_report: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/build_report.json
+  ingenome_reused_scores: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/build/reused_scores.tsv
+  ingenome_scores_0: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/production/scores_00.parquet
+  ingenome_scores_1: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/production/scores_01.parquet
+  ingenome_scores_2: sp_analysis/sp_AlphaGenome/results/task6_p_response_2026-05-26/end_cont_presp2/production/scores_02.parquet
+  # Promoter annotations.
+  motif_annotations: sp_analysis/sp_AlphaGenome/figures/_shared/analyses/mpra_promoter_motifs_procapnet_v1/promoter_annotations.tsv
+  motif_instances: sp_analysis/sp_AlphaGenome/figures/_shared/analyses/mpra_promoter_motifs_procapnet_v1/motif_instances.tsv
+  motif_reference_checks: sp_analysis/sp_AlphaGenome/figures/_shared/analyses/mpra_promoter_motifs_procapnet_v1/reference_sequence_checks.tsv
+  motif_manifest: sp_analysis/sp_AlphaGenome/figures/_shared/analyses/mpra_promoter_motifs_procapnet_v1/manifest.json
+  # ENCODE-rE2G K562 feature table (lab Projects tree, sibling of research_root).
+  gene_features: ../../Projects/Benchmarking/Revisions/Predictors/ENCODE-rE2G/extended/rE2G_LOCOV_crispr_predictions.tsv.gz
+
+# Reporter predictions retained: RNA track 571, every construct condition and region.
+reporter_track: {head: rna_seq, track_index: 571}
+# Gene-class labels: K562 rows of this flag.
+gene_class: {cell_type: K562, feature_column: ubiquitousExpressedGene.Feature}

@@ -1,0 +1,67 @@
+# Paper companion workflow.
+#
+#   snakemake -s workflow/Snakefile -c1 example            # small runnable example
+#   snakemake -s workflow/Snakefile -c1 paper_statistics   # statistics from released predictions
+#   snakemake -s workflow/Snakefile -c1 paper_figures      # panels and figures from those statistics
+#
+# None of these targets launches model inference. Inference targets are
+# named inference_* and must be requested explicitly.
+
+import sys
+import os
+from pathlib import Path
+
+REPO = Path(workflow.basedir).parent.resolve()
+sys.path.insert(0, str(REPO / "workflow" / "scripts"))
+from common import config as smb_config  # noqa: E402
+
+CFG = smb_config.load()
+DATA = Path(CFG["data_dir"])
+RESULTS = Path(CFG["results_dir"])
+SCRIPTS = REPO / "workflow" / "scripts"
+FIGURES = REPO / "figures"
+PY = CFG["software"]["python"]
+RSCRIPT = CFG["software"]["rscript"]
+R_LIBS = CFG["software"].get("r_libs") or ""
+if CFG["software"].get("extra_pythonpath"):
+    os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, [
+        str(smb_config.resolve(CFG["software"]["extra_pythonpath"])), os.environ.get("PYTHONPATH")
+    ]))
+
+
+def artifact(artifact_id, filename):
+    """Path of a released artifact file (see resources/manifest.tsv)."""
+    return str(smb_config.artifact_path(CFG, artifact_id, filename))
+
+
+# Each rules file appends its final outputs to these lists.
+EXAMPLE = []
+PAPER_STATISTICS = []
+PAPER_FIGURES = []
+ANALYSIS_AREAS = {"crispri", "sequence_edits", "ablations", "mpra", "ctcf"}
+ENABLED_ANALYSES = set(CFG.get("analyses", ANALYSIS_AREAS))
+if ENABLED_ANALYSES - ANALYSIS_AREAS:
+    raise ValueError(f"Unknown analyses: {sorted(ENABLED_ANALYSES - ANALYSIS_AREAS)}")
+
+for rules_file in sorted((REPO / "workflow" / "rules").glob("*.smk")):
+    statistics_start, figures_start = len(PAPER_STATISTICS), len(PAPER_FIGURES)
+    include: str(rules_file)
+    if rules_file.stem in ANALYSIS_AREAS and rules_file.stem not in ENABLED_ANALYSES:
+        del PAPER_STATISTICS[statistics_start:]
+        del PAPER_FIGURES[figures_start:]
+
+
+rule example:
+    default_target: True
+    input:
+        EXAMPLE,
+
+
+rule paper_statistics:
+    input:
+        PAPER_STATISTICS,
+
+
+rule paper_figures:
+    input:
+        PAPER_FIGURES,

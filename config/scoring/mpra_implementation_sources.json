@@ -1,0 +1,37 @@
+{
+  "scoring/score_explicit_sequences.py": {
+    "sha256": "36847fa70a64180cc0e642a6f429aba5764f8b2a4bce15ec2ea914ab7a4f196e",
+    "changes": [
+      "model path is required",
+      "imports point to repository scoring helpers",
+      "relative FASTA paths resolve at manifest",
+      "manifest sequence hashes checked",
+      "optional exact track metadata checks",
+      "common.provenance added"
+    ]
+  },
+  "scoring/common/explicit_sequences.py": {
+    "sha256": "053f4352ffc680275a94e97e423a6e61099fd64a55164580a21956e5bd97c5fa",
+    "changes": [
+      "no scientific changes"
+    ]
+  },
+  "prep/build_end_cont_presp2.py": {
+    "sha256": "b40667c4de53fcd6b42b630b640e17ee79eb0a7e6e532fd368b63e3b3866f732",
+    "changes": [
+      "Eulerian shuffle and seed derivation ported",
+      "host/donor geometry rebuilt from released design",
+      "full DNA and available readout intervals checked against archived hashes",
+      "all historical reused sequences rebuilt for rescoring",
+      "32 FASTA shards rather than three"
+    ]
+  },
+  "scoring/score_mpra_constructs.py": {
+    "sha256": "a408f2030958f01898a3c88e439565d218058f3038702280593272e0f0a0cc23",
+    "changes": [
+      "full-construct assembly, model placement and exon-union formulas ported",
+      "exact released inserts/template/flanks replace source-workspace joins",
+      "unused shuffled-insert controls omitted"
+    ]
+  }
+}

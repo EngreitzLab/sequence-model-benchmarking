@@ -1,0 +1,199 @@
+{
+  "captured": "2026-11-14",
+  "manuscript": {
+    "source": "papers/simon/AG_benchmarking_versions/AG_Benchmarking_Outline_v17.docx",
+    "sha256": "f854bad2fc39dab3772c9c0ee0f78a774d09a6398d1de9244f7b62692b020934"
+  },
+  "source_base": "workspace root",
+  "tables": [
+    {
+      "table": "S1",
+      "rows": 78,
+      "columns": 7,
+      "manuscript_status": "listed in v17",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.tsv",
+          "sha256": "7f3df68ad91aef6be937d76cfae149289c0ec00d26c56659a4f8cffd780067ed"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.xlsx",
+          "sha256": "46b6475486a32e7de49b1325491e12ecc19ed85b1c1d8eb0ae57cfa4e6dc7972"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S1_software.tsv",
+          "bytes": 21191,
+          "sha256": "bd0a9f081eb648e6328d67b1db2c84a4b480a6f2c6b1b607747494ccc806fca9"
+        },
+        {
+          "file": "Table_S1_software.xlsx",
+          "bytes": 9440,
+          "sha256": "290a8c4395b069bfade72e77c118516552050139e783621b0c9579eac7df9b38"
+        }
+      ]
+    },
+    {
+      "table": "S2",
+      "rows": 44,
+      "columns": 12,
+      "manuscript_status": "listed in v17",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.tsv",
+          "sha256": "6483c75cb23c4627bec11e972781e5f852609b04eb32490a016a7cc077b597bf"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.xlsx",
+          "sha256": "7dfa219a7a801cb96ac0aa86623b98ab0f4f65fd8b01ea0dbe321c04e81ba211"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S2_data_sources.tsv",
+          "bytes": 75279,
+          "sha256": "9b51e37fba92d509760088e7e5ad57b646e18a95dc5c6a217482a7da824bcdb5"
+        },
+        {
+          "file": "Table_S2_data_sources.xlsx",
+          "bytes": 21514,
+          "sha256": "47a369930cfce18f009905ae0e3710d9dffc997ea3c53f48b64bc4d11b3b2e69"
+        }
+      ]
+    },
+    {
+      "table": "S3",
+      "rows": 42,
+      "columns": 20,
+      "manuscript_status": "listed in v17",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.tsv",
+          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.xlsx",
+          "sha256": "b1a744898c1f763313bdf6e5b1ac95a7a271bd200b9bb33bf70b012a102f48af"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S3_Atlas_tracks.tsv",
+          "bytes": 19301,
+          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa"
+        },
+        {
+          "file": "Table_S3_Atlas_tracks.xlsx",
+          "bytes": 7365,
+          "sha256": "ce38c85c5ff6f16fe42079cdfae8dd146ca7a2c3bd86ba82e32d06ed61f673eb"
+        }
+      ]
+    },
+    {
+      "table": "S4",
+      "rows": 84,
+      "columns": 33,
+      "manuscript_status": "listed in v17",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.tsv",
+          "sha256": "03a0164826462dc37163060b958a42ccf1a998aabb1852cbf4d057cb70dac81a"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.xlsx",
+          "sha256": "4ff8a913541815f64119f088ebc95fda2730bd3b8cf0ba61ff0cbd39551d9321"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S4_inference_tracks.tsv",
+          "bytes": 95351,
+          "sha256": "0ca0832d812542dd60e43ac3497914462e07a49e987fd15e748c1f0f8e82ae1c"
+        },
+        {
+          "file": "Table_S4_inference_tracks.xlsx",
+          "bytes": 20390,
+          "sha256": "f252eb40669eb8b3a9744a237bbc5116be8123a732a8401c359fe1bded6a8ac9"
+        }
+      ]
+    },
+    {
+      "table": "S5",
+      "rows": 144,
+      "columns": 18,
+      "manuscript_status": "additional supporting statistics",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.tsv",
+          "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.xlsx",
+          "sha256": "e34f43968a4ad3b7364700d9c07f78a8e43c985c7bb88dc85d6fd8c0b520c3b0"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S5_K562_pairwise_AUPRC.tsv",
+          "bytes": 27440,
+          "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec"
+        },
+        {
+          "file": "Table_S5_K562_pairwise_AUPRC.xlsx",
+          "bytes": 18316,
+          "sha256": "50d14b328cda126110ab52daeba4d05416bee12cf6fa1957a75f3c224f6fbf10"
+        }
+      ]
+    },
+    {
+      "table": "S6",
+      "rows": 21,
+      "columns": 18,
+      "manuscript_status": "additional supporting statistics",
+      "sources": [
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.tsv",
+          "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f"
+        },
+        {
+          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.xlsx",
+          "sha256": "830dbd97c3340f87f4913fc4737d78efcfb3bd103eb0338f2beda0b515475d44"
+        }
+      ],
+      "files": [
+        {
+          "file": "Table_S6_heldout_pairwise_AUPRC.tsv",
+          "bytes": 4320,
+          "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f"
+        },
+        {
+          "file": "Table_S6_heldout_pairwise_AUPRC.xlsx",
+          "bytes": 5269,
+          "sha256": "980a35211544285b871affab008b6252d1ee6199d64df5e28484ea4f81710e9f"
+        }
+      ]
+    }
+  ],
+  "excluded": {
+    "Table S1": "Eight rows exclusive to S-LDSC regression and its independent coordinate-mapper validation",
+    "Table S2": [
+      "D05",
+      "D29",
+      "D30",
+      "D31",
+      "D32",
+      "D33",
+      "D34",
+      "D35",
+      "D36"
+    ]
+  },
+  "changes": [
+    "Removed S-LDSC-only software and data; retained Atlas annotation metadata because v17 explicitly names Table S3.",
+    "Corrected unadjusted P-value descriptions, SWAP-seq weighting, MPRA source selection and panel references.",
+    "Added current Car2/human CTCF predictions and simulation provenance (D55-D57); added mouse ChIP/contact tracks.",
+    "Retained source dataset IDs, historical package versions and unresolved public-source correspondence.",
+    "Tables S5/S6 are additional supporting statistics; v17 currently lists only S1-S4."
+  ]
+}

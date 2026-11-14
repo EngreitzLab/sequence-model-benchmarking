@@ -1,0 +1,3 @@
+model_id	reference_id	auprc	reference_auprc	delta_auprc	ci_lower	ci_upper	p_raw	below_resolution	n_bootstrap	n_pairs	n_positive	weighted	correction	method
+ag_rna_gradient_dual	re2g_dnase	0.768922135332087	0.71054955185224	0.0583725834798471	0.0174067430244254	0.0992489378020492	0.0035	FALSE	10000	7638	425	FALSE	none	Two-sided percentile-bootstrap confidence-interval inversion; paired links; seed 42
+ag_permutation_midpoint	re2g_dnase	0.733233549039257	0.71054955185224	0.022683997187017	-0.0221331061255602	0.0666553784848699	0.319	FALSE	10000	7638	425	FALSE	none	Two-sided percentile-bootstrap confidence-interval inversion; paired links; seed 42

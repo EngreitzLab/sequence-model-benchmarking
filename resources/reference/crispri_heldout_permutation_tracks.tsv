@@ -1,0 +1,5 @@
+cell_type	head	track_index	strand	ontology_curie	assay_title	biosample
+GM12878	rna_seq	573	.	EFO:0002784	polyA plus RNA-seq	GM12878
+HCT116	rna_seq	577	.	EFO:0002824	polyA plus RNA-seq	HCT116
+Jurkat	rna_seq	566	.	CLO:0007045	polyA plus RNA-seq	Jurkat, Clone E6-1
+WTC11	rna_seq	586	.	EFO:0009747	total RNA-seq	WTC11

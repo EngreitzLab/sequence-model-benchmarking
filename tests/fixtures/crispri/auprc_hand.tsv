@@ -1,0 +1,7 @@
+name	Regulated	weight	tied	perfect	reversed
+a	TRUE	1	0.9	6	1
+b	FALSE	0.5	0.8	3	6
+c	TRUE	1	0.7	5	2
+d	FALSE	0.5	0.7	2	5
+e	TRUE	0.5	0.4	4	3
+f	FALSE	1	0.2	1	4

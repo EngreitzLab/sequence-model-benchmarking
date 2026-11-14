@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "path": "params.json",
+      "sha256": "17393e730308b6629c7af74feb3f86dbccb2c81c4d51cd2d609cd289c45a7c05",
+      "url": "https://raw.githubusercontent.com/calico/baskerville/7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61/releases/cerberus/params.json"
+    },
+    {
+      "path": "targets_human.txt",
+      "sha256": "5b6ca012517de02733b1a948fbe1a9f47e9961842ca62c1177b452cdff80fd1f",
+      "url": "https://raw.githubusercontent.com/calico/baskerville/7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61/releases/cerberus/targets_human.txt"
+    },
+    {
+      "path": "targets_mouse.txt",
+      "sha256": "ca9d70090fe7ecd0597bf8036f6c6d9edf32bbd50734190c982b05c9e418b478",
+      "url": "https://raw.githubusercontent.com/calico/baskerville/7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61/releases/cerberus/targets_mouse.txt"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"a86c89b30851e2e5a54f9c1b801eb1ab\"",
+      "path": "f0c0/model_best.pth",
+      "sha256": "172e162ca2660887f107e183f4eaf38b537f813402627488fae0c53829519014",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f0c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"6cdbf8bc68cdc281fa18ff105fc51421\"",
+      "path": "f1c0/model_best.pth",
+      "sha256": "26b043ec6eb8c77dffa5d193c9675ac2935ecb87cd264a19c8330ff7c25f85b3",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f1c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"301d693c1408ce3004d6f58ecb212981\"",
+      "path": "f2c0/model_best.pth",
+      "sha256": "bfabf9d1ee570cb0cca58473996a9db94bd42435e3e5428efa7bb3eb8b4adf43",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f2c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"c71f61dac57bb8bce101cde77de8a3ff\"",
+      "path": "f3c0/model_best.pth",
+      "sha256": "a304f84d93505ed4b967e3b779adab3d639b29c4cc0d6981414d010658d3637b",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f3c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"40e07c13446c693253b633f4169d3807\"",
+      "path": "f4c0/model_best.pth",
+      "sha256": "dc41749c09d7be547f3ab0a957d97a0781e43d22408adfa308afd59148ece7b8",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f4c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"fb3ca4e365531c991224344136a9a4e7\"",
+      "path": "f5c0/model_best.pth",
+      "sha256": "99690c29d675af23a992661969aac18fa1edcd6710cda42d8e3cea43b80c40dd",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f5c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"065615cf90739ff1e3fbd81595ce38c0\"",
+      "path": "f6c0/model_best.pth",
+      "sha256": "79ead4130b98b01d6ebd7b486d47d36a27b0227cd7a8ffab2b82dc7bb57f6e1a",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f6c0/model_best.pth"
+    },
+    {
+      "bytes": 553299593,
+      "etag": "\"1ac6a3fa70d47f5fb82b84a5622205e5\"",
+      "path": "f7c0/model_best.pth",
+      "sha256": "dd89562d5fc65a3c3a8ee444c1ea81aacd44c78ea36a2ddcf03630bdb8c990c4",
+      "url": "https://storage.googleapis.com/seqnn-share/cerberus/models/f7c0/model_best.pth"
+    }
+  ],
+  "source_commit": "7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61"
+}

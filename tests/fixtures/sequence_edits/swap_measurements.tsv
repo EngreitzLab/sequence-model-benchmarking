@@ -1,0 +1,15 @@
+Swap-seq edit name (per edit)	Deletion Pair Name (per barcode)	BioRep	FFRep	Swap-seq final effect size percent
+E1	E1_Barcode-1_1	1	1	10
+E1	E1_Barcode-2_2	1	1	20
+E1	E1_Barcode-1_newOverlap-1_3	1	1	40
+E1	E1_Barcode-1_1	2	1	0
+E1	E1_Barcode-1_newOverlap-1_3	2	1	10
+E1	E1_Barcode-1_1	1	4	1000
+E1	E1_Barcode-2_2	1	4	1000
+E1	E1_Barcode-1_newOverlap-1_3	1	4	1000
+E1	E1_Barcode-3_4	1	4	1000
+E2	E2_Barcode-1_5	1	1	-30
+E2	E2_Barcode-2_6	1	1	-10
+E2	E2_Barcode-1_5	1	2	-20
+E2	E2_Barcode-2_6	1	2	0
+OTHER	OTHER_Barcode-1_7	1	1	5

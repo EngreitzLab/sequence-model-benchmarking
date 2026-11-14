@@ -1,0 +1,9 @@
+{
+  "commit": "7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61",
+  "files": {
+    "seqnn.py": "0eafc9933c57195fbbca9eb5919d5fba665ca9368c64eeccdfe33d258d2ab34c",
+    "dataset.py": "e280e1fe55ea15353293572c7d6944d92bc87fbe99b11daf41ec9d1bd4832238",
+    "blocks.py": "434a6752204d5068b94b3f8c654febe0bf72b8f081940d8559bfbcd43c64ba85",
+    "layers.py": "da247265eefd49ebe48bbf401e6bdfa7530d6bee3d02e873d9e5d4721b6e8115"
+  }
+}

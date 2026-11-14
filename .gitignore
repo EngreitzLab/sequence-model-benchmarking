@@ -1,0 +1,24 @@
+# Generated outputs, downloads and machine-specific settings
+results/
+resources/data/
+config/local.yaml
+.snakemake/
+.cache/
+
+# Python and R
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.Rhistory
+.RData
+
+# Proprietary fonts are supplied locally (see figures/_shared/README.md)
+figures/_shared/fonts/Arial*.TTF
+figures/_shared/fonts/Arial*.ttf
+
+# Model weights and large archives
+*.safetensors
+*.h5
+*.ckpt
+*.tar
+*.tar.gz

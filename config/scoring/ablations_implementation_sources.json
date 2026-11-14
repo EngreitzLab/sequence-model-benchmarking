@@ -1,0 +1,116 @@
+{
+  "workflow/scripts/ablations/legacy/standard/engine.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/variant_scorer_common.py",
+    "source_sha256": "3ba2140583c31f0cdad63d8d4a07a9760f92c45e4b2e8bfa7296c7f764842fb7",
+    "changes": [
+      "imports made package-relative"
+    ]
+  },
+  "workflow/scripts/ablations/legacy/standard/common/__init__.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/__init__.py",
+    "source_sha256": "6ad6c7e509df2dbe9060427d090a609db743de42f94d45648bd475de4ed16974",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/annotation.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/annotation.py",
+    "source_sha256": "849236d21b21a088c3d1e16a93cc2d857b086e9a7332b09ea9491de07e16d027",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/checkpoints.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/checkpoints.py",
+    "source_sha256": "3822e02ee1cfc4d732023bcea595adbb50bdee4dbdcf940b062fdb60775a9ed8",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/constants.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/constants.py",
+    "source_sha256": "44c4119a04871bc561e5298db30c5c2d5795c8584fb3a8e856a4123fb49069e1",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/models.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/models.py",
+    "source_sha256": "9b8e224e2dd48dc8fec748a9bd17a4ef4716917ae2335594e39fbcedc3d6a34a",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/neighborhood_geometry.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/neighborhood_geometry.py",
+    "source_sha256": "e9b03cd128e2e47274f898a3ad1caf9ce876598e8b9d8d0a1f67f895c122fbcb",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/pairs.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/pairs.py",
+    "source_sha256": "849669c7895333ba789201667f5102969db81f9d70df820dd37ecf307d1af3d1",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/prediction_targets.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/prediction_targets.py",
+    "source_sha256": "5885b6bdb67c9d3c2fb3b6c7d6ac4dc7c7b9058fe461fdc0ced385e7f29ba166",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/sequence.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/sequence.py",
+    "source_sha256": "dd4cecfb965d1a5ae236451cab75d7317d0d14e8c9f58b11ef88a5ca3a8bac82",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/standard/common/tracks.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/code/scoring/common/tracks.py",
+    "source_sha256": "6b673230ce8095dde459efdd695eecc1995a619cf81820c045a73b1e2a937723",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/engine.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/variant_scorer_common.py",
+    "source_sha256": "e231ae720e2148059b8c90aab353cd764d400527ee3ec950d06c3508b05f5e2b",
+    "changes": [
+      "imports made package-relative"
+    ]
+  },
+  "workflow/scripts/ablations/legacy/composition/common/__init__.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/__init__.py",
+    "source_sha256": "6ad6c7e509df2dbe9060427d090a609db743de42f94d45648bd475de4ed16974",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/annotation.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/annotation.py",
+    "source_sha256": "849236d21b21a088c3d1e16a93cc2d857b086e9a7332b09ea9491de07e16d027",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/checkpoints.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/checkpoints.py",
+    "source_sha256": "3822e02ee1cfc4d732023bcea595adbb50bdee4dbdcf940b062fdb60775a9ed8",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/constants.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/constants.py",
+    "source_sha256": "44c4119a04871bc561e5298db30c5c2d5795c8584fb3a8e856a4123fb49069e1",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/models.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/models.py",
+    "source_sha256": "9b8e224e2dd48dc8fec748a9bd17a4ef4716917ae2335594e39fbcedc3d6a34a",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/neighborhood_geometry.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/neighborhood_geometry.py",
+    "source_sha256": "e9b03cd128e2e47274f898a3ad1caf9ce876598e8b9d8d0a1f67f895c122fbcb",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/pairs.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/pairs.py",
+    "source_sha256": "849669c7895333ba789201667f5102969db81f9d70df820dd37ecf307d1af3d1",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/prediction_targets.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/prediction_targets.py",
+    "source_sha256": "5885b6bdb67c9d3c2fb3b6c7d6ac4dc7c7b9058fe461fdc0ced385e7f29ba166",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/sequence.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/sequence.py",
+    "source_sha256": "dd4cecfb965d1a5ae236451cab75d7317d0d14e8c9f58b11ef88a5ca3a8bac82",
+    "changes": []
+  },
+  "workflow/scripts/ablations/legacy/composition/common/tracks.py": {
+    "source": "../sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round4_2026-10-09/code/scoring/common/tracks.py",
+    "source_sha256": "6b673230ce8095dde459efdd695eecc1995a619cf81820c045a73b1e2a937723",
+    "changes": []
+  }
+}

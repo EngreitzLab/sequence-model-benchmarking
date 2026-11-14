@@ -1,0 +1,2 @@
+panel	comparison	x_method	y_method	n	spearman_r	pearson_r	slope	intercept
+e	r9_perm_elemvsmid	AG-Scr-Elem-10p	AG-Scr-Mid-10p	6513	0.8792533927767473	0.9905562408300774	0.9703354421969922	0.0012399008792377056

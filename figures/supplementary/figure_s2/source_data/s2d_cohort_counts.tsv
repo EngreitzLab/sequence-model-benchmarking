@@ -1,0 +1,13 @@
+combo	spatial_range	feature	parent_n	parent_n_positive	n	n_positive	n_negative	n_genes	n_identity
+t9_Eprox20k_each_side_cand	Eprox20k_each_side	cand	9516	407	9257	398	8859	2027	0
+t9_Eprox20k_each_side_ctcf	Eprox20k_each_side	ctcf	9516	407	6772	245	6527	1639	9
+t9_Eprox20k_each_side_exon	Eprox20k_each_side	exon	9516	407	8575	288	8287	1862	0
+t9_Eprox20k_each_side_prom	Eprox20k_each_side	prom	9516	407	5447	135	5312	1361	14
+t9_Gprox20k_each_side_cand	Gprox20k_each_side	cand	9516	407	9311	375	8936	1966	0
+t9_Gprox20k_each_side_ctcf	Gprox20k_each_side	ctcf	9516	407	7381	254	7127	1478	10
+t9_Gprox20k_each_side_exon	Gprox20k_each_side	exon	9516	407	9299	339	8960	1963	0
+t9_Gprox20k_each_side_prom	Gprox20k_each_side	prom	9516	407	6535	182	6353	1271	0
+t9_internal_cand	internal	cand	9516	407	9321	339	8982	2009	3
+t9_internal_ctcf	internal	ctcf	9516	407	8804	167	8637	1879	5
+t9_internal_exon	internal	exon	9516	407	9092	215	8877	1925	0
+t9_internal_prom	internal	prom	9516	407	8556	112	8444	1809	0

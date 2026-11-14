@@ -1,0 +1,33 @@
+# CRISPRi inference routes. Historical raw-track definitions are retained.
+# These routes never feed paper_statistics/paper_figures automatically.
+# Override reference/checkpoints/software in config/local.yaml.
+version: 1
+alphagenome_checkpoint_sha256: 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595
+cell_types:
+  K562: {ontology: 'EFO:0002067', permutation_tracks: [571]}
+  GM12878: {ontology: 'EFO:0002784', permutation_tracks: [132, 133, 403, 404, 573]}
+  HCT116: {ontology: 'EFO:0002824', permutation_tracks: [136, 407, 577]}
+  Jurkat: {ontology: 'CLO:0007045', permutation_tracks: [566]}
+  WTC11: {ontology: 'EFO:0009747', permutation_tracks: [160, 431, 586]}
+# Paper summaries select unstranded 571/573/577/566/586 from these raw scores.
+permutation:
+  primary_K562: {cohort: primary_K562, cell: K562, center: midpoint, fixed_context: null}
+  element_K562: {cohort: primary_K562, cell: K562, center: element, fixed_context: null}
+  fixed_128kb: {cohort: reachable_512kb, cell: K562, center: midpoint, fixed_context: 131072}
+  fixed_256kb: {cohort: reachable_512kb, cell: K562, center: midpoint, fixed_context: 262144}
+  fixed_512kb: {cohort: reachable_512kb, cell: K562, center: midpoint, fixed_context: 524288}
+  fixed_1mb: {cohort: reachable_512kb, cell: K562, center: midpoint, fixed_context: 1048576}
+  heldout_GM12878: {cohort: heldout_GM12878, cell: GM12878, center: midpoint, fixed_context: null}
+  heldout_HCT116: {cohort: heldout_HCT116, cell: HCT116, center: midpoint, fixed_context: null}
+  heldout_Jurkat: {cohort: heldout_Jurkat, cell: Jurkat, center: midpoint, fixed_context: null}
+  heldout_WTC11: {cohort: heldout_WTC11, cell: WTC11, center: midpoint, fixed_context: null}
+gradient:
+  primary_K562: {cohort: primary_K562, cell: K562, context: 1048576, dual: true, nan_out_of_context: false}
+  centered_K562: {cohort: primary_K562, cell: K562, context: 1048576, dual: false, nan_out_of_context: false}
+  dual_128kb: {cohort: primary_K562, cell: K562, context: 131072, dual: true, nan_out_of_context: true}
+  dual_256kb: {cohort: primary_K562, cell: K562, context: 262144, dual: true, nan_out_of_context: true}
+  dual_512kb: {cohort: primary_K562, cell: K562, context: 524288, dual: true, nan_out_of_context: true}
+  heldout_GM12878: {cohort: heldout_GM12878, cell: GM12878, context: 1048576, dual: true, nan_out_of_context: true}
+  heldout_HCT116: {cohort: heldout_HCT116, cell: HCT116, context: 1048576, dual: true, nan_out_of_context: false}
+  heldout_Jurkat: {cohort: heldout_Jurkat, cell: Jurkat, context: 1048576, dual: true, nan_out_of_context: true}
+  heldout_WTC11: {cohort: heldout_WTC11, cell: WTC11, context: 1048576, dual: true, nan_out_of_context: true}

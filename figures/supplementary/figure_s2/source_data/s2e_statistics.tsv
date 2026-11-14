@@ -1,0 +1,25 @@
+condition	row	column	readout	n_all	n_positive	n_negative	spearman_all	display_n	display_rho
+t9_Eprox20k_each_side_cand	0	0	score	9257	398	8859	0.9436914578984894	n = 398	rho = 0.94
+t9_Eprox20k_each_side_cand	0	0	rna	9257	398	8859	0.9992516909424127	n = 398	rho = 1.00
+t9_internal_cand	0	1	score	9321	339	8982	0.8897092648778554	n = 339	rho = 0.89
+t9_internal_cand	0	1	rna	9321	339	8982	0.9926007585868206	n = 339	rho = 0.99
+t9_Gprox20k_each_side_cand	0	2	score	9311	375	8936	0.9609202598797433	n = 375	rho = 0.96
+t9_Gprox20k_each_side_cand	0	2	rna	9311	375	8936	0.9812336195627865	n = 375	rho = 0.98
+t9_Eprox20k_each_side_prom	1	0	score	5447	135	5312	0.941936143945442	n = 135	rho = 0.94
+t9_Eprox20k_each_side_prom	1	0	rna	5447	135	5312	0.9999071216950209	n = 135	rho = 1.00
+t9_internal_prom	1	1	score	8556	112	8444	0.9446759325818324	n = 112	rho = 0.94
+t9_internal_prom	1	1	rna	8556	112	8444	0.9987976182130022	n = 112	rho = 1.00
+t9_Gprox20k_each_side_prom	1	2	score	6535	182	6353	0.9673485602826267	n = 182	rho = 0.97
+t9_Gprox20k_each_side_prom	1	2	rna	6535	182	6353	0.9970819235583054	n = 182	rho = 1.00
+t9_Eprox20k_each_side_exon	2	0	score	8575	288	8287	0.9543207342848938	n = 288	rho = 0.95
+t9_Eprox20k_each_side_exon	2	0	rna	8575	288	8287	0.9998830199449523	n = 288	rho = 1.00
+t9_internal_exon	2	1	score	9092	215	8877	0.9444594881678329	n = 215	rho = 0.94
+t9_internal_exon	2	1	rna	9092	215	8877	0.997469060966078	n = 215	rho = 1.00
+t9_Gprox20k_each_side_exon	2	2	score	9299	339	8960	0.97048429879032	n = 339	rho = 0.97
+t9_Gprox20k_each_side_exon	2	2	rna	9299	339	8960	0.9949172252108636	n = 339	rho = 0.99
+t9_Eprox20k_each_side_ctcf	3	0	score	6772	245	6527	0.9719409819038332	n = 245	rho = 0.97
+t9_Eprox20k_each_side_ctcf	3	0	rna	6772	245	6527	0.9999404991157691	n = 245	rho = 1.00
+t9_internal_ctcf	3	1	score	8804	167	8637	0.9264675909059126	n = 167	rho = 0.93
+t9_internal_ctcf	3	1	rna	8804	167	8637	0.9997397507470274	n = 167	rho = 1.00
+t9_Gprox20k_each_side_ctcf	3	2	score	7381	254	7127	0.9815293129106377	n = 254	rho = 0.98
+t9_Gprox20k_each_side_ctcf	3	2	rna	7381	254	7127	0.9998018032771263	n = 254	rho = 1.00

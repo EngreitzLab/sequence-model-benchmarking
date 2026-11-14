@@ -1,0 +1,63 @@
+# Author-side source map for workflow/scripts/release/stage_sequence_edits.py.
+# Paths are relative to research_root (config/local.yaml). Staging selects
+# rows, columns and formats only; it never changes scientific values.
+
+prepared: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1
+prepared_cerberus: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/cerberus_r1
+inference_runs:
+  original: sp_analysis/sp_AlphaGenome/results/task12_sequence_edit_benchmarking/r1_20261015
+  cerberus: sp_analysis/sp_AlphaGenome/results/task12_sequence_edit_benchmarking/cerberus_r1_20261015
+
+observations:
+  # Variant-EFFECTS (Cell Table S3, mmc4.xlsx, Sheet1, header row 5).
+  variant_effects_table_s3: sp_analysis/data/task12_sequence_edit_benchmarking/variant_effects/raw/mmc4.xlsx
+  # IGVF measurement records (224) as extracted by prepare_task12_sources.py.
+  variant_effects_measurements: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/variant_effects_measurements.json
+  variant_effects_alleles: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/variant_effects_alleles.json
+  # SWAP-seq media-4.xlsx sheets (edit effects; barcode measurements) and the
+  # supplementary model table (published predictions, distances, categories),
+  # extracted verbatim as strings by prepare_task12_sources.py.
+  swap_seq_edit_effects: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/swap_seq_edit_effects.json
+  swap_seq_measurements: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/swap_seq_measurements.json
+  swap_seq_model_table: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/swap_seq_published_predictions.json
+  swap_seq_alleles: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/swap_seq_alleles.json
+  swap_seq_junction_checks: sp_analysis/data/task12_sequence_edit_benchmarking/prepared/r1/swap_seq_junction_checks.json
+
+# Per-member masked sums (reference and alternate) written by the CPU
+# reductions of the saved profiles. Variant-EFFECTS rows come from the
+# option-b reduction (all four models, CAGE and RNA); SWAP-seq rows from the
+# unified THP-1 reduction. These are the inputs of the selected analysis
+# task12_swap_correction_20261110.
+member_sums:
+  ve_ag: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_ag_member_sums.parquet
+  ve_cerberus: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_cerberus_member_sums.parquet
+  ve_borzoi: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_borzoi_member_sums.parquet
+  ve_enformer: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_enformer_member_sums.parquet
+  swap_ag: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_ag_member_sums.parquet
+  swap_cerberus: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_cerberus_member_sums.parquet
+  swap_borzoi: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_borzoi_member_sums.parquet
+  swap_enformer: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_enformer_member_sums.parquet
+profiles_read:
+  ve_ag: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_ag_profiles_read.json
+  ve_cerberus: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_cerberus_profiles_read.json
+  ve_borzoi: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_borzoi_profiles_read.json
+  ve_enformer: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_option_b_20261029/ve_enformer_profiles_read.json
+  swap_ag: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_ag_profiles_read.json
+  swap_cerberus: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_cerberus_profiles_read.json
+  swap_borzoi: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_borzoi_profiles_read.json
+  swap_enformer: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_unified_thp1_r1_20261015/swap_enformer_profiles_read.json
+
+# Saved profiles total about 37 GB (AlphaGenome 1 bp outputs dominate) and
+# are not released. A small crop artifact lets the reduction be re-run for
+# selected constructs: every member of each listed construct, cropped in
+# native bins to the CAGE window and PPIF exon union plus a margin.
+profile_crops:
+  margin_bp: 1024
+  constructs:
+    ve: ["chr10:81046471:GGAAG>AGCCA"]   # enhancer substitution
+    ve_extra_kinds: [promoter_substitution, promoter_insertion]
+    swap_overlapping_masks: 2            # constructs whose deletion overlaps a mask
+    swap_distal: 1
+
+# Selected analysis record used for comparison (not a staging input).
+comparison_record: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_swap_correction_20261110

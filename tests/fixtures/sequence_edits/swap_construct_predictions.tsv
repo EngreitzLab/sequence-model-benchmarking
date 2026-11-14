@@ -1,0 +1,7 @@
+allele_id	edit_id	predicted_percent	eligible	tss_deleted
+E1_Barcode-1_1	E1	-50	True	False
+E1_Barcode-2_2	E1	0	True	False
+E1_Barcode-1_newOverlap-1_3	E1	100	True	False
+E1_Barcode-3_4	E1	999	True	False
+E2_Barcode-1_5	E2	-40	True	False
+E2_Barcode-2_6	E2	-20	True	False

@@ -1,0 +1,19 @@
+# Recorded direct requirements, not a solved environment or complete lockfile.
+# Source: sequence_edits_predictions_v1/environments/borzoi_pip_freeze.txt
+# SHA256: 27007952d569b81299c5d7a3c7c0293db986ab63cb57c2191eeb7d22519e002a
+# Python and CUDA compatibility remain unverified; see README.md.
+tensorflow==2.15.1
+keras==2.15.0
+h5py==3.10.0
+numpy==1.24.3
+pandas==1.5.3
+scipy==1.9.3
+scikit-learn==1.2.2
+pyarrow==19.0.1
+pyfaidx==0.7.2.2
+natsort==7.1.1
+cloudpickle==3.1.2
+# Required by the migrated common.config helper; absent from the source freeze.
+PyYAML
+# TensorFlow Baskerville source must be supplied separately at the revision
+# recorded in README.md. The PyTorch Cerberus checkout is a different backend.

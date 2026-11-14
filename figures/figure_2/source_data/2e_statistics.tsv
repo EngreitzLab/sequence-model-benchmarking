@@ -1,0 +1,2 @@
+assay	model	n	pearson_r	spearman_rho	rmse	n_outside_display
+mpra	equal_compatibility	5592	0.9160781299042328	0.8943629668480427	0.8556050207314234	30

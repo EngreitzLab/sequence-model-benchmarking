@@ -1,0 +1,71 @@
+{
+  "description": "First five data records, preserving all columns. Documentation previews, not complete analysis inputs. Source identities are recorded in resources/manifest.tsv.",
+  "files": [
+    {
+      "file": "sequence_edit_members.tsv",
+      "source": "sequence_edits_predictions_v1/member_sums.tsv.gz",
+      "data_rows": 5,
+      "sha256": "4aa463a50580bf02971ab9044a3e6611d1cf345ece69de2196a4e51131cc3f27"
+    },
+    {
+      "file": "swap_barcode_measurements.tsv",
+      "source": "sequence_edits_observations_v1/swap_seq_barcode_measurements.tsv.gz",
+      "data_rows": 5,
+      "sha256": "0f1ef2e2453f347cea5af84edf65f70ad6c2792a9d15b763edde38a76f19f306"
+    },
+    {
+      "file": "mpra_reporter_pairs.tsv",
+      "source": "mpra_reporter_observations_v1/pairs.tsv.gz",
+      "data_rows": 5,
+      "sha256": "afeb0be7d822719dd1826e3c1ec33f7e0d0bbefedf0bf3809caafa3bc066838f"
+    },
+    {
+      "file": "mpra_host_pairs.tsv",
+      "source": "mpra_ingenome_alphagenome_v1/pair_inventory.tsv.gz",
+      "data_rows": 5,
+      "sha256": "b19b752644bafd9ac54779b66f0a0b595b63264704d175d8fb949550e4bc3ae1"
+    },
+    {
+      "file": "mpra_host_replicates.tsv",
+      "source": "mpra_ingenome_alphagenome_v1/pair_replicates.tsv.gz",
+      "data_rows": 5,
+      "sha256": "bae9fa76fcce039d415bc773f1f7a8b6d2da7a71d61503ce12fa44773fa98862"
+    },
+    {
+      "file": "mpra_sequence_scores.tsv",
+      "source": "mpra_ingenome_alphagenome_v1/sequence_scores.tsv.gz",
+      "data_rows": 5,
+      "sha256": "d90555ba52809ad7866c4895029605ced0248eb3b0af909aab62dd5ddf510fe1"
+    },
+    {
+      "file": "ctcf_sequences.tsv",
+      "source": "ctcf_human_alphagenome_v1/sequences.tsv",
+      "data_rows": 5,
+      "sha256": "2704ff68357e65acd547eb1520cfb4511ca520431645d565947601924bcfbb53"
+    },
+    {
+      "file": "ctcf_rna_scores.tsv",
+      "source": "ctcf_human_alphagenome_v1/rna_scores.tsv",
+      "data_rows": 5,
+      "sha256": "e22058d07b3631996bd1663b2e1c40559fcf2166b2a208354c31ea5178c6eb9b"
+    },
+    {
+      "file": "ctcf_contact_pixels.tsv",
+      "source": "ctcf_human_alphagenome_v1/contact_pixels.tsv",
+      "data_rows": 5,
+      "sha256": "5553e2f20af03a14453941b39ec5e98e7def9575937d5100f8cf22ec8117e2d5"
+    },
+    {
+      "file": "ctcf_simulation_readouts.tsv",
+      "source": "ctcf_cohesin_simulation_v1/human_replicate_readouts.tsv",
+      "data_rows": 5,
+      "sha256": "01f31b0ebf6c142ffd0034dc8c9a669317678df419b1908af2477123a311349b"
+    },
+    {
+      "file": "ablation_scores.tsv",
+      "source": "ablations_regional_k562_v1/scores.tsv.gz",
+      "data_rows": 5,
+      "sha256": "05acdaacc0f914902716c27b9206507d0a94653bbab3818557caf99a2f167051"
+    }
+  ]
+}

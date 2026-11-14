@@ -1,0 +1,107 @@
+# Local modification of genomicsxai/alphagenome-pytorch
+# Upstream base: 0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1 (2026-03-26, 'Add --compile flag to predict_full_chromosome.py (#15)')
+# File last modified 2026-05-27 13:17 PDT; uncommitted in the research checkout.
+# Apply with: git -C alphagenome-pytorch apply <this file>
+# Not required by workflow/scripts/scoring (exon unions are computed in scoring/annotation.py).
+diff --git a/src/alphagenome_pytorch/variant_scoring/annotations.py b/src/alphagenome_pytorch/variant_scoring/annotations.py
+index 7195f86..57c9932 100644
+--- a/src/alphagenome_pytorch/variant_scoring/annotations.py
++++ b/src/alphagenome_pytorch/variant_scoring/annotations.py
+@@ -62,6 +62,7 @@ class GeneAnnotation:
+         self._df: pd.DataFrame | None = None
+         self._gene_index: dict[str, GeneInfo] = {}
+         self._exon_cache: dict[str, list[tuple[int, int]]] = {}
++        self._exon_index: dict[str, list[tuple[int, int]]] | None = None
+ 
+         # Detect file format
+         suffix = self.annotation_path.suffix.lower()
+@@ -101,6 +102,7 @@ class GeneAnnotation:
+             else:
+                 self._load_from_gtf()
+             self._build_gene_index()
++            self._build_exon_index()
+         return self._df
+ 
+     # Keep gtf property for backward compatibility (returns DataFrame now)
+@@ -140,6 +142,47 @@ class GeneAnnotation:
+                 strand=row.get('Strand', '.'),
+             )
+ 
++    def _build_exon_index(self) -> None:
++        """Build O(1) base-gene-id → merged exon list index.
++
++        Runs one vectorized version strip + groupby over the exon rows of
++        ``self._df`` and stores the result in ``self._exon_index``. Replaces
++        the per-query ``.str.split('.').str[0]`` filter in
++        ``_get_exons_for_gene`` (which was O(N_exons) per gene and hours of
++        wall time for whole-genome K562 pair lists).
++
++        The merge algorithm here is identical to the legacy lazy path in
++        ``_get_exons_for_gene`` so return values are bit-identical.
++        """
++        exon_rows = self._df.loc[self._df['Feature'] == 'exon', ['gene_id', 'Start', 'End']]
++        if exon_rows.empty:
++            self._exon_index = {}
++            return
++
++        base_ids = exon_rows['gene_id'].astype(str).str.split('.', n=1).str[0].to_numpy()
++        starts = exon_rows['Start'].to_numpy()
++        ends = exon_rows['End'].to_numpy()
++
++        grouped: dict[str, list[tuple[int, int]]] = {}
++        for base_id, s, e in zip(base_ids, starts, ends):
++            if not base_id:
++                continue
++            grouped.setdefault(base_id, []).append((int(s), int(e)))
++
++        # Sort + merge overlapping exons per gene. Same algorithm as the
++        # legacy lazy path so outputs match exactly.
++        for base_id, exons in grouped.items():
++            exons.sort()
++            merged = [exons[0]]
++            for start, end in exons[1:]:
++                if start <= merged[-1][1]:
++                    merged[-1] = (merged[-1][0], max(merged[-1][1], end))
++                else:
++                    merged.append((start, end))
++            grouped[base_id] = merged
++
++        self._exon_index = grouped
++
+     def _get_exons_for_gene(self, gene_id: str) -> list[tuple[int, int]]:
+         """Get exon coordinates for a gene.
+ 
+@@ -152,29 +195,11 @@ class GeneAnnotation:
+         if gene_id in self._exon_cache:
+             return self._exon_cache[gene_id]
+ 
+-        # Filter for exons of this gene
+-        # Match both versioned and unversioned gene IDs
+-        exons_df = self.df[self.df['Feature'] == 'exon']
+-        exons_df = exons_df[exons_df['gene_id'].str.split('.').str[0] == gene_id]
+-
+-        exons = []
+-        for _, row in exons_df.iterrows():
+-            # Coordinates are 0-based
+-            start = int(row['Start'])
+-            end = int(row['End'])
+-            exons.append((start, end))
+-
+-        # Merge overlapping exons
+-        if exons:
+-            exons.sort()
+-            merged = [exons[0]]
+-            for start, end in exons[1:]:
+-                if start <= merged[-1][1]:
+-                    merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+-                else:
+-                    merged.append((start, end))
+-            exons = merged
++        # Ensure df + indexes are built. self.df triggers _build_exon_index().
++        if self._exon_index is None:
++            _ = self.df
+ 
++        exons = self._exon_index.get(gene_id, []) if self._exon_index else []
+         self._exon_cache[gene_id] = exons
+         return exons
+ 

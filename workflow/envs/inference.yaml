@@ -1,0 +1,22 @@
+# Record/template for the inspected inference stack, not a freshly solved lockfile.
+# Install only after reviewing docs/scoring.md and local host requirements.
+name: smb-inference
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - python=3.12
+  - numpy=2.4.3
+  - pandas=2.3.3
+  - scipy=1.17.1
+  - pyarrow=23.0.1
+  - pyyaml=6.0.3
+  - pytorch=2.5.1
+  - safetensors
+  - tqdm
+  - pyfaidx
+  - setuptools=84.0.0
+# AlphaGenome Python source: genomicsxai/alphagenome-pytorch
+# revision 0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1.
+# Cerberus Python source: calico/baskerville
+# revision 7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61.
+# Select a PyTorch/CUDA distribution compatible with the target GPU/driver.
+# The inspected stack was torch 2.5.1+cu124; CUDA solving is intentionally unresolved.

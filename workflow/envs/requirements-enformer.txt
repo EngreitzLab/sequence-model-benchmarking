@@ -1,0 +1,15 @@
+# Recorded direct requirements, not a solved environment or complete lockfile.
+# Source: sequence_edits_predictions_v1/environments/enformer_pip_freeze.txt
+# SHA256: 9e897a1218fa6c1287f9008b9eb406978454d5df41f3bc345ade77fc51b86549
+# Python and CUDA compatibility remain unverified; see README.md.
+tensorflow==2.15.1
+keras==2.15.0
+h5py==3.10.0
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==19.0.1
+pyfaidx==0.8.1.3
+tensorflow-hub==0.15.0
+# Required by the migrated common.config helper; absent from the source freeze.
+PyYAML
+# The scorer loads an existing SavedModel directly through TensorFlow.

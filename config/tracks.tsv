@@ -1,0 +1,25 @@
+model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
+alphagenome_permutation	human	rna_seq	571	polyA plus RNA-seq	K562	.	UNRESOLVED		Figure 2d; S2b-g
+ag_permutation_midpoint	human	rna_seq	571	polyA plus RNA-seq	K562	.	UNRESOLVED		Figure1b/c;Figure2b/c;S2a
+ag_permutation_midpoint	human	rna_seq	573	polyA plus RNA-seq	GM12878	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	577	polyA plus RNA-seq	HCT116	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	566	polyA plus RNA-seq	Jurkat, Clone E6-1	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	586	total RNA-seq	WTC11	.	UNRESOLVED		Figure1d;S1c/d
+alphagenome_ctcf	human	rna_seq	119	polyA plus RNA-seq	K562	+	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4b
+alphagenome_ctcf	human	rna_seq	390	polyA plus RNA-seq	K562	-	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4b
+alphagenome_ctcf	human	contact_maps	2	in situ Hi-C	HCT116	.	4DNFIFLDVASC	K562	Figure2n;S4b
+alphagenome_ctcf	mouse	rna_seq	26	polyA plus RNA-seq	ES-Bruce4	+	UNRESOLVED (track metadata identifies assay/biosample)		Figure2k
+alphagenome_ctcf	mouse	contact_maps	3	in situ Hi-C	mouse embryonic stem cell	.	4DNFIC21MG3U		Figure2l
+alphagenome_ctcf	mouse	chip_tf	96	TF ChIP-seq	E14TG2a.4	.	UNRESOLVED (track metadata identifies assay/biosample)		S4a
+alphagenome_forward_mpra_reporter	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	UNRESOLVED (ENCODE track metadata in track_metadata_human.parquet sha256 ca3aa278a0b8)		Figure 2e-i; S3b-i
+alphagenome_forward_mpra_ingenome	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	UNRESOLVED (same metadata)		S3b; S3j-q
+ag_sequence_edits	human	cage	148	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+ag_sequence_edits	human	cage	421	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+cerberus_sequence_edits	human	human	1222	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+cerberus_sequence_edits	human	human	1223	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+borzoi_sequence_edits	human	human	86	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+borzoi_sequence_edits	human	human	87	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+enformer_sequence_edits	human	human	4718	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
+ag_sequence_edits	human	rna_seq	41	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h
+cerberus_sequence_edits	human	human	3319	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h
+borzoi_sequence_edits	human	human	6292	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h

@@ -1,0 +1,8 @@
+figure	panel	analysis	benchmark_config	numerical_output	render_command	status
+figure_2	2j	ctcf/architecture artwork	config/benchmarks/ctcf.yaml	figures/figure_2/assets/ctcf_architectures_2j.svg	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
+figure_2	2k	ctcf/car2_expression	config/benchmarks/ctcf.yaml	results/ctcf/car2/expression.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
+figure_2	2l	ctcf/car2_contact	config/benchmarks/ctcf.yaml	results/ctcf/car2/contact.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
+figure_2	2m	ctcf/human_rna	config/benchmarks/ctcf.yaml	results/ctcf/human/rna_summary.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
+figure_2	2n	ctcf/human_contact	config/benchmarks/ctcf.yaml	results/ctcf/human/contact_summary.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
+figure_s4	S4a	ctcf/car2_chip	config/benchmarks/ctcf.yaml	results/ctcf/car2_chip/difference_profiles.npz	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified selected draft
+figure_s4	S4b	ctcf/human	config/benchmarks/ctcf.yaml	results/ctcf/human/rna_per_locus.tsv;results/ctcf/human/contact_per_locus.tsv;results/ctcf/simulation/human_selected.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified selected draft

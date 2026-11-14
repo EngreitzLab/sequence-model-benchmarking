@@ -1,0 +1,2 @@
+assay	model	n	pearson_r	spearman_rho	rmse	n_outside_display
+ag	responsiveness_model	5592	0.9782882045868514	0.9768703674217264	0.4266916885186322	247

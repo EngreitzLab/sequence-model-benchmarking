@@ -1,0 +1,11 @@
+{
+  "alignment": {"x": [0, 1, 2], "y": [10, 12, 14], "a": 2.0, "b": 10.0},
+  "basal_log2": {"P1": 0.0, "P2": -2.0},
+  "activity_log2": {"CTCF": 0.0, "E1": 2.0, "E2": 4.0},
+  "responsiveness": {"P1": 0.5, "P2": 1.5},
+  "residualize": {"x": [0, 1, 2], "y": [1, 3, 2], "intercept": 1.5, "slope": 0.5,
+                  "residual": [-0.5, 1.0, -0.5]},
+  "formulas": {"basal_log2": [-2.0, 1.0, 0.0], "activity_log2": [0.5, -2.0, 1.0], "resp": [2.0, 0.5, 3.0],
+               "equal_compatibility": [-1.5, -1.0, 1.0], "responsiveness_model": [-1.0, 0.0, 3.0],
+               "inverse_basal": [-1.0, 3.0, 0.0]}
+}

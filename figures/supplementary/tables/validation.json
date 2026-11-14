@@ -1,0 +1,16 @@
+{
+  "checked": "2026-11-14",
+  "v17_table_titles_and_numbering_match": true,
+  "v17_prose_fully_reconciled": false,
+  "remaining_manuscript_corrections": "../../../docs/maintenance.md#manuscript-reconciliation",
+  "tsv_xlsx_cells_identical": true,
+  "table_s4_dataset_references_resolve": true,
+  "table_s4_track_keys_unique": true,
+  "source_tables_s3_s5_s6_unchanged": true,
+  "pairwise_comparisons_matching_current_figure_1_at_1e_12": 165,
+  "missing_current_workspace_source_paths_in_tables_s2_s4": 0,
+  "new_mouse_tracks": [
+    "chip_tf:96",
+    "contact_maps:3"
+  ]
+}

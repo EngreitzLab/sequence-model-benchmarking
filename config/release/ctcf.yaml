@@ -1,0 +1,81 @@
+# Source map for workflow/scripts/release/stage_ctcf.py.
+# Paths are relative to research_root (config/local.yaml). Staging selects
+# rows, columns and array slices; it never recomputes or rounds a value.
+# Floating-point text is written with repr() so float32 sources round-trip.
+
+car2_observed:
+  artifact_id: ctcf_car2_observed_v1
+  # Digitized yellow experimental bars of Foldes et al. 2026 Fig. 5B
+  # (untreated conditions), each normalized to its deltaCE1 bar.
+  digitized: sp_analysis/sp_AlphaGenome/figures/figure_2/2k/foldes_observed.tsv
+
+car2_alphagenome:
+  artifact_id: ctcf_car2_alphagenome_v1
+  root: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/foldes_recapitulation
+  build: build_1Mb
+  fasta: build_1Mb/foldes_car2_sequences.fa
+  rna_scores: scores_1Mb_1bp.parquet
+  rna_run: scores_1Mb_1bp.parquet.run.json
+  rna_profiles: profiles_1Mb_1bp
+  chip_run: scores_1Mb_128bp_with_profiles.run.json
+  chip_profiles: profiles_1Mb_128bp
+  contact_scores: hic_primary/scores_1Mb_contact_maps.parquet
+  contact_run: hic_primary/scores_1Mb_contact_maps.parquet.run.json
+  contact_matrices: hic_primary/matrices_1Mb_contact_maps
+  rna_track: 26
+  rna_region: Car2_exon_union
+  chip_track: 96
+  contact_track: 3
+  contact_regions: [CE2, Car2_TSS_1kb]
+  conditions: [I58, P_I58, E_I58, P_E_I58, deltaCE1, P, E, P_E]
+
+human_alphagenome:
+  artifact_id: ctcf_human_alphagenome_v1
+  root: sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/foldes_exp_inward_2026-11-05
+  promoter_exons: sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/foldes_exp_promoter_exons_2026-11-10
+  annotation: sp_analysis/data/hg38/gencode.v46.annotation.parquet
+  contact_track: 2
+  rna_tracks_by_strand: {"+": 119, "-": 390}
+  loci: [ccnd2, decr1, ppp1r14c, rab31, st3gal5, syngr1, syt10, tfrc, tpd52l1, trim24]
+  genes: [CCND2, DECR1, PPP1R14C, RAB31, ST3GAL5, SYNGR1, SYT10, TFRC, TPD52L1, TRIM24]
+  conditions:
+    native: [native_I, native_P_I, native_E_I, native_P_E_I, native, native_P, native_E, native_P_E]
+    scrubbed: [I, P_I, E_I, P_E_I, clean_base, P, E, P_E]
+
+simulation:
+  artifact_id: ctcf_cohesin_simulation_v1
+  # Car2 trajectories come from the first production run (Car2 rows only;
+  # its human rows used the superseded outward-facing cassettes).
+  car2_root: sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/cohesin_bridging_1d
+  car2_parameters: sp_analysis/sp_AlphaGenome/config/cohesin_bridging_1d/parameters.json
+  human_root: sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/cohesin_bridging_1d_inward_2026-11-05
+  engine_dir: sp_analysis/sp_AlphaGenome/scripts/analysis/cohesin_bridging_1d
+
+# Scripts that produced the predictions (recorded by checksum only).
+upstream_code:
+  - sp_analysis/sp_AlphaGenome/scripts/prep/build_foldes_car2_manifest.py
+  - sp_analysis/sp_AlphaGenome/scripts/prep/build_foldes_human_expansion_manifests.py
+  - sp_analysis/sp_AlphaGenome/scripts/prep/correct_foldes_human_flanks.py
+  - sp_analysis/sp_AlphaGenome/scripts/prep/validate_foldes_human_flanks.py
+  - sp_analysis/sp_AlphaGenome/scripts/scoring/run_foldes_inward.py
+  - sp_analysis/sp_AlphaGenome/scripts/scoring/score_explicit_sequences.py
+  - sp_analysis/sp_AlphaGenome/scripts/scoring/score_explicit_contact_maps.py
+  - sp_analysis/sp_AlphaGenome/scripts/scoring/common/explicit_sequences.py
+  - sp_analysis/sp_AlphaGenome/scripts/scoring/common/promoter_exons.py
+  - sp_analysis/sp_AlphaGenome/scripts/analysis/reaggregate_foldes_promoter_exons.py
+  - sp_analysis/sp_AlphaGenome/scripts/analysis/cohesin_bridging_1d/build_inputs.py
+  - sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/cohesin_bridging_1d_inward_2026-11-05/inputs/code/build_inputs.py
+  - sp_analysis/sp_AlphaGenome/results/task7_foldes_recap_2026-06-03/cohesin_bridging_1d_inward_2026-11-05/inputs/path_fix_build_inputs.py
+  - sp_analysis/sp_AlphaGenome/notebooks/foldes_recap/cohesin_bridging_1d/analysis_helpers.py
+
+# Frozen comparison references for the selected publication panels.
+figure_references:
+  figures/figure_2/source_data/2k_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2k/plot_data.tsv
+  figures/figure_2/source_data/2l_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2l/source_data.tsv
+  figures/figure_2/source_data/2m_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2m/statistics.tsv
+  figures/figure_2/source_data/2n_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2n/statistics.tsv
+  figures/supplementary/figure_s4/source_data/s4b_rna_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/S4a/source_data.tsv
+  figures/supplementary/figure_s4/source_data/s4b_contact_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_contact_source_data.tsv
+  figures/supplementary/figure_s4/source_data/s4b_simulation_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/analysis/simulation_predictions.tsv
+  figures/supplementary/figure_s4/source_data/s4a_summary_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_summary.tsv
+  figures/supplementary/figure_s4/source_data/s4a_profiles_reference.npz: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_source_data.npz

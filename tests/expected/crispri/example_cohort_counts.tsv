@@ -1,0 +1,9 @@
+cohort	group_id	n_pairs	n_positive	n_negative
+shared_seven	all	394	50	344
+shared_seven	0_20kb	25	18	7
+shared_seven	20_100kb	74	26	48
+shared_seven	100kb_1mb	295	6	289
+figure1	all	323	50	273
+figure1	0_20kb	25	18	7
+figure1	20_100kb	74	26	48
+figure1	100kb_1mb	224	6	218

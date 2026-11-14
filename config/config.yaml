@@ -1,0 +1,43 @@
+# Tracked defaults. Machine-specific settings belong in config/local.yaml
+# (copy config/local.example.yaml); that file is merged over this one.
+
+# Released artifacts are read from <data_dir>/<artifact_id>/<file>.
+# resources/manifest.tsv lists every artifact, file and checksum.
+data_dir: resources/data
+
+# Generated predictions, statistics and figures.
+results_dir: results
+
+# Small tracked reference tables.
+reference_dir: resources/reference
+
+# Analyses included in the paper_statistics and paper_figures targets.
+analyses:
+  - crispri
+  - sequence_edits
+  - ablations
+  - mpra
+  - ctcf
+
+# Analysis-specific definitions (cohorts, aggregation, statistics).
+benchmarks:
+  crispri: config/benchmarks/crispri.yaml
+  sequence_edits: config/benchmarks/sequence_edits.yaml
+  ablations: config/benchmarks/ablations.yaml
+  mpra: config/benchmarks/mpra.yaml
+  ctcf: config/benchmarks/ctcf.yaml
+
+# Interpreters. Override in config/local.yaml when they are not on PATH.
+software:
+  python: python
+  rscript: Rscript
+  # Extra R library directory (R_LIBS_USER) for the analysis environment.
+  r_libs: null
+  # Optional existing Python package directory (author-side environment only).
+  extra_pythonpath: null
+  # Directory containing Arial TTFs. Without it, figures fall back to the
+  # bundled Liberation Sans (metric-compatible) and record the substitution.
+  arial_font_dir: null
+
+# Default resampling settings shared by analyses that do not override them.
+threads: 1

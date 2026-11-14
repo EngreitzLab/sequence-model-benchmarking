@@ -1,0 +1,2 @@
+assay	model	n	pearson_r	spearman_rho	rmse	n_outside_display
+mpra	responsiveness_model	5592	0.97772999244312	0.9701109522067604	0.4229370341238405	27

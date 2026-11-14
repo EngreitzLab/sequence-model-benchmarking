@@ -1,0 +1,3 @@
+model_id	implementation	revision	checkpoints	context_bp	output_resolution_bp	environment	notes
+alphagenome_crispri	alphagenome-pytorch	Inspected port HEAD0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1; historical AG run revision UNRESOLVED	all-folds SHA256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595	131072;262144;524288;1048576	1	workflow/envs/inference.yaml	Permutation and RNA-gradient; historical raw custom tracks retained; report uses selected unstranded per-track LFC
+cerberus_crispri	calico/baskerville	7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61	f0c0-f7c0 SHA256 in resources/reference/scoring/cerberus_download_manifest.json	786432	32	workflow/envs/inference.yaml	Eight checkpoints; forward only; WTC11 strand-sum proxy; frozen category selection

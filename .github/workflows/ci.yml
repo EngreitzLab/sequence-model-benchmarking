@@ -1,0 +1,27 @@
+# CPU checks without model weights or released data. Tests marked
+# requires_data are skipped when resources/data is absent.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: workflow/envs/analysis.yaml
+          cache-environment: true
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Registry consistency
+        run: python workflow/scripts/release/merge_registries.py --check
+      - name: Workflow dry run
+        run: snakemake -s workflow/Snakefile -n example
+      - name: Small example
+        run: snakemake -s workflow/Snakefile -c1 example

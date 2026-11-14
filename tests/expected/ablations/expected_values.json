@@ -1,0 +1,73 @@
+{
+  "_justification": "Hand-derived. See tests/expected/ablations/README.md for each derivation.",
+  "percent_decrease": {
+    "native": [
+      100.0,
+      100.0,
+      0.0
+    ],
+    "edited": [
+      75.0,
+      120.0,
+      0.0
+    ],
+    "expected": [
+      25.0,
+      -20.0,
+      0.0
+    ]
+  },
+  "relative_auprc_decrease": {
+    "native": 0.8,
+    "edited": [
+      0.6,
+      0.8,
+      0.9
+    ],
+    "expected": [
+      25.0,
+      0.0,
+      -12.5
+    ]
+  },
+  "translated_contrasts": {
+    "actual": 0.7,
+    "translated": [
+      0.72,
+      0.68,
+      0.7,
+      0.66
+    ],
+    "contrasts": [
+      -0.02,
+      0.02,
+      0.0,
+      0.04
+    ],
+    "mean": 0.01
+  },
+  "class_means": {
+    "positive": [
+      30.0,
+      -1.0
+    ],
+    "negative": [
+      10.0,
+      2.0
+    ]
+  },
+  "two_gene_bootstrap": {
+    "point_auprc": 0.37777777777777777,
+    "point_rna": 35.0,
+    "draw_auprc": {
+      "both_genes": 0.37777777777777777,
+      "one_gene_twice": 0.0
+    },
+    "draw_rna": {
+      "ENSG1,ENSG1": 20.0,
+      "ENSG2,ENSG2": 50.0,
+      "ENSG1,ENSG2": 35.0,
+      "ENSG2,ENSG1": 35.0
+    }
+  }
+}

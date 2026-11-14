@@ -1,0 +1,8 @@
+# Opt-in native-profile inference. Fill model paths in config/local.yaml under
+# sequence_edit_inference; these empty defaults never start inference.
+# Preparation uses the shipped native tracks/geometry in inference_runs.json.
+models:
+  ag: {checkpoints: [], params: null}
+  cerberus: {checkpoints: [], params: null}
+  borzoi: {checkpoints: [], params: null}
+  enformer: {checkpoints: [], params: null}

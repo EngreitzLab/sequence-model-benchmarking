@@ -1,0 +1,2 @@
+assay	model	n	pearson_r	spearman_rho	rmse	n_outside_display
+ag	inverse_basal	5592	0.7794221236963628	0.7312103110336052	1.3704643828203813	291

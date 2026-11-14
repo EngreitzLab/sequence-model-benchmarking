@@ -1,0 +1,13 @@
+# Merge these keys into config/local.yaml; paths may be absolute on your machine.
+reference:
+  hg38_fasta: /path/to/hg38.fa
+  mm10_fasta: /path/to/mm10.fa
+  gencode_v46_annotation: /path/to/gencode.v46.annotation.parquet
+  alphagenome_track_metadata_human: /path/to/track_metadata_human.parquet
+  alphagenome_track_metadata_mouse: /path/to/track_metadata_mouse.parquet
+checkpoints:
+  alphagenome_all_folds: /path/to/model_all_folds.safetensors
+  cerberus_dir: /path/to/cerberus_r1
+software:
+  inference_python: /path/to/validated/inference/env/bin/python
+  baskerville_src: /path/to/baskerville/src/baskerville

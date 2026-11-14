@@ -1,0 +1,2 @@
+figure	panel	analysis	benchmark_config	numerical_output	render_command	status
+figure_2	2a	model input/target schematic	figures/figure_2/config.yaml	figures/figure_2/assets/model_inputs_2a.svg	python figures/figure_2/render.py	tracked artwork; no numerical calculation

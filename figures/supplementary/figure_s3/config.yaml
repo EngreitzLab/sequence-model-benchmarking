@@ -1,0 +1,22 @@
+# Supplementary Figure S3 layout (from the S3 display_config.json, version S3_v17_mean_basal_row4).
+canvas_mm: [180, 200]
+dpi: 450
+# [x, y, width, height] in mm from the top-left corner.
+placements_mm:
+  a: [0, 0, 100, 50]
+  b: [100, 0, 40, 50]
+  c: [140, 0, 40, 50]
+  d: [0, 51, 30, 47]
+  e: [30, 51, 30, 47]
+  f: [60, 51, 30, 47]
+  g: [90, 51, 30, 47]
+  h: [120, 51, 30, 47]
+  i: [150, 51, 30, 47]
+  j: [0, 103, 45, 47]
+  k: [45, 103, 45, 47]
+  l: [90, 103, 45, 47]
+  m: [135, 103, 45, 47]
+  n: [0, 151, 45, 44]
+  o: [45, 151, 45, 44]
+  p: [90, 151, 45, 44]
+  q: [135, 151, 45, 44]

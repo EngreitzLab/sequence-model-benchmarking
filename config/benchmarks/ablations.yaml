@@ -1,0 +1,61 @@
+# Sequence-ablation analyses (Figure 2d, S2b-g). See docs/benchmarks/ablations.md.
+# All analyses: AlphaGenome permutation score = -mean focal log2 fold change of
+# the K562 polyA+ RNA-seq exon sum (track 571); larger = stronger enhancing effect.
+# AUPRC: vendored CRISPR_comparison calculate_performance_one_pred (unweighted).
+# Labels: Regulated (Significant and negative EffectSize); ValidConnection required.
+
+regional:
+  artifact: ablations_regional_k562_v1
+  regions: [enhancer, enhancer_flanks, promoter, promoter_flanks, internal]
+  reference_shuffles: [0, 1, 2]
+  focal_permutations: 10
+  focal_width_bp: 2000
+  track_index: 571
+  # Fixed cohort; empty or unchanged reference masks stay in.
+  n_pairs: 9512
+  n_positive: 387
+  # Figure 2d: RNA = mean over pairs and shuffles of the linear percent
+  # decrease 100*(1-(edited+eps)/(native+eps)); AUPRC = 100*(native-edited)/native
+  # per shuffle, then the mean of three shuffles.
+  epsilon: 1.0e-8
+  # S2b: per-pair percent decreases averaged over shuffles, then by class.
+  s2b_bootstrap:
+    unit: target gene
+    iterations: 10000
+    seed: 42
+    rng: numpy PCG64 (default_rng), draws generated in blocks
+    batch: 250
+  # S2c: Spearman (average ranks) over all 9,512 pairs; scatter shows positives.
+  # Ablated score = mean of three shuffles; ablated RNA = mean of three log2 sums.
+
+feature:
+  artifact: ablations_feature_k562_v1
+  ranges: [Eprox20k_each_side, internal, Gprox20k_each_side]
+  features: [cand, prom, exon, ctcf]
+  translated_controls: 4
+  focal_permutations: 3
+  # Cohort per feature/range: pairs scored in the actual-mask run (actual
+  # mask_bp > 0); native, actual and all four controls use these pair IDs.
+  bootstrap:
+    unit: target gene
+    iterations: 1000
+    seed: 42
+    rng: R sample.int, set.seed(seed) at the start of each condition
+  # S2d plots the four actual-minus-translated AUPRC contrasts and their mean.
+
+composition:
+  artifact: ablations_composition_k562_v1
+  fractions: [25, 50, 75, 100]
+  focal_permutations: 10
+  # Cohort: ValidConnection pairs that are scored, in context and finite in
+  # every one of the 34 inputs (native score, native reference RNA, 32 edits).
+  n_pairs: 9514
+  n_positive: 351
+  # Statistics: edited AUPRC - native AUPRC; mean over pairs of the log2 RNA
+  # change (edited ref_log2_sum - native reference-only ref_log2_sum).
+  bootstrap:
+    unit: target gene
+    iterations: 1000
+    seed: 42
+    rng: R sample.int, set.seed(seed) once
+  # S2g: distributed layout, Spearman over all pairs; scatter shows positives.

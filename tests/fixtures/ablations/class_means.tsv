@@ -1,0 +1,6 @@
+gene_id	class	value_a	value_b
+A	positive	10	-5
+A	negative	0	1
+B	negative	20	3
+C	positive	30	0
+C	positive	50	2

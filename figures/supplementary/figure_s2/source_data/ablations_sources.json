@@ -1,0 +1,66 @@
+{
+  "figures/figure_2/source_data/2d_replicates.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2d/source_data.tsv",
+    "sha256": "2dc6d713ac057456a67998a7875b10c7ee8d35cedefabeae016904713fcb3463"
+  },
+  "figures/figure_2/source_data/2d_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2d/statistics.tsv",
+    "sha256": "b7ecc274e573fbe5e126767498f99af662a8044a15052c58b6489fe1986f7095"
+  },
+  "figures/figure_2/source_data/2d_primary_r_auprc.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/figure_2/analysis/regional_nonexonic/primary_r_auprc.tsv",
+    "sha256": "b593d12f3cf9de8ff73d1e0ce03d5cf979ad5723fcf1a7a87668af742b1204fe"
+  },
+  "figures/supplementary/figure_s2/source_data/s2b_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2b/statistics.tsv",
+    "sha256": "052328205cf733b9f50c4048f169c2d83b2024964c42d574270dad5a2d686092"
+  },
+  "figures/supplementary/figure_s2/source_data/s2b_plotted_data.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2b/plotted_data.tsv",
+    "sha256": "0a68133a415c8f0fcafb7911d792a07270d3895f32faabe9f1c9b715747c861e"
+  },
+  "figures/supplementary/figure_s2/source_data/s2c_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2c/statistics.tsv",
+    "sha256": "b56cf157d23928d156bb71bb90cbbac6341203e2cebc0beccd5e32bba77a1dcd"
+  },
+  "figures/supplementary/figure_s2/source_data/s2d_contributors.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/contributors.tsv",
+    "sha256": "505b08c4fbbfe3d25d069c82aecb8234cf945db2058b079b19384aca5748830f"
+  },
+  "figures/supplementary/figure_s2/source_data/s2d_bar_summaries.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/bar_summaries.tsv",
+    "sha256": "174bf229ffe8c347fcdf24c573df4d9dbcb256bf82272b6e046174b4b9c46e66"
+  },
+  "figures/supplementary/figure_s2/source_data/s2d_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/statistics.tsv",
+    "sha256": "5098dc5fb66052146016c210d07b417d1c54cc392a6fb98f720f5f93c0db0ae9"
+  },
+  "figures/supplementary/figure_s2/source_data/s2d_cohort_counts.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/cohort_counts.tsv",
+    "sha256": "a7a5cd68abb6aacbee31e5c20abaf5a875310077ded544cb73f12f075883409c"
+  },
+  "figures/supplementary/figure_s2/source_data/s2e_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2e/statistics.tsv",
+    "sha256": "fda90a73dc3d788f0d254d414a9c24d282fc00a05d39451662bce2447c0f6024"
+  },
+  "figures/supplementary/figure_s2/source_data/s2f_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/statistics.tsv",
+    "sha256": "290134762917a46822ad555fca6458e17a15412906a4f051240ddaf9a7866858"
+  },
+  "figures/supplementary/figure_s2/source_data/s2f_primary_auprc.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/primary_auprc.tsv",
+    "sha256": "8e7368f93be41725696fea0e74f39fc38cfe56640bf9539b2a5651f234a30442"
+  },
+  "figures/supplementary/figure_s2/source_data/s2g_statistics.tsv": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2g/statistics.tsv",
+    "sha256": "059eb26a46c5bc862b711072ccbd673293afcfec38b9328714260e2626d5e8f7"
+  },
+  "figures/supplementary/figure_s2/assets/s2d_schematic.svg": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/assets/cartoon.svg",
+    "sha256": "822a11e33ba1a5aa91c4327b8ab48c1861d585a84646018a0a30523e488e59a5"
+  },
+  "figures/supplementary/figure_s2/assets/s2f_schematic.svg": {
+    "source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/assets/cartoon.svg",
+    "sha256": "57057cc171aa2eafb7167f36028b37f951211711222b3a72bcc31dea752f6af7"
+  }
+}

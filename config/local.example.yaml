@@ -1,0 +1,37 @@
+# Copy to config/local.yaml (untracked) and edit. Values here override
+# config/config.yaml. Relative paths resolve from the repository root.
+
+# Where downloaded or staged artifacts live (<data_dir>/<artifact_id>/...).
+# For the author-side staging route, point this at the staging output:
+#   data_dir: results/release
+data_dir: resources/data
+
+results_dir: results
+
+# Point individual artifact IDs elsewhere without moving files.
+# artifact_overrides:
+#   crispri_k562_benchmark_v1: /path/to/crispri_k562_benchmark_v1
+
+software:
+  python: /path/to/envs/analysis/bin/python
+  rscript: /path/to/envs/analysis/bin/Rscript
+  # Optional existing Python package directory; unnecessary in smb-analysis.
+  extra_pythonpath: null
+  r_libs: null
+  arial_font_dir: null
+
+# Reference data for the inference route only (not needed to reproduce
+# statistics and figures from released predictions).
+reference:
+  hg38_fasta: /path/to/hg38.fa
+  mm10_fasta: /path/to/mm10.fa
+  gencode_v46_annotation: /path/to/gencode.v46.annotation.parquet
+  alphagenome_track_metadata_human: /path/to/track_metadata_human.parquet
+
+# Model checkpoints for the inference route only.
+checkpoints:
+  alphagenome_all_folds: /path/to/model_all_folds.safetensors
+
+# Author-side release staging only: root of the research workspace from which
+# workflow/scripts/release/ extracts release artifacts. Not used by analyses.
+research_root: null

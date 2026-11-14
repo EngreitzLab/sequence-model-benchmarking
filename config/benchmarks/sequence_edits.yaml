@@ -1,0 +1,89 @@
+# Sequence-edit benchmark (Figure 1e-h): Variant-EFFECTS and SWAP-seq PPIF
+# edits in THP-1 cells against AlphaGenome, Cerberus, Borzoi and Enformer.
+# Selected analysis: research record task12_swap_correction_20261110.
+# Definitions here are read by workflow/scripts/sequence_edits/*.py and
+# documented in docs/benchmarks/sequence_edits.md.
+
+version: sequence_edits_v1
+genome: hg38
+
+artifacts:
+  observations: sequence_edits_observations_v1
+  predictions: sequence_edits_predictions_v1
+  profile_crops: sequence_edits_profile_crops_v1  # optional reduction check
+reference_annotation: resources/reference/sequence_edits_ppif_annotation.json
+
+# Readouts. Coordinates are hg38, 0-based half-open.
+readouts:
+  cage:
+    biosample: THP-1
+    interval: [chr10, 79347084, 79347852]  # 768 bp centred on PPIF TSS 79347468
+    pseudocount_per_reference_base: 0.0
+    tracks: {ag: [148, 421], cerberus: [1222, 1223], borzoi: [86, 87], enformer: [4718]}
+  rna:
+    biosample: CD14 monocyte (proxy for THP-1)
+    mask: GENCODE v46 PPIF exon union (2,671 bp)
+    mask_bp: 2671
+    pseudocount_per_reference_base: 0.001
+    tracks: {ag: [41], cerberus: [3319], borzoi: [6292]}
+
+# Ensemble members = checkpoints x orientations at zero shift. Reference and
+# alternate signals are averaged separately over members before the ratio.
+members: {ag: 2, cerberus: 16, borzoi: 8, enformer: 2}
+shift_bp: 0
+
+# Seven model/readout series, in panel 1g/1h order.
+series: [ag_cage, ag_rna, cerberus_cage, cerberus_rna, borzoi_cage, borzoi_rna, enformer_cage]
+scatter_series: [ag_rna, cerberus_rna]  # panels 1e, 1f
+
+# Construct -> edit aggregation.
+variant_effects:
+  # One alternate sequence per edit. Observed effects: Table S3 percent change
+  # for the 219 published alleles; 100 * IGVF effect_size for the 3 others.
+  distance: reference-allele midpoint (start + len(ref)/2) to the PPIF TSS
+swap_seq:
+  # Mirrors the experimental edit effect (EngreitzLab/Swap-seq
+  # workflow/scripts/swapseq_edit_effects.py, example/config/config.json):
+  # arithmetic mean of barcode percent effects within each design group,
+  # equal mean over design groups within each retained FlowFISH replicate,
+  # equal mean over retained replicates. Applied to construct predictions in
+  # percent space through per-construct weights.
+  excluded_replicates: [[1, 4], [1, 5]]  # [BioRep, FFRep]
+  minimum_barcodes_per_design_group: 2
+  new_overlap_groups_exempt_from_minimum: true
+  expected_retained_constructs: 452
+  expected_excluded_constructs: ["chr10:81107490-81108294_PPIF_intron_1_116_Barcode-1_461"]
+  endpoint_tolerance_pp: 1.0e-10
+  distance: absolute source column "Distance to PPIF TSS (kb)"
+  biological_exclusions:
+    "chr10:81205332-81205751_ZCCHC24_promoter_Peak121_207": "Excluded by the SWAP-seq collaborator because the effect could be trans rather than cis; communicated through the user on 2026-10-15."
+
+percent_conversion: 100 * expm1(ln_fc)
+
+# Cohort: every series eligible (complete effective context) and finite;
+# all significance levels; biological exclusions removed.
+cohort: shared_all
+distance_threshold_bp: 10000  # proximal <= threshold (boundary inclusive)
+expected_counts:
+  ve: {Proximal: 124, Distal: 98}
+  swap: {Proximal: 33, Distal: 69}
+  pooled: {Proximal: 157, Distal: 167}
+
+# Proximal-minus-distal contrasts on the pooled RNA-seq scatter (1e, 1f).
+contrasts:
+  series: [ag_rna, cerberus_rna]
+  metrics: [pearson_r, ccc]
+  bootstrap_iterations: 10000
+  seed: 42
+  unit: edit
+  strata: distance_group
+  method: two-sided percentile-bootstrap confidence-interval inversion (R boot 1.3-32)
+
+# Marginal densities for 1e/1f (display aid, computed before rendering).
+marginal_densities:
+  kernel: gaussian
+  bandwidth: scott_pooled_observed  # sd(observed, ddof=1) * n^(-1/5)
+  grid_points: 1024
+  offset_fraction_of_maximum: 0.5
+  axis_headroom: 1.08
+  axis_limits_rule: "[min(-105, floor(min/25)*25-5), max(55, ceil(max/25)*25+5)]"

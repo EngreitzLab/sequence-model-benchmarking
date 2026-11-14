@@ -1,0 +1,18 @@
+analysis	feature	source_column	label	family
+fig2c	distanceToTSS.Feature	DNASE::distanceToTSS.Feature	Distance to TSS	Distance & 3D Context
+fig2c	contactFrequency.Feature	DNASE::contactFrequency.Feature	3D contact	Distance & 3D Context
+fig2c	ubiquitousExpressedGene.Feature	DNASE::ubiquitousExpressedGene.Feature	Ubiquitous expr.	Promoter and Gene
+fig2c	normalizedDNase_prom.Feature	DNASE::normalizedDNase_prom.Feature	DNase (prom.)	Promoter and Gene
+fig2c	numTSSEnhGene.Feature	DNASE::numTSSEnhGene.Feature	Intervening TSSs	Genomic Context
+fig2c	numCandidateEnhGene.Feature	DNASE::numCandidateEnhGene.Feature	Intervening peaks	Genomic Context
+fig2c	sumNearbyEnhancers.Feature	DNASE::sumNearbyEnhancers.Feature	Nearby activity	Genomic Context
+fig2c	ABC.Score.Feature	DNASE::ABC.Score.Feature	ABC score	Scores and Correlations
+s2a	distanceToTSS.Feature	distanceToTSS.Feature	Distance to TSS	Distance & 3D Context
+s2a	3DContact.Feature	3DContact.Feature	3D contact	Distance & 3D Context
+s2a	inTAD.Feature	inTAD.Feature	In TAD	Distance & 3D Context
+s2a	ubiquitousExpressedGene.Feature	ubiquitousExpressedGene.Feature	Ubiquitous expr.	Promoter and Gene
+s2a	P2PromoterClass.Feature	P2PromoterClass.Feature	P2 class	Promoter and Gene
+s2a	normalizedDNase_prom.Feature	normalizedDNase_prom.Feature	DNase (prom.)	Promoter and Gene
+s2a	normalizedEP300_enh.Feature	normalizedEP300_enh.Feature	EP300 (enh.)	Enhancer
+s2a	normalizedDNase_enh.Feature	normalizedDNase_enh.Feature	DNase (enh.)	Enhancer
+s2a	normalizedH3K27ac_enh.Feature	normalizedH3K27ac_enh.Feature	H3K27ac (enh.)	Enhancer

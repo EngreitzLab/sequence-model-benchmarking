@@ -1,0 +1,5 @@
+figure	panel	analysis	benchmark_config	numerical_output	render_command	status
+figure_1	1e	sequence_edits	config/benchmarks/sequence_edits.yaml	results/sequence_edits/statistics/statistics.tsv	python figures/figure_1/render_sequence_edits.py --results results/sequence_edits --out-dir results/figures/figure_1	reproduced
+figure_1	1f	sequence_edits	config/benchmarks/sequence_edits.yaml	results/sequence_edits/statistics/statistics.tsv	python figures/figure_1/render_sequence_edits.py --results results/sequence_edits --out-dir results/figures/figure_1	reproduced
+figure_1	1g	sequence_edits	config/benchmarks/sequence_edits.yaml	results/sequence_edits/statistics/statistics.tsv	python figures/figure_1/render_sequence_edits.py --results results/sequence_edits --out-dir results/figures/figure_1	reproduced
+figure_1	1h	sequence_edits	config/benchmarks/sequence_edits.yaml	results/sequence_edits/statistics/statistics.tsv	python figures/figure_1/render_sequence_edits.py --results results/sequence_edits --out-dir results/figures/figure_1	reproduced

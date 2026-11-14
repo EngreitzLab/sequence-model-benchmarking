@@ -1,0 +1,169 @@
+# Author-side verification of the migrated scorer core against the saved
+# research outputs (workflow/scripts/scoring/verify_saved_outputs.py).
+# Paths are relative to research_root (config/local.yaml). Nothing here is
+# read by the paper_statistics or paper_figures targets.
+
+reference:
+  fasta: sp_analysis/data/hg38/hg38.fa
+  annotation: sp_analysis/data/hg38/gencode.v46.annotation.parquet
+  metadata: sp_analysis/data/hg38/track_metadata_human.parquet
+
+benchmarks:
+  k562: CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz
+  heldout: CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz
+
+inputs:
+  k562: sp_analysis/data/CRISPRi/K562_pairs_input.tsv
+  heldout_prefix: sp_analysis/data/CRISPRi/heldout/heldout_pairs
+  prefilter_dir: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/inputs
+
+alphagenome_permutation:
+  - id: ag_perm_midpoint_k562
+    path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_permutation/scores/scores_midpoint_centered_10perm.tsv
+    pairs: k562
+    center: midpoint
+    fixed_context: null
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_element_k562
+    path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_permutation/scores/scores_element_centered.tsv
+    pairs: k562
+    center: element
+    fixed_context: null
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_fixed_128kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_128kb.tsv
+    pairs: reachable_512kb
+    center: midpoint
+    fixed_context: 131072
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_fixed_256kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_256kb_40gb_64g.tsv
+    pairs: reachable_512kb
+    center: midpoint
+    fixed_context: 262144
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_fixed_512kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_512kb_80gb_128g.tsv
+    pairs: reachable_512kb
+    center: midpoint
+    fixed_context: 524288
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_fixed_1mb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/scores_midpoint_fixed_1mb_80gb_64g.tsv
+    pairs: reachable_512kb
+    center: midpoint
+    fixed_context: 1048576
+    ontology: EFO:0002067
+    tracks: [571]
+  - id: ag_perm_heldout_GM12878
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_GM12878.tsv
+    pairs: heldout_GM12878
+    center: midpoint
+    fixed_context: null
+    ontology: EFO:0002784
+    tracks: [132, 133, 403, 404, 573]
+  - id: ag_perm_heldout_HCT116
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_HCT116.tsv
+    pairs: heldout_HCT116
+    center: midpoint
+    fixed_context: null
+    ontology: EFO:0002824
+    tracks: [136, 407, 577]
+  - id: ag_perm_heldout_Jurkat
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_Jurkat.tsv
+    pairs: heldout_Jurkat
+    center: midpoint
+    fixed_context: null
+    ontology: CLO:0007045
+    tracks: [566]
+  - id: ag_perm_heldout_WTC11
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/scramble_midpoint_10perm_2kb_custom_rna_WTC11.tsv
+    pairs: heldout_WTC11
+    center: midpoint
+    fixed_context: null
+    ontology: EFO:0009747
+    tracks: [160, 431, 586]
+
+alphagenome_gradient:
+  - id: ag_grad_dual_1mb_k562
+    path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_rna_grad/scores/rna_grad_dual_window_v3.tsv
+    pairs: k562
+    context: 1048576
+    dual_window: true
+    nan_out_of_context: false
+  - id: ag_grad_centered_1mb_k562
+    path: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_rna_grad/scores/rna_grad_centered_v3.tsv
+    pairs: k562
+    context: 1048576
+    dual_window: false
+    nan_out_of_context: false
+  - id: ag_grad_dual_128kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_128kb__scores.tsv
+    pairs: k562
+    context: 131072
+    dual_window: true
+    nan_out_of_context: true
+  - id: ag_grad_dual_256kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_256kb__scores.tsv
+    pairs: k562
+    context: 262144
+    dual_window: true
+    nan_out_of_context: true
+  - id: ag_grad_dual_512kb
+    path: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/window_size/scores/rna_grad_dual_window_512kb__scores.tsv
+    pairs: k562
+    context: 524288
+    dual_window: true
+    nan_out_of_context: true
+  - id: ag_grad_heldout_GM12878
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/rna_dual_window_GM12878.tsv
+    pairs: heldout_GM12878
+    context: 1048576
+    dual_window: true
+    nan_out_of_context: false
+  - id: ag_grad_heldout_HCT116
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/rna_dual_window_HCT116.tsv
+    pairs: heldout_HCT116
+    context: 1048576
+    dual_window: true
+    nan_out_of_context: false
+  - id: ag_grad_heldout_Jurkat
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/rna_dual_window_Jurkat.tsv
+    pairs: heldout_Jurkat
+    context: 1048576
+    dual_window: true
+    nan_out_of_context: false
+  - id: ag_grad_heldout_WTC11
+    path: sp_analysis/sp_AlphaGenome/results/task2_generalizability_2026-04-27/AG_heldout/scores/rna_dual_window_WTC11.tsv
+    pairs: heldout_WTC11
+    context: 1048576
+    dual_window: true
+    nan_out_of_context: false
+
+# Re-run of the default midpoint permutation scorer with June 2026 code
+# (same settings as ag_perm_midpoint_k562); used to show that the legacy seed
+# stream reproduces the released scores.
+alphagenome_rerun:
+  reference: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/AG_permutation/scores/scores_midpoint_centered_10perm.tsv
+  rerun: sp_analysis/sp_AlphaGenome/results/task1_AG_rE2G_2026-04-06/verification/2026-06-06_no_drift_doc_edge_fixes/permutation_midpoint/scores.tsv
+
+cerberus:
+  prepared_dir: sp_analysis/data/task14_cerberus_crispri/prepared/r1
+  run_root: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026
+  candidate_tracks: sp_analysis/data/task14_cerberus_crispri/metadata/candidate_tracks.tsv
+  experiment_dir: sp_analysis/data/task14_cerberus_crispri/metadata
+  cohorts:
+    primary_K562: k562
+    heldout_K562: heldout_K562
+    heldout_GM12878: heldout_GM12878
+    heldout_HCT116: heldout_HCT116
+    heldout_Jurkat: heldout_Jurkat
+    heldout_WTC11: heldout_WTC11
+
+# Research implementation of the shuffle, for an output-equivalence check.
+research_scorer: sp_analysis/sp_AlphaGenome/scripts/scoring/variant_scorer_common.py

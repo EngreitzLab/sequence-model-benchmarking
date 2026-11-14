@@ -1,0 +1,53 @@
+figure: figure_1
+width_mm: 180
+height_mm: 200
+panels:
+- id: 1a
+  svg: results/figures/figure_1/1a.svg
+  x_mm: 0
+  y_mm: 4
+  width_mm: 53
+  letter: a
+- id: 1b1
+  svg: results/figures/figure_1/1b1.svg
+  x_mm: 53
+  y_mm: 4
+  width_mm: 63
+  letter: b
+- id: 1b2
+  svg: results/figures/figure_1/1b2.svg
+  x_mm: 116
+  y_mm: 4
+  width_mm: 63
+- id: 1c
+  svg: results/figures/figure_1/1c.svg
+  x_mm: 0
+  y_mm: 72
+  width_mm: 121
+  letter: c
+- id: 1d
+  svg: results/figures/figure_1/1d.svg
+  x_mm: 123
+  y_mm: 72
+  width_mm: 57
+  letter: d
+- id: 1e
+  svg: results/figures/figure_1/1e.svg
+  x_mm: 0
+  y_mm: 142
+  letter: e
+- id: 1f
+  svg: results/figures/figure_1/1f.svg
+  x_mm: 46
+  y_mm: 142
+  letter: f
+- id: 1g
+  svg: results/figures/figure_1/1g.svg
+  x_mm: 92
+  y_mm: 142
+  letter: g
+- id: 1h
+  svg: results/figures/figure_1/1h.svg
+  x_mm: 136
+  y_mm: 142
+  letter: h

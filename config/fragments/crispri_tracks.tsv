@@ -1,0 +1,6 @@
+model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
+ag_permutation_midpoint	human	rna_seq	571	polyA plus RNA-seq	K562	.	UNRESOLVED		Figure1b/c;Figure2b/c;S2a
+ag_permutation_midpoint	human	rna_seq	573	polyA plus RNA-seq	GM12878	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	577	polyA plus RNA-seq	HCT116	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	566	polyA plus RNA-seq	Jurkat, Clone E6-1	.	UNRESOLVED		Figure1d;S1c/d
+ag_permutation_midpoint	human	rna_seq	586	total RNA-seq	WTC11	.	UNRESOLVED		Figure1d;S1c/d

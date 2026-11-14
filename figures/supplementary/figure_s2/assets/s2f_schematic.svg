@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="40mm" viewBox="0 0 28 40" version="1.1"><g transform="translate(-87,-56)"><g id="2f_cartoon_panel_2f_cartoon" transform="translate(87,56) scale(1.0)"><text x="14.5" y="4.7" font-family="Arial" font-size="2.1166666666666663" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="6">Centered shuffle</text><g transform="translate(1.5,8) scale(0.047) translate(-48,-255)"><path d="M 48 255 L 552 255" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" />
+  <path d="M 96 255 L 164 255" fill="none" stroke="#E6A04B" stroke-width="16" stroke-linecap="round" />
+  <path d="M 404 255 L 472 255" fill="none" stroke="#75A878" stroke-width="16" stroke-linecap="round" />
+  <path d="M 483.2 255 L 520 255" fill="none" stroke="#4C86B5" stroke-width="16" stroke-linecap="round" />
+  <rect x="234.4" y="233" width="99.2" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  </g><text x="14.5" y="18.7" font-family="Arial" font-size="2.1166666666666663" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="6">Distributed shuffle</text><g transform="translate(1.5,22) scale(0.047) translate(-48,-555)"><path d="M 48 555 L 552 555" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" />
+  <path d="M 96 555 L 164 555" fill="none" stroke="#E6A04B" stroke-width="16" stroke-linecap="round" />
+  <path d="M 404 555 L 472 555" fill="none" stroke="#75A878" stroke-width="16" stroke-linecap="round" />
+  <path d="M 483.2 555 L 520 555" fill="none" stroke="#4C86B5" stroke-width="16" stroke-linecap="round" />
+  <rect x="186.24" y="533" width="24" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  <rect x="229.12" y="533" width="24" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  <rect x="272" y="533" width="24" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  <rect x="314.88" y="533" width="24" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  <rect x="357.76" y="533" width="24" height="44" rx="4.8" fill="#D93B36" fill-opacity=".16" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="butt" />
+  </g><text x="14.5" y="30.7" font-family="Arial" font-size="1.7638888888888886" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="5">Random single bp shuffle</text><g transform="translate(1.5,34) scale(0.047) translate(-48,-855)"><path d="M 48 855 L 552 855" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" />
+  <path d="M 96 855 L 164 855" fill="none" stroke="#E6A04B" stroke-width="16" stroke-linecap="round" />
+  <path d="M 404 855 L 472 855" fill="none" stroke="#75A878" stroke-width="16" stroke-linecap="round" />
+  <path d="M 483.2 855 L 520 855" fill="none" stroke="#4C86B5" stroke-width="16" stroke-linecap="round" />
+  <path d="M 182.72 833 L 182.72 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 193.6 833 L 193.6 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 211.36 833 L 211.36 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 229.52 833 L 229.52 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 242.64 833 L 242.64 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 256.96 833 L 256.96 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 266.4 833 L 266.4 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 277.84 833 L 277.84 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 293.2 833 L 293.2 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 305.6 833 L 305.6 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 319.68 833 L 319.68 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 334.16 833 L 334.16 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 354.16 833 L 354.16 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 371.6 833 L 371.6 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+  <path d="M 387.12 833 L 387.12 877" fill="none" stroke="#D93B36" stroke-width="2.4" stroke-dasharray="5,3.5" stroke-linecap="butt" />
+</g><text x="5.5" y="11.5" font-family="Arial" font-size="1.7638888888888886" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="5">Enhancer</text><text x="18" y="11.5" font-family="Arial" font-size="1.7638888888888886" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="5">Gene</text><text x="24" y="14" font-family="Arial" font-size="1.7638888888888886" font-weight="normal" fill="#000000" text-anchor="middle" data-display-font-pt="5">Promoter</text></g></g></svg>

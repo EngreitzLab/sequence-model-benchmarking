@@ -1,0 +1,40 @@
+figure: figure_s2
+width_mm: 180
+height_mm: 188
+panels:
+- id: s2a
+  svg: results/figures/figure_s2/s2a.svg
+  x_mm: 0
+  y_mm: 0
+  width_mm: 52
+  letter: a
+- id: s2b
+  svg: results/figures/figure_s2/s2b.svg
+  x_mm: 52
+  y_mm: 0
+  width_mm: 38
+- id: s2c
+  svg: results/figures/figure_s2/s2c.svg
+  x_mm: 90
+  y_mm: 0
+  width_mm: 90
+- id: s2d
+  svg: results/figures/figure_s2/s2d.svg
+  x_mm: 0
+  y_mm: 60
+  width_mm: 90
+- id: s2f
+  svg: results/figures/figure_s2/s2f.svg
+  x_mm: 90
+  y_mm: 60
+  width_mm: 90
+- id: s2e
+  svg: results/figures/figure_s2/s2e.svg
+  x_mm: 0
+  y_mm: 110
+  width_mm: 90
+- id: s2g
+  svg: results/figures/figure_s2/s2g.svg
+  x_mm: 90
+  y_mm: 110
+  width_mm: 90

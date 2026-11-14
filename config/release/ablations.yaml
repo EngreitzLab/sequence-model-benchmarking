@@ -1,0 +1,67 @@
+# Source map for workflow/scripts/release/stage_ablations.py.
+# Paths are relative to research_root (config/local.yaml). Staging copies
+# selected columns verbatim (as text) and never rewrites numerical values.
+
+labels: sp_analysis/data/CRISPRi/EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz
+
+regional:
+  artifact_id: ablations_regional_k562_v1
+  # Native control from the original (round 5) regional experiment; reused by
+  # the exon-protected experiment (round 6).
+  native: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round5_2026-10-13/scores/native.tsv
+  edited_dir: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/scores
+  geometry: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11/internal_scramble_round6_2026-10-15/inputs/cohort_geometry.tsv
+  regions: [enhancer, enhancer_flanks, promoter, promoter_flanks, internal]
+  backgrounds: [0, 1, 2]
+
+feature:
+  artifact_id: ablations_feature_k562_v1
+  root: sp_analysis/sp_AlphaGenome/results/task9_AG_interpretability/internal_ablations/production_v3_flank20k_protect1k/production
+  native: scores/native_n3.tsv
+  plan: inputs/active_conditions.tsv
+
+composition:
+  artifact_id: ablations_composition_k562_v1
+  task5: sp_analysis/sp_AlphaGenome/results/task5_AG_mechanistic_2026-05-11
+  native_score: standard_permutation/scores/scores_midpoint_adaptive_standard_10perm.tsv
+  native_rna: reference_scores/scores/scores_midpoint_adaptive_ref_only.tsv
+  historical:
+    # condition: path relative to task5
+    centered_dinucleotide_25: internal_scramble_round2/scores/scores_midpoint_adaptive_internal_25_as_ref.tsv
+    centered_dinucleotide_50: internal_scramble_round2/scores/scores_midpoint_adaptive_internal_50_as_ref.tsv
+    centered_dinucleotide_75: internal_scramble_round2/scores/scores_midpoint_adaptive_internal_75_as_ref.tsv
+    centered_dinucleotide_100: internal_scramble_round2/scores/scores_midpoint_adaptive_internal_100_as_ref.tsv
+    distributed_dinucleotide_25: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_even100_25_as_ref.tsv
+    distributed_dinucleotide_50: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_even100_50_as_ref.tsv
+    distributed_dinucleotide_75: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_even100_75_as_ref.tsv
+    distributed_dinucleotide_100: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_even100_100_as_ref.tsv
+    singlebase_permutation_25: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_random1_25_as_ref.tsv
+    singlebase_permutation_50: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_random1_50_as_ref.tsv
+    singlebase_permutation_75: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_random1_75_as_ref.tsv
+    singlebase_permutation_100: internal_scramble_round3/scores/scores_midpoint_adaptive_internal_random1_100_as_ref.tsv
+  # Round 4 batch: twenty permutation/uniform conditions.
+  batch: sp_analysis/sp_AlphaGenome/config/task5_internal_composition_2026-10-09.json
+  # The batch file records result_dir relative to this directory.
+  batch_root: sp_analysis
+
+# Compact frozen publication tables copied into figures/*/source_data/.
+frozen_tables:
+  figures/figure_2/source_data/2d_replicates.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2d/source_data.tsv
+  figures/figure_2/source_data/2d_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2d/statistics.tsv
+  figures/figure_2/source_data/2d_primary_r_auprc.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/analysis/regional_nonexonic/primary_r_auprc.tsv
+  figures/supplementary/figure_s2/source_data/s2b_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2b/statistics.tsv
+  figures/supplementary/figure_s2/source_data/s2b_plotted_data.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2b/plotted_data.tsv
+  figures/supplementary/figure_s2/source_data/s2c_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2c/statistics.tsv
+  figures/supplementary/figure_s2/source_data/s2d_contributors.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/contributors.tsv
+  figures/supplementary/figure_s2/source_data/s2d_bar_summaries.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/bar_summaries.tsv
+  figures/supplementary/figure_s2/source_data/s2d_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/statistics.tsv
+  figures/supplementary/figure_s2/source_data/s2d_cohort_counts.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/cohort_counts.tsv
+  figures/supplementary/figure_s2/source_data/s2e_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2e/statistics.tsv
+  figures/supplementary/figure_s2/source_data/s2f_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/statistics.tsv
+  figures/supplementary/figure_s2/source_data/s2f_primary_auprc.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/primary_auprc.tsv
+  figures/supplementary/figure_s2/source_data/s2g_statistics.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2g/statistics.tsv
+
+# Schematics required by S2d and S2f.
+assets:
+  figures/supplementary/figure_s2/assets/s2d_schematic.svg: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2d/assets/cartoon.svg
+  figures/supplementary/figure_s2/assets/s2f_schematic.svg: sp_analysis/sp_AlphaGenome/figures/supplementary/S_2/S2f/assets/cartoon.svg

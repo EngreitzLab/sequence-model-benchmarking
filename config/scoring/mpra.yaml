@@ -1,0 +1,18 @@
+# Forward inference for the full-construct and matched-background RNA readouts.
+# Input construction is frozen to the released design; this does not choose hosts.
+organism: human
+organism_index: 0
+head: rna_seq
+track_index: 571
+resolution: 1
+biosample: K562
+ontology: EFO:0002067
+strand: .
+shards: 32
+batch_size: 2
+checkpoint_every: 50
+reporter_condition: full_construct
+reporter_region: reporter_exon_union_with_barcode
+endogenous_region: target_exon_union
+# The archived all-fold checkpoint. Scoring a different checkpoint is a new run.
+archived_checkpoint_sha256: 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595

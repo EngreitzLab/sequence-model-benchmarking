@@ -1,0 +1,54 @@
+track_index	identifier	source	assay	clip	scale	sum_stat	strand_pair	description	group	cell	file_accession	experiment	assay_title	biosample_summary	strand
+3139	ENCFF470BSF+	encode	rna	500	0.3	sum_sqrt	3140	RNA:GM12878	encode-rna	GM12878	ENCFF470BSF	ENCSR000AEC	total RNA-seq	Homo sapiens GM12878	+
+3140	ENCFF470BSF-	encode	rna	500	0.3	sum_sqrt	3139	RNA:GM12878	encode-rna	GM12878	ENCFF470BSF	ENCSR000AEC	total RNA-seq	Homo sapiens GM12878	-
+3141	ENCFF617ZDV+	encode	rna	500	0.3	sum_sqrt	3142	RNA:GM12878	encode-rna	GM12878	ENCFF617ZDV	ENCSR000AED	polyA plus RNA-seq	Homo sapiens GM12878	+
+3142	ENCFF617ZDV-	encode	rna	500	0.3	sum_sqrt	3141	RNA:GM12878	encode-rna	GM12878	ENCFF617ZDV	ENCSR000AED	polyA plus RNA-seq	Homo sapiens GM12878	-
+3143	ENCFF993POP+	encode	rna	500	0.3	sum_sqrt	3144	RNA:GM12878	encode-rna	GM12878	ENCFF993POP	ENCSR000AEE	total RNA-seq	Homo sapiens GM12878	+
+3144	ENCFF993POP-	encode	rna	500	0.3	sum_sqrt	3143	RNA:GM12878	encode-rna	GM12878	ENCFF993POP	ENCSR000AEE	total RNA-seq	Homo sapiens GM12878	-
+3145	ENCFF678ITA+	encode	rna	500	0.3	sum_sqrt	3146	RNA:GM12878	encode-rna	GM12878	ENCFF678ITA	ENCSR000AEF	polyA plus RNA-seq	Homo sapiens GM12878	+
+3146	ENCFF678ITA-	encode	rna	500	0.3	sum_sqrt	3145	RNA:GM12878	encode-rna	GM12878	ENCFF678ITA	ENCSR000AEF	polyA plus RNA-seq	Homo sapiens GM12878	-
+3147	ENCFF812WIL	encode	rna	500	0.3	sum_sqrt	3147	RNA:GM12878	encode-rna	GM12878	ENCFF812WIL	ENCSR000AEG	polyA plus RNA-seq	Homo sapiens GM12878	.
+3148	ENCFF142WGV	encode	rna	500	0.3	sum_sqrt	3148	RNA:GM12878	encode-rna	GM12878	ENCFF142WGV	ENCSR000AEH	polyA plus RNA-seq	Homo sapiens GM12878	.
+3149	ENCFF980ZHM+	encode	rna	500	0.3	sum_sqrt	3150	RNA:K562	encode-rna	K562	ENCFF980ZHM	ENCSR000AEL	total RNA-seq	Homo sapiens K562	+
+3150	ENCFF980ZHM-	encode	rna	500	0.3	sum_sqrt	3149	RNA:K562	encode-rna	K562	ENCFF980ZHM	ENCSR000AEL	total RNA-seq	Homo sapiens K562	-
+3151	ENCFF132DVY+	encode	rna	500	0.3	sum_sqrt	3152	RNA:K562	encode-rna	K562	ENCFF132DVY	ENCSR000AEM	polyA plus RNA-seq	Homo sapiens K562	+
+3152	ENCFF132DVY-	encode	rna	500	0.3	sum_sqrt	3151	RNA:K562	encode-rna	K562	ENCFF132DVY	ENCSR000AEM	polyA plus RNA-seq	Homo sapiens K562	-
+3153	ENCFF919EXM+	encode	rna	500	0.3	sum_sqrt	3154	RNA:K562	encode-rna	K562	ENCFF919EXM	ENCSR000AEN	total RNA-seq	Homo sapiens K562	+
+3154	ENCFF919EXM-	encode	rna	500	0.3	sum_sqrt	3153	RNA:K562	encode-rna	K562	ENCFF919EXM	ENCSR000AEN	total RNA-seq	Homo sapiens K562	-
+3155	ENCFF552CYS+	encode	rna	500	0.3	sum_sqrt	3156	RNA:K562	encode-rna	K562	ENCFF552CYS	ENCSR000AEO	polyA plus RNA-seq	Homo sapiens K562	+
+3156	ENCFF552CYS-	encode	rna	500	0.3	sum_sqrt	3155	RNA:K562	encode-rna	K562	ENCFF552CYS	ENCSR000AEO	polyA plus RNA-seq	Homo sapiens K562	-
+3157	ENCFF991BRF	encode	rna	500	0.3	sum_sqrt	3157	RNA:K562	encode-rna	K562	ENCFF991BRF	ENCSR000AEP	polyA plus RNA-seq	Homo sapiens K562	.
+3158	ENCFF769VLM	encode	rna	500	0.3	sum_sqrt	3158	RNA:K562	encode-rna	K562	ENCFF769VLM	ENCSR000AEQ	polyA plus RNA-seq	Homo sapiens K562	.
+3203	ENCFF549SVZ	encode	rna	500	0.3	sum_sqrt	3203	RNA:Jurkat, Clone E6-1	encode-rna	Jurkat	ENCFF549SVZ	ENCSR000BXX	polyA plus RNA-seq	Homo sapiens Jurkat, Clone E6-1	.
+3231	ENCFF914IXY+	encode	rna	500	0.3	sum_sqrt	3232	RNA:GM12878	encode-rna	GM12878	ENCFF914IXY	ENCSR000COQ	polyA plus RNA-seq	Homo sapiens GM12878	+
+3232	ENCFF914IXY-	encode	rna	500	0.3	sum_sqrt	3231	RNA:GM12878	encode-rna	GM12878	ENCFF914IXY	ENCSR000COQ	polyA plus RNA-seq	Homo sapiens GM12878	-
+3257	ENCFF119ONM+	encode	rna	500	0.3	sum_sqrt	3258	RNA:K562	encode-rna	K562	ENCFF119ONM	ENCSR000CPH	polyA plus RNA-seq	Homo sapiens K562	+
+3258	ENCFF119ONM-	encode	rna	500	0.3	sum_sqrt	3257	RNA:K562	encode-rna	K562	ENCFF119ONM	ENCSR000CPH	polyA plus RNA-seq	Homo sapiens K562	-
+3361	ENCFF069PST	encode	rna	500	0.3	sum_sqrt	3361	RNA:HCT116	encode-rna	HCT116	ENCFF069PST	ENCSR000CWM	polyA plus RNA-seq	Homo sapiens HCT116	.
+3367	ENCFF684NXV	encode	rna	500	0.3	sum_sqrt	3367	RNA:GM12878	encode-rna	GM12878	ENCFF684NXV	ENCSR000EYN	polyA plus RNA-seq	Homo sapiens GM12878	.
+3368	ENCFF860AKE	encode	rna	500	0.3	sum_sqrt	3368	RNA:K562	encode-rna	K562	ENCFF860AKE	ENCSR000EYO	polyA plus RNA-seq	Homo sapiens K562	.
+3461	ENCFF073NKN	encode	rna	500	0.3	sum_sqrt	3461	RNA:GM12878	encode-rna	GM12878	ENCFF073NKN	ENCSR077AZT	polyA plus RNA-seq	Homo sapiens GM12878	.
+3491	ENCFF944XYT+	encode	rna	500	0.3	sum_sqrt	3492	RNA:K562	encode-rna	K562	ENCFF944XYT	ENCSR109IQO	total RNA-seq	Homo sapiens K562	+
+3492	ENCFF944XYT-	encode	rna	500	0.3	sum_sqrt	3491	RNA:K562	encode-rna	K562	ENCFF944XYT	ENCSR109IQO	total RNA-seq	Homo sapiens K562	-
+3541	ENCFF782HFV+	encode	rna	500	0.3	sum_sqrt	3542	RNA:GM12878	encode-rna	GM12878	ENCFF782HFV	ENCSR151NGC	total RNA-seq	Homo sapiens GM12878	+
+3542	ENCFF782HFV-	encode	rna	500	0.3	sum_sqrt	3541	RNA:GM12878	encode-rna	GM12878	ENCFF782HFV	ENCSR151NGC	total RNA-seq	Homo sapiens GM12878	-
+3693	ENCFF047KOP+	encode	rna	500	0.3	sum_sqrt	3694	RNA:GM12878	encode-rna	GM12878	ENCFF047KOP	ENCSR297UBP	polyA plus RNA-seq	Homo sapiens GM12878	+
+3694	ENCFF047KOP-	encode	rna	500	0.3	sum_sqrt	3693	RNA:GM12878	encode-rna	GM12878	ENCFF047KOP	ENCSR297UBP	polyA plus RNA-seq	Homo sapiens GM12878	-
+3878	ENCFF634WOM+	encode	rna	500	0.3	sum_sqrt	3879	RNA:WTC11	encode-rna	WTC11	ENCFF634WOM	ENCSR450EXF	total RNA-seq	Homo sapiens WTC11	+
+3879	ENCFF634WOM-	encode	rna	500	0.3	sum_sqrt	3878	RNA:WTC11	encode-rna	WTC11	ENCFF634WOM	ENCSR450EXF	total RNA-seq	Homo sapiens WTC11	-
+4065	ENCFF585HTZ+	encode	rna	500	0.3	sum_sqrt	4066	RNA:K562	encode-rna	K562	ENCFF585HTZ	ENCSR615EEK	total RNA-seq	Homo sapiens K562	+
+4066	ENCFF585HTZ-	encode	rna	500	0.3	sum_sqrt	4065	RNA:K562	encode-rna	K562	ENCFF585HTZ	ENCSR615EEK	total RNA-seq	Homo sapiens K562	-
+4098	ENCFF544ZDA+	encode	rna	500	0.3	sum_sqrt	4099	RNA:K562	encode-rna	K562	ENCFF544ZDA	ENCSR637VLS	polyA plus RNA-seq	Homo sapiens K562	+
+4099	ENCFF544ZDA-	encode	rna	500	0.3	sum_sqrt	4098	RNA:K562	encode-rna	K562	ENCFF544ZDA	ENCSR637VLS	polyA plus RNA-seq	Homo sapiens K562	-
+4141	ENCFF118IXU+	encode	rna	500	0.3	sum_sqrt	4142	RNA:WTC11	encode-rna	WTC11	ENCFF118IXU	ENCSR673UKZ	total RNA-seq	Homo sapiens WTC11	+
+4142	ENCFF118IXU-	encode	rna	500	0.3	sum_sqrt	4141	RNA:WTC11	encode-rna	WTC11	ENCFF118IXU	ENCSR673UKZ	total RNA-seq	Homo sapiens WTC11	-
+4179	ENCFF087ORU+	encode	rna	500	0.3	sum_sqrt	4180	RNA:HCT116	encode-rna	HCT116	ENCFF087ORU	ENCSR698RPL	total RNA-seq	Homo sapiens HCT116	+
+4180	ENCFF087ORU-	encode	rna	500	0.3	sum_sqrt	4179	RNA:HCT116	encode-rna	HCT116	ENCFF087ORU	ENCSR698RPL	total RNA-seq	Homo sapiens HCT116	-
+4284	ENCFF312ZLI+	encode	rna	500	0.3	sum_sqrt	4285	RNA:K562	encode-rna	K562	ENCFF312ZLI	ENCSR792OIJ	total RNA-seq	Homo sapiens K562	+
+4285	ENCFF312ZLI-	encode	rna	500	0.3	sum_sqrt	4284	RNA:K562	encode-rna	K562	ENCFF312ZLI	ENCSR792OIJ	total RNA-seq	Homo sapiens K562	-
+4327	ENCFF509KPQ+	encode	rna	500	0.3	sum_sqrt	4328	RNA:GM12878	encode-rna	GM12878	ENCFF509KPQ	ENCSR820PHH	total RNA-seq	Homo sapiens GM12878	+
+4328	ENCFF509KPQ-	encode	rna	500	0.3	sum_sqrt	4327	RNA:GM12878	encode-rna	GM12878	ENCFF509KPQ	ENCSR820PHH	total RNA-seq	Homo sapiens GM12878	-
+4355	ENCFF463TDW	encode	rna	500	0.3	sum_sqrt	4355	RNA:GM12878	encode-rna	GM12878	ENCFF463TDW	ENCSR843RJV	polyA plus RNA-seq	Homo sapiens GM12878	.
+4411	ENCFF278EZT+	encode	rna	500	0.3	sum_sqrt	4412	RNA:K562	encode-rna	K562	ENCFF278EZT	ENCSR885DVH	total RNA-seq	Homo sapiens K562	+
+4412	ENCFF278EZT-	encode	rna	500	0.3	sum_sqrt	4411	RNA:K562	encode-rna	K562	ENCFF278EZT	ENCSR885DVH	total RNA-seq	Homo sapiens K562	-
+4415	ENCFF279MVV	encode	rna	500	0.3	sum_sqrt	4415	RNA:GM12878	encode-rna	GM12878	ENCFF279MVV	ENCSR889TRN	polyA plus RNA-seq	Homo sapiens GM12878	.

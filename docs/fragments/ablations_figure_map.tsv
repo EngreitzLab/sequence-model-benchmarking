@@ -1,0 +1,8 @@
+figure	panel	analysis	benchmark_config	numerical_output	render_command	status
+figure_2	2d	ablations/regional	config/benchmarks/ablations.yaml:regional	results/ablations/regional/fig2d_summary.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_2d	reproduced
+figure_s2	S2b	ablations/regional	config/benchmarks/ablations.yaml:regional	results/ablations/regional/s2b_statistics.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
+figure_s2	S2c	ablations/regional	config/benchmarks/ablations.yaml:regional	results/ablations/regional/s2c_spearman.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
+figure_s2	S2d	ablations/feature	config/benchmarks/ablations.yaml:feature	results/ablations/feature/s2d_contributors.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
+figure_s2	S2e	ablations/feature	config/benchmarks/ablations.yaml:feature	results/ablations/feature/s2e_spearman.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
+figure_s2	S2f	ablations/composition	config/benchmarks/ablations.yaml:composition	results/ablations/composition/s2f_statistics.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
+figure_s2	S2g	ablations/composition	config/benchmarks/ablations.yaml:composition	results/ablations/composition/s2g_spearman.tsv	snakemake -s workflow/Snakefile --cores 1 ablations_render_s2	reproduced
