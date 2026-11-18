@@ -9,8 +9,8 @@ independent of supplementary figure numbering.
 | S1 | Software used for prediction and analysis | 73 | [XLSX](Table_S1_software.xlsx), [TSV](Table_S1_software.tsv) |
 | S2 | Reference datasets and experimental sources | 43 | [XLSX](Table_S2_data_sources.xlsx), [TSV](Table_S2_data_sources.tsv) |
 | S3 | DNA sequence model inference track accession data | 84 | [XLSX](Table_S3_inference_tracks.xlsx), [TSV](Table_S3_inference_tracks.tsv) |
-| S4 | Pairwise AUPRC comparisons in K562 | 144 | [XLSX](Table_S4_K562_pairwise_AUPRC.xlsx), [TSV](Table_S4_K562_pairwise_AUPRC.tsv) |
-| S5 | Pairwise AUPRC comparisons in held-out cell types | 21 | [XLSX](Table_S5_heldout_pairwise_AUPRC.xlsx), [TSV](Table_S5_heldout_pairwise_AUPRC.tsv) |
+| S4 | Pairwise AUPRC comparisons and score correlations in K562 | 144 | [XLSX](Table_S4_K562_pairwise_AUPRC.xlsx), [TSV](Table_S4_K562_pairwise_AUPRC.tsv) |
+| S5 | Pairwise AUPRC comparisons and score correlations in held-out cell types | 21 | [XLSX](Table_S5_heldout_pairwise_AUPRC.xlsx), [TSV](Table_S5_heldout_pairwise_AUPRC.tsv) |
 
 The retired Atlas table is preserved as
 [old_Table_S3_Atlas_tracks.xlsx](old_Table_S3_Atlas_tracks.xlsx) and
@@ -46,8 +46,23 @@ differences within 10,000 paired link-bootstrap draws, seed 42. Two-sided
 P values invert percentile intervals without multiplicity adjustment.
 The numerical P-value floor is 0.0001; display and resolution columns
 identify values reported as `<0.0001`. Predictions are fixed. Resampling
-does not cluster links by gene or element. Renumbering leaves these numerical
-tables unchanged.
+does not cluster links by gene or element. Existing AUPRC fields are preserved
+when adding score correlations.
+
+Each row also reports Pearson r and Spearman rho between predictor scores for
+all links and for CRISPRi-positive links (`Regulated=TRUE`). These use the same
+common-predictor cohort and distance bin as that row's AUPRC comparison.
+The `Links` and `Positive links` columns give the correlation sample sizes.
+The Figure 2b cohort differs from the cohort used here.
+
+Correlations are unweighted in both tables, including the pooled held-out
+cell types. `Case weighted` refers to AUPRC; `Correlation case weighted` is
+`No`. Scores use their benchmark orientation, so higher values predict
+stronger enhancing effects; the distance baseline is negative absolute TSS
+distance. No further score transformation is applied. Spearman uses average
+ranks for ties. All retained scores must be finite, without pair-specific
+deletion. `NA` denotes fewer than two observations or a constant score vector.
+Correlations are descriptive and have no P values or confidence intervals.
 
 ## Provenance and maintenance
 
@@ -62,6 +77,17 @@ Edit active TSVs, then regenerate workbooks and output hashes:
 python figures/supplementary/tables/export_workbooks.py
 python figures/supplementary/tables/export_workbooks.py --check
 ```
+
+After staging the paper inputs and building the Figure 1 cohorts, refresh
+the correlation columns before exporting workbooks:
+
+```bash
+python figures/supplementary/tables/add_pairwise_correlations.py --cohort-root results/crispri/cohorts
+python figures/supplementary/tables/add_pairwise_correlations.py --cohort-root results/crispri/cohorts --check
+```
+
+The cohort root contains `k562/metric_inputs/figure1_*.tsv` and
+`heldout/metric_inputs/figure1d_all.tsv`. The manifest records their hashes.
 
 Worksheet cells are text to preserve identifiers and numerical representations.
 The exporter checks the retired Atlas workbook without rewriting it.

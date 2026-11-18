@@ -11,7 +11,6 @@
   "tsv_xlsx_cells_identical": true,
   "table_s3_dataset_references_resolve": true,
   "table_s3_track_keys_unique": true,
-  "archived_atlas_and_pairwise_tsv_values_unchanged": true,
   "human_contact_definition": "mean(exp(condition log pixels)) / mean(exp(matched baseline log pixels))",
   "car2_contact_definition": "exp(mean(condition log pixels) - mean(matched deltaCE1 log pixels))",
   "new_mouse_tracks": [
@@ -27,8 +26,22 @@
     "export_workbooks.py --check",
     "S2 dataset IDs unique and S3 references resolve",
     "S3 model/species/head/index keys unique",
-    "Pairwise TSV hashes unchanged",
     "Retired Atlas TSV/XLSX unchanged",
-    "Local and repository table/support files have matching SHA256 hashes"
-  ]
+    "Local and repository table/support files have matching SHA256 hashes",
+    "All existing AUPRC fields unchanged against prior commit",
+    "660 Pearson/Spearman coefficients agree with base R cor within 1e-12",
+    "Correlation generator --check"
+  ],
+  "archived_atlas_tsv_xlsx_unchanged": true,
+  "existing_auprc_columns_unchanged": true,
+  "pairwise_correlations": {
+    "rows": 165,
+    "coefficients": 660,
+    "all_and_positive_links": true,
+    "unweighted": true,
+    "matches_base_R_cor_at_1e_12": true,
+    "maximum_absolute_difference": 4.440892098500626e-16,
+    "undefined_coefficients": 0,
+    "sample_counts_match_auprc_rows": true
+  }
 }

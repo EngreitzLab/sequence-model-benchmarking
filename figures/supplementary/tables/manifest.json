@@ -100,7 +100,7 @@
     {
       "table": "S4",
       "rows": 144,
-      "columns": 18,
+      "columns": 23,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
@@ -115,22 +115,23 @@
       "files": [
         {
           "file": "Table_S4_K562_pairwise_AUPRC.tsv",
-          "bytes": 27440,
-          "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec"
+          "bytes": 39493,
+          "sha256": "9a1ca6f89278564e15e11d964db20669764c5e12ea8714320c15b9e3fd99ed70"
         },
         {
           "file": "Table_S4_K562_pairwise_AUPRC.xlsx",
-          "bytes": 18316,
-          "sha256": "774b90fc8213a9390dd5206d1667efc84aa61f6cd621f40d1ebe1f62cd64aa03"
+          "bytes": 27688,
+          "sha256": "1a55581f98af155b39348cf1ff875b5a55d90913cc374db84bb7e3e8e39db400"
         }
       ],
       "previous_table_number": "S5",
-      "status": "active"
+      "status": "active",
+      "title": "Pairwise AUPRC comparisons and score correlations in K562"
     },
     {
       "table": "S5",
       "rows": 21,
-      "columns": 18,
+      "columns": 23,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
@@ -145,17 +146,18 @@
       "files": [
         {
           "file": "Table_S5_heldout_pairwise_AUPRC.tsv",
-          "bytes": 4320,
-          "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f"
+          "bytes": 6187,
+          "sha256": "46a5fe291f1e86ed8a8612f02a3725051ec5963fda68725c8849aaaa9e2d1b13"
         },
         {
           "file": "Table_S5_heldout_pairwise_AUPRC.xlsx",
-          "bytes": 5269,
-          "sha256": "12a70aa038a259cebc8a83d608fbf90b44bbb732fa5e148eb2c51e2ddd79f3b7"
+          "bytes": 6740,
+          "sha256": "95947855ea781312581073adf206aca329f4dd14a13ad919941ff4cdb223768b"
         }
       ],
       "previous_table_number": "S6",
-      "status": "active"
+      "status": "active",
+      "title": "Pairwise AUPRC comparisons and score correlations in held-out cell types"
     },
     {
       "table": "old_Table_S3",
@@ -208,7 +210,8 @@
     "Preserved corrected SWAP-seq aggregation, exact MPRA inserts, inward-facing CTCF designs, promoter-associated RNA masks and both mouse ChIP/contact tracks.",
     "Updated human contact readouts to the 2026-11-17 arithmetic mean of exponentiated pixels; Car2 retains its separate geometric-mean reduction.",
     "Renumbered active cross-references within the tables without changing references to published Variant-EFFECTS Table S3.",
-    "Historical source paths and hashes describe the pre-update inputs; output hashes describe the current deliverables."
+    "Historical source paths and hashes describe the pre-update inputs; output hashes describe the current deliverables.",
+    "Added unweighted Pearson and Spearman score correlations for all and positive links to S4/S5, preserving all existing AUPRC fields."
   ],
   "retired_software_rows": [
     {
@@ -272,5 +275,74 @@
       "Provenance record": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_metadata/scorer_metadata_manifest.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_raw/genomewide/readiness/G4_complete.json",
       "Notes": "19 DNase and 16 RNA annotations. Retrieval and completion records identify cached score shards and reused chromosome-22 inputs; scorer metadata identify the selected outputs. Table S3 is retained because v17 names it explicitly. S-LDSC regression and Figure S5 are outside the current manuscript scope; Atlas scores are not inputs to the paper workflow."
     }
-  ]
+  ],
+  "pairwise_correlations": {
+    "date": "2026-11-18",
+    "script_sha256": "1d79b5dbb9b25fe85f77c3cc9790f216b003bbf9995de97ed9341616cfa7017f",
+    "scipy_version": "1.17.1",
+    "columns": [
+      "Pearson r (all links)",
+      "Spearman rho (all links)",
+      "Pearson r (positive links)",
+      "Spearman rho (positive links)",
+      "Correlation case weighted"
+    ],
+    "positive_definition": "Regulated=TRUE",
+    "scores": "Oriented benchmark scores without further transformation",
+    "cohort": "Same common-predictor cohort and distance bin as each AUPRC row",
+    "case_weighted": false,
+    "spearman_ties": "Average ranks",
+    "missing_values": "All retained scores must be finite; no pair-specific deletion",
+    "undefined": "NA for fewer than two observations or a constant score vector",
+    "undefined_values": 0,
+    "inference": "Descriptive correlations; no correlation P values or intervals",
+    "tables": {
+      "S4": {
+        "rows": 144,
+        "columns": 23,
+        "existing_auprc_columns_sha256": "b7870c0bd85b4c835404465df81129cf6a4ad8e8f6ee59d047589e86942bbedf",
+        "distance_groups": [
+          "All distances",
+          "0-20 kb",
+          "20-100 kb",
+          "100 kb-1 Mb"
+        ]
+      },
+      "S5": {
+        "rows": 21,
+        "columns": 23,
+        "existing_auprc_columns_sha256": "aeaa0acfa371f07133899cbb8fc88ab6beff4e1bc0fc78263223b61ef04ad56b",
+        "distance_groups": [
+          "All distances"
+        ]
+      }
+    },
+    "inputs_relative_to_cohort_root": {
+      "k562/metric_inputs/figure1_all.tsv": {
+        "sha256": "cd726304f44c7476347606485c922f78cbc226f618a524e946a7ea277d6d0fdf",
+        "links": 7638,
+        "positive_links": 425
+      },
+      "k562/metric_inputs/figure1_0_20kb.tsv": {
+        "sha256": "109c186616fd0309714b5c37820343cc8f04e38f7d3d7595b8f137a389ce8d88",
+        "links": 381,
+        "positive_links": 180
+      },
+      "k562/metric_inputs/figure1_20_100kb.tsv": {
+        "sha256": "a62eb58d2cd691b0de395cc65b3f1fe3a31e2e19d2de37321c354ef68eda7844",
+        "links": 1300,
+        "positive_links": 181
+      },
+      "k562/metric_inputs/figure1_100kb_1mb.tsv": {
+        "sha256": "0d64cf9d496128a571a072977a9a63716f12b3e11fa875a420296f259beffa63",
+        "links": 5957,
+        "positive_links": 64
+      },
+      "heldout/metric_inputs/figure1d_all.tsv": {
+        "sha256": "d41b322cab6fe227c414573883f4e8c32796b39da49a4a018940a36f188c3b1b",
+        "links": 1798,
+        "positive_links": 63
+      }
+    }
+  }
 }
