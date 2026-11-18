@@ -105,7 +105,7 @@ def main():
             rows = list(csv.reader(handle, delimiter="\t"))
         assert rows and all(len(row) == len(rows[0]) for row in rows), tsv
         xlsx = tsv.with_suffix(".xlsx")
-        if not args.check:
+        if not args.check and table.get("status") != "retired":
             export(xlsx, rows, template)
             table.update(rows=len(rows) - 1, columns=len(rows[0]))
         check(xlsx, rows)

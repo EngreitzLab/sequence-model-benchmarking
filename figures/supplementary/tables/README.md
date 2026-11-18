@@ -1,72 +1,68 @@
 # Supplementary tables
 
-Tables S1-S4 retain the titles and numbering in manuscript v17. Tables S5/S6
-contain additional pairwise statistics for Figure 1; v17 does not yet list
-them. Each workbook has one worksheet, with a matching TSV for text searches.
+Updated 2026-11-18 against manuscript v18 and the current figure records.
+Each workbook has one worksheet and a matching TSV. Table numbering is
+independent of supplementary figure numbering.
 
 | Table | Title | Rows | Downloads |
 |---|---|---:|---|
-| S1 | Software used for prediction and analysis | 78 | [XLSX](Table_S1_software.xlsx), [TSV](Table_S1_software.tsv) |
-| S2 | Reference datasets and experimental sources | 44 | [XLSX](Table_S2_data_sources.xlsx), [TSV](Table_S2_data_sources.tsv) |
-| S3 | AlphaGenome Atlas tracks used for variant annotation | 42 | [XLSX](Table_S3_Atlas_tracks.xlsx), [TSV](Table_S3_Atlas_tracks.tsv) |
-| S4 | DNA sequence model inference track accession data | 84 | [XLSX](Table_S4_inference_tracks.xlsx), [TSV](Table_S4_inference_tracks.tsv) |
-| S5 | Pairwise AUPRC comparisons in K562 | 144 | [XLSX](Table_S5_K562_pairwise_AUPRC.xlsx), [TSV](Table_S5_K562_pairwise_AUPRC.tsv) |
-| S6 | Pairwise AUPRC comparisons in held-out cell types | 21 | [XLSX](Table_S6_heldout_pairwise_AUPRC.xlsx), [TSV](Table_S6_heldout_pairwise_AUPRC.tsv) |
+| S1 | Software used for prediction and analysis | 73 | [XLSX](Table_S1_software.xlsx), [TSV](Table_S1_software.tsv) |
+| S2 | Reference datasets and experimental sources | 43 | [XLSX](Table_S2_data_sources.xlsx), [TSV](Table_S2_data_sources.tsv) |
+| S3 | DNA sequence model inference track accession data | 84 | [XLSX](Table_S3_inference_tracks.xlsx), [TSV](Table_S3_inference_tracks.tsv) |
+| S4 | Pairwise AUPRC comparisons in K562 | 144 | [XLSX](Table_S4_K562_pairwise_AUPRC.xlsx), [TSV](Table_S4_K562_pairwise_AUPRC.tsv) |
+| S5 | Pairwise AUPRC comparisons in held-out cell types | 21 | [XLSX](Table_S5_heldout_pairwise_AUPRC.xlsx), [TSV](Table_S5_heldout_pairwise_AUPRC.tsv) |
 
-The tables use the selected Figure 1/2 and S1-S4 analyses, including corrected
-SWAP-seq weighting, exact reporter MPRA inserts and inward-facing human CTCF
-cassettes. S4 includes the mouse contact and CTCF ChIP tracks. Software versions
-describe retained production records; missing historical versions remain
-explicit. Dataset IDs are stable, so S2 contains gaps in its numbering.
+The retired Atlas table is preserved as
+[old_Table_S3_Atlas_tracks.xlsx](old_Table_S3_Atlas_tracks.xlsx) and
+[TSV](old_Table_S3_Atlas_tracks.tsv), with 42 rows. Its historical references
+do not describe the active manuscript. Atlas-only software and dataset D28
+are excluded from active S1/S2; their rows remain in the manifest.
+Dataset IDs are stable, so S2 has gaps in its numbering.
 
-Table S3 is retained because v17 explicitly names the Atlas metadata table.
-S-LDSC-only regression inputs and software are excluded from S1/S2, and
-Figure S5 remains outside manuscript scope. Atlas scores are not required by
-the repository's paper targets. Table numbers and supplementary figure numbers
-refer to separate series.
+The tables include corrected SWAP-seq design-group/replicate weighting,
+exact reporter MPRA inserts, inward-facing human CTCF cassettes and
+promoter-associated RNA masks. S3 includes mouse contact track 3 and CTCF
+ChIP track 96. Human contact in Figure 2n and selected S4b uses
+`mean(exp(condition log pixels)) / mean(exp(control log pixels))`.
+Car2 Figure 2l retains `exp(mean(condition log pixels) - mean(control log pixels))`.
+The natural-log convention is inferred from the stated Orca preprocessing
+protocol. S4c contains the human RNA comparison.
 
-## Manuscript status
-
-The [manifest](manifest.json) identifies the inspected v17 file by SHA-256 and
-records source and packaged table checksums. The [validation record](validation.json)
-includes table cross-references and Figure 1 comparisons. Table content follows the selected
-analyses where v17 prose remains stale. The
-[reconciliation record](../../../docs/maintenance.md#manuscript-reconciliation)
-lists manuscript corrections still needed, including SWAP-seq aggregation and
-CTCF panel/readout descriptions. The manuscript file was not edited.
-
-S2 retains original accessions and historical source paths where these identify
-the input used. Public-source correspondence is explicitly unresolved where
-identity has not been established. Repository paths and artifact IDs connect
-the updated rows to the [input manifest](../../../resources/manifest.tsv);
-public hosting of the complete inputs is pending.
+Software versions describe retained production records. Missing historical
+versions and unresolved correspondence to public sources remain explicit.
+Public data hosting is pending; local paths and artifact IDs identify the
+inputs used. Tables do not assert that an unpublished artifact is downloadable.
 
 ## Pairwise statistics
 
-S5 contains all 36 unique comparisons among nine predictors in each of four
+S4 contains all 36 unique comparisons among nine predictors in each of four
 K562 distance groups. The full cohort has 7,638 links and 425 positives.
-S6 contains all 21 comparisons among seven predictors on 1,798 held-out links
-with 63 positives, retaining direct-effect case weights. These are the
-Figure 1 cohorts; Figure 2b has a separate 9,053-pair cohort.
+S5 contains all 21 comparisons among seven predictors on 1,798 held-out links
+with 63 positives, retaining direct-effect case weights. Figure 2b uses a
+separate 9,053-pair cohort.
 
-Differences are predictor A minus predictor B. Each pointwise 95% interval
-uses differences within 10,000 paired link-bootstrap draws, seed 42.
-Two-sided P values invert percentile intervals without multiplicity adjustment.
-The numerical P-value floor is 0.0001; the display and resolution columns
-identify values reported as `<0.0001`. Predictions are fixed, and resampling
-does not cluster links by gene or element. The source statistics are retained
-unchanged; their production record is identified in the manifest's source paths.
+Differences are predictor A minus predictor B. Pointwise 95% intervals use
+differences within 10,000 paired link-bootstrap draws, seed 42. Two-sided
+P values invert percentile intervals without multiplicity adjustment.
+The numerical P-value floor is 0.0001; display and resolution columns
+identify values reported as `<0.0001`. Predictions are fixed. Resampling
+does not cluster links by gene or element. Renumbering leaves these numerical
+tables unchanged.
 
-## Maintenance
+## Provenance and maintenance
 
-Edit the TSVs, then regenerate workbooks and output hashes from the repository
-root using Python's standard library:
+The [manifest](manifest.json) records current hashes, historical source hashes
+and retired Atlas rows. Its manuscript hash identifies the earlier v17
+provenance source; it does not claim v18 has been edited. The
+[validation record](validation.json) describes the checks performed on this set.
+
+Edit active TSVs, then regenerate workbooks and output hashes:
 
 ```bash
 python figures/supplementary/tables/export_workbooks.py
 python figures/supplementary/tables/export_workbooks.py --check
 ```
 
-All worksheet cells are text to preserve exact identifiers and numerical
-representations. The paper targets generate figures and statistics; they do
-not replace these curated manuscript metadata tables.
+Worksheet cells are text to preserve identifiers and numerical representations.
+The exporter checks the retired Atlas workbook without rewriting it.
+The paper targets do not replace these curated metadata tables.

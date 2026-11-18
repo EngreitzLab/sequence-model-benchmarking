@@ -1,16 +1,34 @@
 {
-  "checked": "2026-11-14",
-  "v17_table_titles_and_numbering_match": true,
-  "v17_prose_fully_reconciled": false,
-  "remaining_manuscript_corrections": "../../../docs/maintenance.md#manuscript-reconciliation",
+  "checked": "2026-11-18",
+  "active_numbering": {
+    "S1": "Software",
+    "S2": "Reference datasets and experimental sources",
+    "S3": "Inference tracks",
+    "S4": "K562 pairwise AUPRC",
+    "S5": "Held-out pairwise AUPRC"
+  },
+  "archived_atlas": "old_Table_S3_Atlas_tracks",
   "tsv_xlsx_cells_identical": true,
-  "table_s4_dataset_references_resolve": true,
-  "table_s4_track_keys_unique": true,
-  "source_tables_s3_s5_s6_unchanged": true,
-  "pairwise_comparisons_matching_current_figure_1_at_1e_12": 165,
-  "missing_current_workspace_source_paths_in_tables_s2_s4": 0,
+  "table_s3_dataset_references_resolve": true,
+  "table_s3_track_keys_unique": true,
+  "archived_atlas_and_pairwise_tsv_values_unchanged": true,
+  "human_contact_definition": "mean(exp(condition log pixels)) / mean(exp(matched baseline log pixels))",
+  "car2_contact_definition": "exp(mean(condition log pixels) - mean(matched deltaCE1 log pixels))",
   "new_mouse_tracks": [
     "chip_tf:96",
     "contact_maps:3"
+  ],
+  "atlas_only_software_rows_removed": 5,
+  "atlas_dataset_row_removed": "D28",
+  "manuscript_edited": false,
+  "local_copy_root": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables",
+  "local_table_files_byte_identical": true,
+  "checks": [
+    "export_workbooks.py --check",
+    "S2 dataset IDs unique and S3 references resolve",
+    "S3 model/species/head/index keys unique",
+    "Pairwise TSV hashes unchanged",
+    "Retired Atlas TSV/XLSX unchanged",
+    "Local and repository table/support files have matching SHA256 hashes"
   ]
 }

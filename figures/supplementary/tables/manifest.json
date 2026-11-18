@@ -1,178 +1,191 @@
 {
-  "captured": "2026-11-14",
+  "captured": "2026-11-18",
   "manuscript": {
     "source": "papers/simon/AG_benchmarking_versions/AG_Benchmarking_Outline_v17.docx",
-    "sha256": "f854bad2fc39dab3772c9c0ee0f78a774d09a6398d1de9244f7b62692b020934"
+    "sha256": "f854bad2fc39dab3772c9c0ee0f78a774d09a6398d1de9244f7b62692b020934",
+    "note": "v17 is the historical provenance source. Tables were reconciled with v18 and current figure records on 2026-11-18; the manuscript itself is edited separately by the author."
   },
   "source_base": "workspace root",
   "tables": [
     {
       "table": "S1",
-      "rows": 78,
+      "rows": 73,
       "columns": 7,
-      "manuscript_status": "listed in v17",
+      "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.tsv",
-          "sha256": "7f3df68ad91aef6be937d76cfae149289c0ec00d26c56659a4f8cffd780067ed"
+          "sha256": "7f3df68ad91aef6be937d76cfae149289c0ec00d26c56659a4f8cffd780067ed",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.tsv"
         },
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.xlsx",
-          "sha256": "46b6475486a32e7de49b1325491e12ecc19ed85b1c1d8eb0ae57cfa4e6dc7972"
+          "sha256": "46b6475486a32e7de49b1325491e12ecc19ed85b1c1d8eb0ae57cfa4e6dc7972",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S1_software.xlsx"
         }
       ],
       "files": [
         {
           "file": "Table_S1_software.tsv",
-          "bytes": 21191,
-          "sha256": "bd0a9f081eb648e6328d67b1db2c84a4b480a6f2c6b1b607747494ccc806fca9"
+          "bytes": 19937,
+          "sha256": "314acb069e51c11e89c391f2a145fa32af16a30a90efadbdb3499e3f45d08493"
         },
         {
           "file": "Table_S1_software.xlsx",
-          "bytes": 9440,
-          "sha256": "290a8c4395b069bfade72e77c118516552050139e783621b0c9579eac7df9b38"
+          "bytes": 8966,
+          "sha256": "cc5e9d96e4d7134c10479dd3bed9323756d8ac8fe9b2c52695041d928106b5a3"
         }
-      ]
+      ],
+      "previous_table_number": "S1",
+      "status": "active"
     },
     {
       "table": "S2",
-      "rows": 44,
+      "rows": 43,
       "columns": 12,
-      "manuscript_status": "listed in v17",
+      "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.tsv",
-          "sha256": "6483c75cb23c4627bec11e972781e5f852609b04eb32490a016a7cc077b597bf"
+          "sha256": "6483c75cb23c4627bec11e972781e5f852609b04eb32490a016a7cc077b597bf",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.tsv"
         },
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.xlsx",
-          "sha256": "7dfa219a7a801cb96ac0aa86623b98ab0f4f65fd8b01ea0dbe321c04e81ba211"
+          "sha256": "7dfa219a7a801cb96ac0aa86623b98ab0f4f65fd8b01ea0dbe321c04e81ba211",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S2_data_sources.xlsx"
         }
       ],
       "files": [
         {
           "file": "Table_S2_data_sources.tsv",
-          "bytes": 75279,
-          "sha256": "9b51e37fba92d509760088e7e5ad57b646e18a95dc5c6a217482a7da824bcdb5"
+          "bytes": 73755,
+          "sha256": "a9e36d3803c4737419906812fda320ebfa741c46ae5f4083be49dcc2a0731bba"
         },
         {
           "file": "Table_S2_data_sources.xlsx",
-          "bytes": 21514,
-          "sha256": "47a369930cfce18f009905ae0e3710d9dffc997ea3c53f48b64bc4d11b3b2e69"
+          "bytes": 21198,
+          "sha256": "8f32533bb2d0e7abcb2b5786cc593693f9256bde440d468592df3feb49246603"
         }
-      ]
+      ],
+      "previous_table_number": "S2",
+      "status": "active"
     },
     {
       "table": "S3",
-      "rows": 42,
-      "columns": 20,
-      "manuscript_status": "listed in v17",
+      "rows": 84,
+      "columns": 33,
+      "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.tsv",
-          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa"
+          "sha256": "03a0164826462dc37163060b958a42ccf1a998aabb1852cbf4d057cb70dac81a",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.tsv"
         },
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.xlsx",
-          "sha256": "b1a744898c1f763313bdf6e5b1ac95a7a271bd200b9bb33bf70b012a102f48af"
+          "sha256": "4ff8a913541815f64119f088ebc95fda2730bd3b8cf0ba61ff0cbd39551d9321",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.xlsx"
         }
       ],
       "files": [
         {
-          "file": "Table_S3_Atlas_tracks.tsv",
-          "bytes": 19301,
-          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa"
+          "file": "Table_S3_inference_tracks.tsv",
+          "bytes": 95947,
+          "sha256": "0ea62d815b1a3ab9c15305f67b1e5b8739a453b040787a2c8c2d906da3275e64"
         },
         {
-          "file": "Table_S3_Atlas_tracks.xlsx",
-          "bytes": 7365,
-          "sha256": "ce38c85c5ff6f16fe42079cdfae8dd146ca7a2c3bd86ba82e32d06ed61f673eb"
+          "file": "Table_S3_inference_tracks.xlsx",
+          "bytes": 20625,
+          "sha256": "a9ad5cb188f1e652cdd0fb67e3a9938ed872a9eb8ced4ca5d303e68abbe2f5b2"
         }
-      ]
+      ],
+      "previous_table_number": "S4",
+      "status": "active"
     },
     {
       "table": "S4",
-      "rows": 84,
-      "columns": 33,
-      "manuscript_status": "listed in v17",
-      "sources": [
-        {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.tsv",
-          "sha256": "03a0164826462dc37163060b958a42ccf1a998aabb1852cbf4d057cb70dac81a"
-        },
-        {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S4_inference_tracks.xlsx",
-          "sha256": "4ff8a913541815f64119f088ebc95fda2730bd3b8cf0ba61ff0cbd39551d9321"
-        }
-      ],
-      "files": [
-        {
-          "file": "Table_S4_inference_tracks.tsv",
-          "bytes": 95351,
-          "sha256": "0ca0832d812542dd60e43ac3497914462e07a49e987fd15e748c1f0f8e82ae1c"
-        },
-        {
-          "file": "Table_S4_inference_tracks.xlsx",
-          "bytes": 20390,
-          "sha256": "f252eb40669eb8b3a9744a237bbc5116be8123a732a8401c359fe1bded6a8ac9"
-        }
-      ]
-    },
-    {
-      "table": "S5",
       "rows": 144,
       "columns": 18,
-      "manuscript_status": "additional supporting statistics",
+      "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.tsv",
-          "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec"
+          "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.tsv"
         },
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.xlsx",
-          "sha256": "e34f43968a4ad3b7364700d9c07f78a8e43c985c7bb88dc85d6fd8c0b520c3b0"
+          "sha256": "e34f43968a4ad3b7364700d9c07f78a8e43c985c7bb88dc85d6fd8c0b520c3b0",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S5_K562_pairwise_AUPRC.xlsx"
         }
       ],
       "files": [
         {
-          "file": "Table_S5_K562_pairwise_AUPRC.tsv",
+          "file": "Table_S4_K562_pairwise_AUPRC.tsv",
           "bytes": 27440,
           "sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec"
         },
         {
-          "file": "Table_S5_K562_pairwise_AUPRC.xlsx",
+          "file": "Table_S4_K562_pairwise_AUPRC.xlsx",
           "bytes": 18316,
-          "sha256": "50d14b328cda126110ab52daeba4d05416bee12cf6fa1957a75f3c224f6fbf10"
+          "sha256": "774b90fc8213a9390dd5206d1667efc84aa61f6cd621f40d1ebe1f62cd64aa03"
         }
-      ]
+      ],
+      "previous_table_number": "S5",
+      "status": "active"
     },
     {
-      "table": "S6",
+      "table": "S5",
       "rows": 21,
       "columns": 18,
-      "manuscript_status": "additional supporting statistics",
+      "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.tsv",
-          "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f"
+          "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.tsv"
         },
         {
-          "file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.xlsx",
-          "sha256": "830dbd97c3340f87f4913fc4737d78efcfb3bd103eb0338f2beda0b515475d44"
+          "sha256": "830dbd97c3340f87f4913fc4737d78efcfb3bd103eb0338f2beda0b515475d44",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S6_heldout_pairwise_AUPRC.xlsx"
         }
       ],
       "files": [
         {
-          "file": "Table_S6_heldout_pairwise_AUPRC.tsv",
+          "file": "Table_S5_heldout_pairwise_AUPRC.tsv",
           "bytes": 4320,
           "sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f"
         },
         {
-          "file": "Table_S6_heldout_pairwise_AUPRC.xlsx",
+          "file": "Table_S5_heldout_pairwise_AUPRC.xlsx",
           "bytes": 5269,
-          "sha256": "980a35211544285b871affab008b6252d1ee6199d64df5e28484ea4f81710e9f"
+          "sha256": "12a70aa038a259cebc8a83d608fbf90b44bbb732fa5e148eb2c51e2ddd79f3b7"
         }
-      ]
+      ],
+      "previous_table_number": "S6",
+      "status": "active"
+    },
+    {
+      "table": "old_Table_S3",
+      "rows": 42,
+      "columns": 20,
+      "manuscript_status": "Archived Atlas metadata; excluded from current manuscript",
+      "sources": [
+        {
+          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.tsv"
+        },
+        {
+          "sha256": "b1a744898c1f763313bdf6e5b1ac95a7a271bd200b9bb33bf70b012a102f48af",
+          "historical_file": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables/Table_S3_Atlas_tracks.xlsx"
+        }
+      ],
+      "files": [
+        {
+          "file": "old_Table_S3_Atlas_tracks.tsv",
+          "bytes": 19301,
+          "sha256": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa"
+        },
+        {
+          "file": "old_Table_S3_Atlas_tracks.xlsx",
+          "bytes": 7365,
+          "sha256": "ce38c85c5ff6f16fe42079cdfae8dd146ca7a2c3bd86ba82e32d06ed61f673eb"
+        }
+      ],
+      "previous_table_number": "S3",
+      "status": "retired"
     }
   ],
   "excluded": {
@@ -190,10 +203,74 @@
     ]
   },
   "changes": [
-    "Removed S-LDSC-only software and data; retained Atlas annotation metadata because v17 explicitly names Table S3.",
-    "Corrected unadjusted P-value descriptions, SWAP-seq weighting, MPRA source selection and panel references.",
-    "Added current Car2/human CTCF predictions and simulation provenance (D55-D57); added mouse ChIP/contact tracks.",
-    "Retained source dataset IDs, historical package versions and unresolved public-source correspondence.",
-    "Tables S5/S6 are additional supporting statistics; v17 currently lists only S1-S4."
+    "Active tables are S1 software, S2 sources, S3 inference tracks, S4 K562 pairwise statistics and S5 held-out pairwise statistics. Atlas S3 is retained as old_Table_S3.",
+    "Removed Atlas-only software and data from active S1/S2; historical rows remain in this manifest and the retired Atlas workbook remains unchanged.",
+    "Preserved corrected SWAP-seq aggregation, exact MPRA inserts, inward-facing CTCF designs, promoter-associated RNA masks and both mouse ChIP/contact tracks.",
+    "Updated human contact readouts to the 2026-11-17 arithmetic mean of exponentiated pixels; Car2 retains its separate geometric-mean reduction.",
+    "Renumbered active cross-references within the tables without changing references to published Variant-EFFECTS Table S3.",
+    "Historical source paths and hashes describe the pre-update inputs; output hashes describe the current deliverables."
+  ],
+  "retired_software_rows": [
+    {
+      "Software": "AlphaGenome",
+      "Version": "0.9.0",
+      "Application": "Atlas variant-effect score retrieval (Atlas variant annotation metadata)",
+      "Analysis environment": "Atlas client",
+      "Source": "https://pypi.org/project/alphagenome/0.9.0/",
+      "Source revision or checksum": "",
+      "Notes": "Separate package installation using the shared AlphaGenome environment dependencies; version confirmed by package metadata and September 2026 retrieval records."
+    },
+    {
+      "Software": "anndata",
+      "Version": "0.12.10",
+      "Application": "Atlas H5AD score storage and annotation construction (Atlas variant annotation metadata)",
+      "Analysis environment": "AlphaGenome",
+      "Source": "https://pypi.org/project/anndata/0.12.10/",
+      "Source revision or checksum": "",
+      "Notes": ""
+    },
+    {
+      "Software": "h5py",
+      "Version": "3.16.0",
+      "Application": "HDF5 access for Atlas score shards (Atlas variant annotation metadata)",
+      "Analysis environment": "AlphaGenome",
+      "Source": "https://pypi.org/project/h5py/3.16.0/",
+      "Source revision or checksum": "",
+      "Notes": ""
+    },
+    {
+      "Software": "grpcio",
+      "Version": "1.84.0",
+      "Application": "RPC transport for Atlas score retrieval (Atlas variant annotation metadata)",
+      "Analysis environment": "AlphaGenome",
+      "Source": "https://pypi.org/project/grpcio/1.84.0/",
+      "Source revision or checksum": "",
+      "Notes": "Installed version. The September 2026 Atlas test record reports 1.81.1; versions used for every historical query are not established."
+    },
+    {
+      "Software": "protobuf",
+      "Version": "7.36.2",
+      "Application": "Request and response serialization for Atlas score retrieval (Atlas variant annotation metadata)",
+      "Analysis environment": "AlphaGenome",
+      "Source": "https://pypi.org/project/protobuf/7.36.2/",
+      "Source revision or checksum": "",
+      "Notes": "Installed version. The September 2026 Atlas test record reports 7.35.1; versions used for every historical query are not established."
+    }
+  ],
+  "retired_data_source_rows": [
+    {
+      "Dataset ID": "D28",
+      "Dataset": "AlphaGenome Atlas DNase and RNA variant-effect scores",
+      "Application": "AlphaGenome Atlas variant annotation metadata (Table S3)",
+      "Organism and genome assembly": "Human; GRCh38 query coordinates",
+      "Version or accession": "DNASE CenterMaskScorer width 501; RNA_SEQ GeneMaskLFCScorer; metadata frozen September 2026",
+      "Reference": "Google DeepMind AlphaGenome Atlas",
+      "Public resource": "https://github.com/google-deepmind/alphagenome/tree/v0.9.0/src/alphagenome/atlas",
+      "Public-source correspondence": "Public service; local retrieval snapshot",
+      "Correspondence evidence": "Atlas exposes no immutable dataset/server version. Client 0.9.0 identifies access code, not a verifiable public snapshot of the returned scores. Local metadata and retrieval manifests pin the analysis snapshot.",
+      "Exact source file": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_metadata/scorer_metadata_scorers.tsv; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_metadata/scorer_metadata_tracks.parquet; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_metadata/scorer_metadata_manifest.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_raw/genomewide/plan/genomewide_plan.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_raw/genomewide/plan/task_map.tsv; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_raw/genomewide/readiness/G4_complete.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/config/task10_atlas_sldsc/ontologies.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/config/task10_atlas_sldsc/scorers.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/config/task10_atlas_sldsc/genomewide_retrieval.json",
+      "Provenance record": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_metadata/scorer_metadata_manifest.json; /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/results/task10_atlas_sldsc/stage1_general/atlas_raw/genomewide/readiness/G4_complete.json",
+      "Notes": "19 DNase and 16 RNA annotations. Retrieval and completion records identify cached score shards and reused chromosome-22 inputs; scorer metadata identify the selected outputs. Table S3 is retained because v17 names it explicitly. S-LDSC regression and Figure S5 are outside the current manuscript scope; Atlas scores are not inputs to the paper workflow."
+    }
   ]
 }
