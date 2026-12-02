@@ -3,10 +3,10 @@
 [Current PNG](reference/figure_1.png) | [Current SVG](reference/figure_1.svg)
 
 Reference exports preserve the selected research assembly captured on
-2026-11-14; source paths and checksums are in the
+2026-12-01. Source paths and checksums are in the
 [main-figure manifest](../reference_manifest.json).
 
-CRISPRi prediction and PPIF sequence-edit effects. Methods are specified in [CRISPRi](../../docs/benchmarks/crispri.md) and [sequence edits](../../docs/benchmarks/sequence_edits.md). Panels a-d use the Cerberus-inclusive cohorts. Panels e-h retain corrected SWAP-seq experimental weights. Distal effects and cross-cell-type CRISPRi prediction test different kinds of transfer.
+CRISPRi prediction and PPIF sequence-edit effects. Methods are specified in [CRISPRi](../../docs/benchmarks/crispri.md) and [sequence edits](../../docs/benchmarks/sequence_edits.md). Panels a-d compare eleven K562 and nine held-out predictors, including AG2, with predictor-specific zero imputation. Panels e-g compare CAGE effects and h/i retain corrected SWAP-seq experimental weights. Distal effects and cross-cell-type CRISPRi prediction test different kinds of transfer.
 
 After staging the required artifacts, run from the repository root in the
 analysis environment:

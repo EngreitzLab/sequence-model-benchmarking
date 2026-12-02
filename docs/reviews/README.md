@@ -1,8 +1,8 @@
 # Historical implementation reviews
 
 These dated records document the repository migration, numerical comparisons
-and implementation corrections. They used manuscript v16 and the selected
-figure records available at the time. Statements about permissions, pending
+and implementation corrections. Earlier records used manuscript v16; the
+December 1 reviews use v22 and the current figure records. Statements about permissions, pending
 work and test counts describe those reviews; they are not current user
 instructions. For current usage, see [reproduction](../reproduction.md),
 [benchmark methods](../benchmarks/) and [release maintenance](../maintenance.md).
@@ -17,6 +17,11 @@ instructions. For current usage, see [reproduction](../reproduction.md),
 - [Independent ablation inference review](cross_review_ablations.md)
 - [Independent CTCF preparation review](cross_review_ctcf.md)
 - [Inactive four-condition clean rescoring proposal](round2_clean_rescoring.md)
+- [CI environment diagnosis](ci_20261201.md)
+- [V22 repository assessment](v22_repository_audit_20261201.md)
+- [Pre-submission scientific review](pre_submission_scientific_review.md)
+- [Pre-submission portability review](pre_submission_portability_review.md)
+- [Pre-submission implementation and verification](pre_submission_updates_20261201.md)
 
 The underlying reports retain their execution history. Scientific limitations
 that still affect reproduction are also stated in the current benchmark guides.

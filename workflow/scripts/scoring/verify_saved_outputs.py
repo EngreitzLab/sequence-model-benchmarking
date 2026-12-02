@@ -246,16 +246,22 @@ def step_gradient(ctx: Context) -> dict:
 
 def step_cerberus(ctx: Context) -> dict:
     c = ctx.src["cerberus"]
-    prepared, run_root = ctx.root / c["prepared_dir"], ctx.root / c["run_root"]
-    frozen = json.loads((run_root / "config.json").read_text())
+    prepared = ctx.root / c["prepared_dir"]
+    run_roots = c.get("run_roots") or {method: c["run_root"] for method in ("gradient", "permutation")}
+    frozen = {method: json.loads((ctx.root / path / "config.json").read_text())
+              for method, path in run_roots.items()}
     results = {}
     candidates = pd.read_csv(ctx.root / c["candidate_tracks"], sep="\t", index_col=0)
     experiments = {p.stem: json.loads(p.read_text())
                    for p in (ctx.root / c["experiment_dir"]).glob("ENCSR*.json")}
     cells, tracks, scales, _ = build_track_config(candidates, experiments)
-    results["track_config"] = {"cells_equal": cells == frozen["cells"],
-                               "track_indices_equal": tracks == frozen["track_indices"],
-                               "scales_equal": scales == frozen["scales"]}
+    results["track_config"] = {
+        "cells_equal": all(cells.keys() == cfg["cells"].keys() and all(
+            groups[f"{method}_groups"] == cfg["cells"][cell][f"{method}_groups"]
+            for cell, groups in cells.items()) for method, cfg in frozen.items()),
+        "track_indices_equal": all(tracks == cfg["track_indices"] for cfg in frozen.values()),
+        "scales_equal": all(scales == cfg["scales"] for cfg in frozen.values()),
+    }
     saved_genes = json.loads((prepared / "genes.json").read_text())
     mismatched = [g for g, v in saved_genes.items()
                   if g not in ctx.genes
@@ -284,7 +290,7 @@ def step_cerberus(ctx: Context) -> dict:
                   "seconds": round(time.time() - t0, 1)}
         expected = {r["pair_id"]: r for r in rows}
         for method in ["gradient", "permutation"]:
-            path = run_root / "production" / cohort / method / "scores.tsv"
+            path = ctx.root / run_roots[method] / "production" / cohort / method / "scores.tsv"
             saved = pd.read_csv(path, sep="\t")
             if method == "gradient":
                 want = saved.pair_id.map(lambda p: score_window_label(

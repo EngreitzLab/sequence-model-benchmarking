@@ -1,11 +1,11 @@
 model_x	model_y	n_pairs	n_positive	n_negative	spearman_rho
 ag_permutation_midpoint	ag_rna_gradient_dual	9053	433	8620	0.3749059591053699
 ag_permutation_midpoint	re2g_extended	9053	433	8620	0.20031657164072514
-ag_permutation_midpoint	re2g_dnase	9053	433	8620	0.20951625623519374
+ag_permutation_midpoint	re2g_dnase	9053	433	8620	0.2070985872539016
 ag_permutation_midpoint	abc_dnase	9053	433	8620	0.2610047583235512
 ag_rna_gradient_dual	re2g_extended	9053	433	8620	0.5878369114962043
-ag_rna_gradient_dual	re2g_dnase	9053	433	8620	0.6089224539077004
+ag_rna_gradient_dual	re2g_dnase	9053	433	8620	0.6079331474601903
 ag_rna_gradient_dual	abc_dnase	9053	433	8620	0.6624001525809723
-re2g_extended	re2g_dnase	9053	433	8620	0.714876488621333
+re2g_extended	re2g_dnase	9053	433	8620	0.7125726664584952
 re2g_extended	abc_dnase	9053	433	8620	0.7389598626943329
-re2g_dnase	abc_dnase	9053	433	8620	0.6798517416420533
+re2g_dnase	abc_dnase	9053	433	8620	0.6719978407565618

@@ -196,3 +196,28 @@ one exact-match block, and rebuilds construct hashes.
   libraries for the 24 shared promoters.
 - Rendered panels reproduce content and encodings, not pixel layout. Title
   underlines are omitted; fonts fall back to Liberation Sans without Arial.
+
+## AlphaGenome 2 reporter
+
+S5e-l uses `mpra_reporter_alphagenome2_v1/reporter_exon_sums.parquet` and the
+same corrected 17,067 reporter observations. `mpra_ag2_reporter_parameters`
+and `mpra_ag2_reporter_models` reuse the reporter estimators with
+`config/benchmarks/mpra_ag2.yaml`. The 10,405-pair alignment cohort matches
+mean and sample SD of `log2(RNA + 1e-6)` to measured expression. Parameters
+and basal-adjusted responsiveness are fitted within library. These are
+in-sample fits. Expression uses 17,067 pairs; each reconstruction uses 5,592.
+AG2 in-genome restoration is outside S5e-l and is not part of these rules.
+
+```bash
+snakemake -s workflow/Snakefile -c1 mpra_ag2_reporter_models ctcf_ag2_readouts
+snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5
+```
+
+The figure target additionally needs the separately supplied Car2 simulation
+inputs for its overlays. Raw AG2 numerical steps use only the deposited data.
+
+The deposited AG1 reporter table contains only the 17,067 full-construct
+reporter exon sums used by these analyses. Its historical `staging_record.json`
+predates this selection; the current artifact manifest and import record
+identify the selected table and checksum. Optional inference/control outputs
+are separate from this publication input.

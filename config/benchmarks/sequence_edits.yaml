@@ -1,15 +1,16 @@
-# Sequence-edit benchmark (Figure 1e-h): Variant-EFFECTS and SWAP-seq PPIF
+# Sequence-edit benchmark (Figure 1e-i): Variant-EFFECTS and SWAP-seq PPIF
 # edits in THP-1 cells against AlphaGenome, Cerberus, Borzoi and Enformer.
 # Selected analysis: research record task12_swap_correction_20261110.
 # Definitions here are read by workflow/scripts/sequence_edits/*.py and
 # documented in docs/benchmarks/sequence_edits.md.
 
-version: sequence_edits_v1
+version: sequence_edits_v2
 genome: hg38
 
 artifacts:
   observations: sequence_edits_observations_v1
   predictions: sequence_edits_predictions_v1
+  ag2_predictions: ag2_prime_editing_v1
   profile_crops: sequence_edits_profile_crops_v1  # optional reduction check
 reference_annotation: resources/reference/sequence_edits_ppif_annotation.json
 
@@ -29,12 +30,12 @@ readouts:
 
 # Ensemble members = checkpoints x orientations at zero shift. Reference and
 # alternate signals are averaged separately over members before the ratio.
-members: {ag: 2, cerberus: 16, borzoi: 8, enformer: 2}
+members: {ag2: 2, ag: 2, cerberus: 16, borzoi: 8, enformer: 2}
 shift_bp: 0
 
-# Seven model/readout series, in panel 1g/1h order.
-series: [ag_cage, ag_rna, cerberus_cage, cerberus_rna, borzoi_cage, borzoi_rna, enformer_cage]
-scatter_series: [ag_rna, cerberus_rna]  # panels 1e, 1f
+# Nine model/readout series, in panel 1h/1i order.
+series: [ag2_cage, ag2_rna, ag_cage, ag_rna, cerberus_cage, cerberus_rna, borzoi_cage, borzoi_rna, enformer_cage]
+scatter_series: [cerberus_cage, ag_cage, ag2_cage]  # panels 1e-g
 
 # Construct -> edit aggregation.
 variant_effects:
@@ -69,9 +70,13 @@ expected_counts:
   swap: {Proximal: 33, Distal: 69}
   pooled: {Proximal: 157, Distal: 167}
 
-# Proximal-minus-distal contrasts on the pooled RNA-seq scatter (1e, 1f).
+# Proximal-minus-distal contrasts on pooled THP-1 CAGE (1e-g).
 contrasts:
-  series: [ag_rna, cerberus_rna]
+  series: [cerberus_cage, ag_cage, ag2_cage]
+  panels: [1e, 1f, 1g]
+  correction: Benjamini-Hochberg
+  family: PPIF_proximal_minus_distal
+  n_tests: 6
   metrics: [pearson_r, ccc]
   bootstrap_iterations: 10000
   seed: 42
@@ -79,7 +84,7 @@ contrasts:
   strata: distance_group
   method: two-sided percentile-bootstrap confidence-interval inversion (R boot 1.3-32)
 
-# Marginal densities for 1e/1f (display aid, computed before rendering).
+# Marginal densities for 1e-g (display aid, computed before rendering).
 marginal_densities:
   kernel: gaussian
   bandwidth: scott_pooled_observed  # sd(observed, ddof=1) * n^(-1/5)
@@ -87,3 +92,12 @@ marginal_densities:
   offset_fraction_of_maximum: 0.5
   axis_headroom: 1.08
   axis_limits_rule: "[min(-105, floor(min/25)*25-5), max(55, ceil(max/25)*25+5)]"
+
+# AG2 hosted ALL_FOLDS, client 2.0.0. Member checkpoint=0 is a local
+# positional identifier, not a released checkpoint or immutable model hash.
+ag2_api:
+  model_version: ALL_FOLDS
+  client_version: 2.0.0
+  cage_condition: EFO:0001253
+  rna_condition: UBERON:0000178_CL:0001054
+  provenance_artifact: ag2_prime_editing_v1

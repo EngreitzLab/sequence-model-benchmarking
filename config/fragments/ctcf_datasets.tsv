@@ -1,3 +1,4 @@
 dataset_id	description	experimental_context	species	assembly	artifact_ids	citation
 ctcf_car2	Car2 cassette architectures	Mouse Car2 CE1-deleted locus	mouse	mm10	ctcf_car2_observed_v1;ctcf_car2_alphagenome_v1;ctcf_cohesin_simulation_v1	Foldes et al.; source v16 reference29
 ctcf_k562	Ten long-range K562 loci, inward P/E cassettes	Native and frozen scrubbed backgrounds	human	GRCh38	ctcf_human_alphagenome_v1;ctcf_cohesin_simulation_v1	This study; v16 M10
+ctcf_alphagenome2	AG2 Car2 and native ten-locus cassette predictions	Car2 RNA/ES-E14 contact; human K562 RNA and HCT116/K562 contact	human;mouse	GRCh38;mm10	ctcf_alphagenome2_v1	This study; Zenodo 10.5281/zenodo.24738764

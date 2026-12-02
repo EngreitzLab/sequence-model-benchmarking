@@ -75,7 +75,15 @@ figure_references:
   figures/figure_2/source_data/2m_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2m/statistics.tsv
   figures/figure_2/source_data/2n_reference.tsv: sp_analysis/sp_AlphaGenome/figures/figure_2/2n/statistics.tsv
   figures/supplementary/figure_s4/source_data/s4b_rna_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/S4a/source_data.tsv
-  figures/supplementary/figure_s4/source_data/s4b_contact_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_contact_source_data.tsv
+  figures/supplementary/figure_s4/source_data/s4b_contact_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_contact_source_data.tsv
   figures/supplementary/figure_s4/source_data/s4b_simulation_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/analysis/simulation_predictions.tsv
-  figures/supplementary/figure_s4/source_data/s4a_summary_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_summary.tsv
-  figures/supplementary/figure_s4/source_data/s4a_profiles_reference.npz: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_source_data.npz
+  figures/supplementary/figure_s4/source_data/s4a_summary_reference.tsv: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_car2_summary.tsv
+  figures/supplementary/figure_s4/source_data/s4a_profiles_reference.npz: sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_car2_source_data.npz
+
+alphagenome2_package:
+  artifact: ctcf_alphagenome2_v1
+  prediction_root: predictions/ag2_ctcf
+  setup_root: inference_setup/alphagenome2
+  model_version: ALL_FOLDS
+  contact_scale: linear_OE
+  doi: 10.5281/zenodo.24738764

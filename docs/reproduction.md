@@ -30,15 +30,49 @@ Outputs are under `results/example/` (or the configured `results_dir`):
 
 ## Paper calculations
 
-Public input locations are pending. The complete paper calculations require
-the files listed in [the manifest](../resources/manifest.tsv); a public download
-command will be added when the archive is published. The included example and
-[supplementary reference figures](../figures/supplementary/README.md) are
-available without that archive.
+The data DOI [10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764)
+is reserved for a draft record. The December 1 archive can be imported locally;
+public downloads become available after the author publishes the record.
+
+For an unpacked `AG_benchmarking_data_v1` directory:
+
+```bash
+python workflow/scripts/release/import_zenodo.py \
+  --package /path/to/AG_benchmarking_data_v1 --output resources/data
+python workflow/scripts/release/verify_manifest.py --data-dir resources/data --deposited-only
+```
+
+The importer verifies all package files, restores the original artifact layout
+and prepares AG2 inputs. It refuses to replace conflicting existing artifacts.
+Its provenance and conversion manifests are under `resources/data/.import/`.
+It does not modify the source archive or tracked repository manifests.
+
+After publication, this command obtains download links from the Zenodo API,
+checks the API checksum and the pinned SHA256, and extracts the archive:
+
+```bash
+python workflow/scripts/release/download_zenodo.py --output results/downloads --extract
+python workflow/scripts/release/import_zenodo.py \
+  --package results/downloads/AG_benchmarking_data_v1 --output resources/data
+```
+
+The download currently returns a clear error while the record remains a draft.
+It has not been tested against the unpublished file endpoint.
 
 Place each artifact at `<data_dir>/<artifact_id>/<file>` and set `data_dir`
 in `config/local.yaml` as described in [installation](installation.md#local-configuration).
-Then run:
+The archive supports CRISPRi, precise-edit, MPRA and CTCF readout statistics:
+
+```bash
+snakemake -s workflow/Snakefile -n deposited_statistics
+snakemake -s workflow/Snakefile -c1 deposited_statistics
+```
+
+This target regenerates bootstraps and fitted parameters from observations and
+saved predictions. It includes AG2 and S5 agreement calculations. It does not
+require ablation, ChIP or simulation inputs, which were intentionally excluded
+from the deposit. Complete paper figures require those additional artifacts.
+With the complete input set, run:
 
 ```bash
 python workflow/scripts/release/verify_manifest.py
@@ -68,6 +102,9 @@ Data-dependent tests skip when the release is absent. When it is present,
 run the paper calculations before comparing generated results with the frozen
 tables. Missing required outputs in the configured `results_dir` fail those
 comparisons. [Test documentation](../tests/README.md) describes optional checks.
+For an installation containing only the deposited subset, run
+`python -m pytest -q -m 'not requires_data'`; the full data-dependent suite
+expects the complete artifact and output set.
 
 The CPU calculations and figure exports have been checked locally in an
 existing environment. Fresh installation and remote GitHub Actions execution

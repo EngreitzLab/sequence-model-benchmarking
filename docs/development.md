@@ -40,8 +40,11 @@ research workspace --(author-side staging)--> release artifacts --> analyses -->
   the current working directory or notebook state. Seeds are explicit.
 - Shared code goes in `workflow/scripts/common/` only when two or more areas
   use it. Assay-specific calculations remain with their area.
-- AUPRC and PR curves use the vendored CRISPR_comparison functions through
-  `common/load_crispr_comparison.R`. Do not reimplement the estimator.
+- AUPRC and PR curves retain the vendored CRISPR_comparison estimator through
+  `common/load_crispr_comparison.R`. The full-cohort bootstrap uses the current
+  figure implementation's equivalent sorted-threshold calculation, checked
+  against the vendored estimator and all current 10,000-draw reference results.
+  Changes must preserve ties, case weights and PR integration semantics.
 - Format Python with `black`.
 
 ## Snakemake

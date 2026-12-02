@@ -34,8 +34,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from PIL import Image  # noqa: E402
 
-MODELS = ["ag_rna_gradient_dual", "ag_permutation_midpoint", "cerberus_rna_gradient", "cerberus_permutation",
-          "re2g_dnase", "abc_dnase", "distance_to_tss"]
 
 
 def panel_s1c(results, display, cfg):
@@ -45,7 +43,7 @@ def panel_s1c(results, display, cfg):
     curves = pd.read_csv(auprc / "pr_curves.tsv", sep="\t")
     fig = plt.figure(figsize=(64 * style.MM, 66 * style.MM))
     ax = fig.add_axes([11 / 64, 1 - (11 + 43) / 66, 43 / 64, 43 / 66])
-    fig1.draw_pr(ax, curves, MODELS, display, int(stats.n_positive.iloc[0]), stats.baseline_precision.iloc[0],
+    fig1.draw_pr(ax, curves, display["panels"]["1d"]["series"], display, int(stats.n_positive.iloc[0]), stats.baseline_precision.iloc[0],
                  weighted=True, model_col="model_id")
     ax.set_title(cfg["titles"]["s1c"], pad=5)
     return fig
@@ -57,14 +55,14 @@ def panel_s1d(results, display, cfg):
     w, h = 116, 66
     ax = fig.add_axes([24 / w, 1 - 46 / h, 90 / w, 36 / h])
     count_ax = fig.add_axes([24 / w, 1 - 63 / h, 90 / w, 13 / h])
-    fig1.grouped_bars(ax, count_ax, stats, MODELS, display, "Weighted AUPRC", weighted=True)
+    fig1.grouped_bars(ax, count_ax, stats, display["panels"]["1d"]["series"], display, "Weighted AUPRC", weighted=True)
     ax.set_title(cfg["titles"]["s1d"], pad=4)
     return fig
 
 
 def panel_key(display):
     fig = plt.figure(figsize=(180 * style.MM, 11 * style.MM))
-    fig1.add_legend(fig, [0.04, 0.05, 0.92, 0.9], MODELS, display, 3)
+    fig1.add_legend(fig, [0.04, 0.05, 0.92, 0.9], display["panels"]["1d"]["series"], display, 3)
     return fig
 
 

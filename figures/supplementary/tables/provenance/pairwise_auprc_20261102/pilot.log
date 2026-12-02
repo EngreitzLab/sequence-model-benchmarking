@@ -1,0 +1,11 @@
+all: computing 20 paired draws for 9 predictors
+all: pilot passed point estimates and all paired differences; 1.22 seconds
+0_20kb: computing 20 paired draws for 9 predictors
+0_20kb: pilot passed point estimates and all paired differences; 0.42 seconds
+20_100kb: computing 20 paired draws for 9 predictors
+20_100kb: pilot passed point estimates and all paired differences; 0.48 seconds
+100kb_1mb: computing 20 paired draws for 9 predictors
+100kb_1mb: pilot passed point estimates and all paired differences; 0.87 seconds
+heldout: computing 20 paired draws for 7 predictors
+heldout: pilot passed point estimates and all paired differences; 0.63 seconds
+Finished in 4.11 seconds

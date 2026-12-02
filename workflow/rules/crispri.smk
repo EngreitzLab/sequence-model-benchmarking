@@ -7,9 +7,13 @@
 # 10,000-iteration default for a quick check.
 
 import shlex
+import yaml
 
 CRISPRI_CFG = smb_config.resolve(CFG.get("benchmarks", {}).get("crispri", "config/benchmarks/crispri.yaml"))
 CRISPRI = smb_config.benchmark_config(CFG, "crispri")
+CRISPRI_EX_CFG = (REPO / "config/benchmarks/crispri_example.yaml"
+                  if CRISPRI_CFG.resolve() == (REPO / "config/benchmarks/crispri.yaml").resolve()
+                  else CRISPRI_CFG)
 CRISPRI_OUT = RESULTS / "crispri"
 CRISPRI_ITER = int(config.get("crispri_auprc_iterations", CRISPRI["auprc"]["iterations"]))
 CRISPRI_FS_ITER = int(config.get("crispri_feature_iterations", CRISPRI["feature_separation"]["iterations"]))
@@ -32,6 +36,19 @@ def crispri_analysis_code(*scripts, r_metrics=False):
     return paths
 
 
+def crispri_ag2_inputs(cohort):
+    return {"ag2_" + method: artifact("alphagenome2_crispri_scores_v1", f"{cohort}_{filename}.tsv.gz")
+            for method, model, filename in [("gradient", "ag2_rna_gradient", "rna_gradient"),
+                                             ("permutation", "ag2_permutation", "permutation")]
+            if model in CRISPRI["predictors"]}
+
+
+def crispri_ag2_args():
+    return " ".join("--ag2-" + method + " {input.ag2_" + method + ":q}"
+                    for method, model in [("gradient", "ag2_rna_gradient"), ("permutation", "ag2_permutation")]
+                    if model in CRISPRI["predictors"])
+
+
 def crispri_k562_inputs(root=None):
     """K562 cohort inputs: release artifacts, or example files with the same names."""
     def path(artifact_id, filename):
@@ -45,6 +62,7 @@ def crispri_k562_inputs(root=None):
         cerberus_permutation=path("cerberus_crispri_scores_v1", "permutation.tsv.gz"),
         comparators=path("crispri_comparator_scores_v1", "k562_comparators.tsv.gz"),
         abc=path("crispri_comparator_scores_v1", "k562_abc_dnase_candidates.tsv.gz"),
+        **({} if root else crispri_ag2_inputs("k562")),
     )
 
 
@@ -70,7 +88,7 @@ rule crispri_k562_cohorts:
     params:
         outdir=CRISPRI_OUT / "cohorts/k562",
     shell:
-        crispri_cohort_command()
+        crispri_cohort_command(crispri_ag2_args())
 
 
 rule crispri_heldout_cohorts:
@@ -79,6 +97,7 @@ rule crispri_heldout_cohorts:
         ag_gradient=artifact("alphagenome_crispri_heldout_scores_v1", "rna_gradient_dual_window_1mb.tsv.gz"),
         ag_permutation=artifact("alphagenome_crispri_heldout_scores_v1", "permutation_midpoint_10perm_tracks.tsv.gz"),
         tracks="resources/reference/crispri_heldout_permutation_tracks.tsv",
+        **crispri_ag2_inputs("heldout"),
         cerberus_gradient=artifact("cerberus_crispri_scores_v1", "rna_gradient.tsv.gz"),
         cerberus_permutation=artifact("cerberus_crispri_scores_v1", "permutation.tsv.gz"),
         comparators=artifact("crispri_comparator_scores_v1", "heldout_comparators.tsv.gz"),
@@ -90,11 +109,12 @@ rule crispri_heldout_cohorts:
     params:
         outdir=CRISPRI_OUT / "cohorts/heldout",
     shell:
-        "{PY:q} {SCRIPTS:q}/crispri/build_heldout_cohorts.py --config {input.config:q} --benchmark {input.benchmark:q}"
+        ("{PY:q} {SCRIPTS:q}/crispri/build_heldout_cohorts.py --config {input.config:q} --benchmark {input.benchmark:q}"
         " --ag-gradient {input.ag_gradient:q} --ag-permutation {input.ag_permutation:q}"
+        " " + crispri_ag2_args() +
         " --permutation-tracks {input.tracks:q} --cerberus-gradient {input.cerberus_gradient:q}"
         " --cerberus-permutation {input.cerberus_permutation:q} --comparators {input.comparators:q}"
-        " --outdir {params.outdir:q} --data-dir {DATA:q}"
+        " --outdir {params.outdir:q} --data-dir {DATA:q}")
 
 
 rule crispri_auprc_k562:
@@ -112,7 +132,7 @@ rule crispri_auprc_k562:
     shell:
         "{CRISPRI_R_ENV} {PY:q} {SCRIPTS:q}/crispri/run_auprc.py --config {input.config:q}"
         " --metric-inputs {params.inputs:q} --cohort figure1 --groups {CRISPRI_GROUPS:q}"
-        " --comparison-sets all=k562_all 100kb_1mb=k562_100kb_1mb --curves rocr"
+        " --comparison-sets all=k562_all 100kb_plus=k562_100kb_plus --curves rocr"
         " --iterations {CRISPRI_ITER} --rscript {RSCRIPT:q} --r-libs {CRISPRI_R_LIBS_ARG}"
         " --outdir {params.outdir:q} --data-dir {DATA:q}"
 
@@ -184,6 +204,7 @@ rule crispri_feature_separation:
         intervals=CRISPRI_OUT / "feature_separation/{analysis}/cliffs_delta_intervals.tsv",
         pvalues=CRISPRI_OUT / "feature_separation/{analysis}/pvalues.tsv",
         classification=CRISPRI_OUT / "feature_separation/{analysis}/classification_statistics.tsv",
+        observed=CRISPRI_OUT / "feature_separation/{analysis}/crispri_cliffs_delta.tsv",
     wildcard_constraints:
         analysis="fig2c|s2a",
     params:
@@ -207,6 +228,18 @@ CRISPRI_STATISTICS = [
 rule crispri_verify:
     input:
         CRISPRI_STATISTICS,
+        rules.crispri_k562_cohorts.output.observations,
+        rules.crispri_heldout_cohorts.output.observations,
+        rules.crispri_auprc_k562.output.pvalues,
+        rules.crispri_auprc_k562.output.curves,
+        rules.crispri_auprc_heldout.output.pvalues,
+        rules.crispri_context_comparisons.output.points,
+        expand(str(CRISPRI_OUT / "feature_separation/{analysis}/{table}.tsv"), analysis=["fig2c", "s2a"],
+               table=["classification_statistics", "cliffs_delta_statistics"]),
+        CRISPRI_OUT / "feature_separation/fig2c/pvalues.tsv",
+        CRISPRI_OUT / "feature_separation/fig2c/crispri_cliffs_delta.tsv",
+        reference_map=REPO / "config/release/crispri.yaml",
+        references=lambda w: list(yaml.safe_load((REPO / "config/release/crispri.yaml").read_text())["source_data"]),
         code=crispri_analysis_code("verify_frozen.py"),
     output:
         CRISPRI_OUT / "verification/comparison.tsv",
@@ -221,6 +254,8 @@ rule crispri_render_figure_1:
     input:
         CRISPRI_STATISTICS[:2],
         rules.crispri_auprc_k562.output.curves,
+        rules.crispri_auprc_k562.output.pvalues,
+        rules.crispri_auprc_heldout.output.pvalues,
         "figures/figure_1/assets/crispri_1a_permutation_schematic.svg",
         script="figures/figure_1/render_crispri.py",
         style="figures/_shared/style.py",
@@ -238,6 +273,7 @@ rule crispri_render_figure_s1:
         rules.crispri_auprc_heldout.output.statistics,
         rules.crispri_auprc_heldout.output.curves,
         rules.crispri_context_comparisons.output.statistics,
+        rules.crispri_context_comparisons.output.points,
         "figures/supplementary/figure_s1/config.yaml",
         script="figures/supplementary/figure_s1/render.py",
         shared="figures/figure_1/render_crispri.py",
@@ -256,6 +292,8 @@ rule crispri_render_figure_2:
     input:
         rules.crispri_model_agreement.output[0],
         CRISPRI_OUT / "feature_separation/fig2c/pvalues.tsv",
+        CRISPRI_OUT / "feature_separation/fig2c/crispri_cliffs_delta.tsv",
+        CRISPRI_OUT / "feature_separation/fig2c/cliffs_delta_statistics.tsv",
         "resources/reference/crispri_feature_families.tsv",
         CRISPRI_OUT / "feature_separation/fig2c/cliffs_delta_intervals.tsv",
         CRISPRI_OUT / "feature_separation/fig2c/classification_statistics.tsv",
@@ -273,6 +311,7 @@ rule crispri_render_figure_2:
 rule crispri_render_figure_s2:
     input:
         CRISPRI_OUT / "feature_separation/s2a/cliffs_delta_intervals.tsv",
+        CRISPRI_OUT / "feature_separation/s2a/crispri_cliffs_delta.tsv",
         "resources/reference/crispri_feature_families.tsv",
         CRISPRI_OUT / "feature_separation/s2a/classification_statistics.tsv",
         script="figures/supplementary/figure_s2/render_crispri.py",
@@ -296,7 +335,7 @@ CRISPRI_EX_OUT = RESULTS / "example" / "crispri"
 rule crispri_example_cohorts:
     input:
         **crispri_k562_inputs(CRISPRI_EXAMPLE),
-        config=CRISPRI_CFG,
+        config=CRISPRI_EX_CFG,
         code=crispri_analysis_code("build_k562_cohorts.py"),
     output:
         observations=CRISPRI_EX_OUT / "cohorts/k562/observations.tsv.gz",
@@ -311,7 +350,7 @@ rule crispri_example_cohorts:
 rule crispri_example_auprc:
     input:
         rules.crispri_example_cohorts.output.metric_inputs,
-        config=CRISPRI_CFG,
+        config=CRISPRI_EX_CFG,
         code=crispri_analysis_code("run_auprc.py", r_metrics=True),
     output:
         statistics=CRISPRI_EX_OUT / "auprc/k562_figure1/statistics.tsv",
@@ -334,7 +373,7 @@ rule crispri_example_render:
         script="figures/figure_1/render_crispri.py",
         style="figures/_shared/style.py",
         common=crispri_analysis_code(),
-        config=CRISPRI_CFG,
+        config=CRISPRI_EX_CFG,
     output:
         expand(str(RESULTS / "example/figures/figure_1/1b2.{ext}"), ext=["svg", "png"]),
     shell:

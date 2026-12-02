@@ -1,0 +1,62 @@
+[
+  {
+    "file": "ag2_hct116_native_reference.parquet",
+    "source": "predictions/ag2_publication/ag2_hct116_native.parquet",
+    "sha256": "0361f5489a7fde4bdcaecc7cc8a970042d626120a8888808bb4e5e6570a77d92",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "ag2_k562_native_reference.parquet",
+    "source": "predictions/ag2_publication/ag2_k562_native.parquet",
+    "sha256": "1592b87718ccd7b1d0f7c31098a48c0b5af920cdd1921bfabfbd900905f340e6",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "ag2_native_reference.parquet",
+    "source": "predictions/ag2_publication/ag2_native.parquet",
+    "sha256": "111858ea210d78e4a41bab4ad9a4bcc1a514a3f814aa926364b1dd351d0ae089",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "car2_contact_reference.parquet",
+    "source": "predictions/ag2_publication/car2_contact.parquet",
+    "sha256": "c4c51f48ae953114928bca24098f3838c49f3ee0bb40a55e3a0bb24ece4aeffe",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "car2_rna_reference.parquet",
+    "source": "predictions/ag2_publication/car2_rna.parquet",
+    "sha256": "9c341c61c4bd8e260e6988fea71e6fd1fe5d1dd41f5aa69a419d2dcd6c0e5465",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "expression_reference.parquet",
+    "source": "predictions/ag2_publication/expression.parquet",
+    "sha256": "6ef2b8126526466b06ba81ad25fcade49d4191a69de0c9511a4a8fdfd88ef842",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "formula_comparisons_reference.parquet",
+    "source": "predictions/ag2_publication/formula_comparisons.parquet",
+    "sha256": "f7da7eacd71bc7bdfd874b8fde19d7e7d98710dbd0681483777fc76d50808bf5",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "native_summary_reference.parquet",
+    "source": "predictions/ag2_publication/native_summary.parquet",
+    "sha256": "a6488242bb0516d11f84d6f6f20463f167879d297f3cfcdd74923d53dd9b0811",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "observations_reference.parquet",
+    "source": "predictions/ag2_publication/observations.parquet",
+    "sha256": "628bc18d466abdf235a899996ee5fb87c375641f8ac8b4b7a9c03fcaf7588053",
+    "doi": "10.5281/zenodo.24738764"
+  },
+  {
+    "file": "residuals_reference.parquet",
+    "source": "predictions/ag2_publication/residuals.parquet",
+    "sha256": "3fc4efa80e32312639508703b1d8ffd38d3c07d67e1a62b9636e8b922c2015f5",
+    "doi": "10.5281/zenodo.24738764"
+  }
+]

@@ -1,9 +1,9 @@
 feature	n_bootstraps	n_le_zero	n_ge_zero	bootstrap_tail_fraction	p_value	p_upper_display_bound	p_label
 distanceToTSS.Feature	10000	0	10000	0.0		0.0002	$P$ < 0.0002
 contactFrequency.Feature	10000	10000	0	0.0		0.0002	$P$ < 0.0002
-ubiquitousExpressedGene.Feature	10000	13	9987	0.0026	0.0026		$P$ = 0.0026
-normalizedDNase_prom.Feature	10000	6	9994	0.0012	0.0012		$P$ = 0.0012
-numTSSEnhGene.Feature	10000	1	9999	0.0002	0.0002		$P$ = 0.0002
+ubiquitousExpressedGene.Feature	10000	5	9995	0.001	0.001		$P$ = 0.001
+normalizedDNase_prom.Feature	10000	19	9981	0.0038	0.0038		$P$ = 0.0038
+numTSSEnhGene.Feature	10000	0	10000	0.0		0.0002	$P$ < 0.0002
 numCandidateEnhGene.Feature	10000	0	10000	0.0		0.0002	$P$ < 0.0002
-sumNearbyEnhancers.Feature	10000	9988	12	0.0024	0.0024		$P$ = 0.0024
+sumNearbyEnhancers.Feature	10000	9996	4	0.0008	0.0008		$P$ = 0.0008
 ABC.Score.Feature	10000	10000	0	0.0		0.0002	$P$ < 0.0002

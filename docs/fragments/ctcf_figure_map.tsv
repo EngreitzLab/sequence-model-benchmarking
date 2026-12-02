@@ -4,5 +4,11 @@ figure_2	2k	ctcf/car2_expression	config/benchmarks/ctcf.yaml	results/ctcf/car2/e
 figure_2	2l	ctcf/car2_contact	config/benchmarks/ctcf.yaml	results/ctcf/car2/contact.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
 figure_2	2m	ctcf/human_rna	config/benchmarks/ctcf.yaml	results/ctcf/human/rna_summary.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
 figure_2	2n	ctcf/human_contact	config/benchmarks/ctcf.yaml	results/ctcf/human/contact_summary.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_2	verified
-figure_s4	S4a	ctcf/car2_chip	config/benchmarks/ctcf.yaml	results/ctcf/car2_chip/difference_profiles.npz	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified selected draft
-figure_s4	S4b	ctcf/human	config/benchmarks/ctcf.yaml	results/ctcf/human/rna_per_locus.tsv;results/ctcf/human/contact_per_locus.tsv;results/ctcf/simulation/human_selected.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified selected draft
+figure_s4	S4a	ctcf/car2_chip	config/benchmarks/ctcf.yaml	results/ctcf/car2_chip/difference_profiles.npz	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified standard source
+figure_s4	S4b	ctcf/human_contact	config/benchmarks/ctcf.yaml	results/ctcf/human/contact_per_locus.tsv;results/ctcf/simulation/human_selected.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified standard source
+figure_s4	S4c	ctcf/human_rna	config/benchmarks/ctcf.yaml	results/ctcf/human/rna_per_locus.tsv;results/ctcf/simulation/human_selected.tsv	snakemake -s workflow/Snakefile -c1 ctcf_figure_s4	verified standard source
+figure_s5	S5m	ctcf_ag2/car2_rna	config/benchmarks/ctcf.yaml	results/ctcf_ag2/car2_rna.tsv	snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5	reproduced
+figure_s5	S5n	ctcf_ag2/car2_contact	config/benchmarks/ctcf.yaml	results/ctcf_ag2/car2_contact.tsv	snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5	reproduced
+figure_s5	S5o	ctcf_ag2/ag2_native	config/benchmarks/ctcf.yaml	results/ctcf_ag2/ag2_native.tsv	snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5	reproduced
+figure_s5	S5p	ctcf_ag2/ag2_hct116_native	config/benchmarks/ctcf.yaml	results/ctcf_ag2/ag2_hct116_native.tsv	snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5	reproduced
+figure_s5	S5q	ctcf_ag2/ag2_k562_native	config/benchmarks/ctcf.yaml	results/ctcf_ag2/ag2_k562_native.tsv	snakemake -s workflow/Snakefile -c1 mechanistic_figure_s5	reproduced

@@ -13,7 +13,7 @@ import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO / "config/benchmarks/crispri.yaml"
+DEFAULT_CONFIG = REPO / "config/benchmarks/crispri_example.yaml"
 EXAMPLE = REPO / "resources/example/crispri"
 
 

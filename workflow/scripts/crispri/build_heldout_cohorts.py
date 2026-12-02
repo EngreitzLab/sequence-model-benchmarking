@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--benchmark", required=True, type=Path)
     parser.add_argument("--ag-gradient", required=True, type=Path)
+    parser.add_argument("--ag2-gradient", type=Path)
+    parser.add_argument("--ag2-permutation", type=Path)
     parser.add_argument("--ag-permutation", required=True, type=Path)
     parser.add_argument("--permutation-tracks", required=True, type=Path)
     parser.add_argument("--cerberus-gradient", required=True, type=Path)
@@ -159,10 +161,22 @@ def main():
     scores["distance_to_tss"] = distance
     statuses["distance_to_tss"] = np.where(np.isfinite(distance), "eligible", "nonfinite_score")
 
+    for name, path in [("ag2_rna_gradient", args.ag2_gradient), ("ag2_permutation", args.ag2_permutation)]:
+        if name in preds:
+            if path is None:
+                parser.error(f"{name} is configured; supply --ag2-{'gradient' if 'gradient' in name else 'permutation'}")
+            scores[name], statuses[name] = lib.match_ag2(obs, path, preds[name], heldout=True)
+
+    obs["source_name"] = obs.name
+    obs["name"] = (obs.ExperimentCellType + "|" + obs.measuredGeneSymbol + "|" + obs.chrom + ":"
+                   + obs.chromStart.astype(str) + "-" + obs.chromEnd.astype(str))
+    lib.require_unique(obs, ["name"], "canonical held-out names")
     order = [p for p in preds if p in scores]
     for name in order:
         obs[f"score__{name}"] = scores[name].to_numpy()
         obs[f"status__{name}"] = statuses[name]
+        obs[f"eligible__{name}"] = np.asarray(statuses[name]) == "eligible"
+        obs[f"imputed__{name}"] = np.asarray(statuses[name]) != "eligible"
     obs["distance_abs"] = obs.distanceToTSS.abs()
     groups = lib.distance_groups(obs.distance_abs, cfg["distance_groups"])
     obs["distance_group"] = np.select([groups[g] for g in groups if g != "all"],
@@ -173,8 +187,7 @@ def main():
     rows, cell_rows, outputs = [], [], {}
     for cohort, spec in section["cohorts"].items():
         members = spec["predictors"]
-        mask = np.logical_and.reduce([obs[f"status__{m}"].eq("eligible") for m in members])
-        mask &= obs.ValidConnection.to_numpy()
+        mask = lib.cohort_mask(obs, spec, section["require_valid_connection"])
         obs[f"cohort__{cohort}"] = mask
         lib.check_expected(cohort, int(mask.sum()), int(obs.Regulated[mask].sum()), spec.get("expected"))
         excluded = obs.loc[~mask, keys + ["name", "Regulated"]].copy()
@@ -188,9 +201,7 @@ def main():
                              n_negative=int((~sel.Regulated).sum()),
                              positive_weight=float(sel.weight[sel.Regulated].sum()),
                              negative_weight=float(sel.weight[~sel.Regulated].sum())))
-            frame = sel[["name", "Regulated", "weight"] + [f"score__{m}" for m in members]].rename(
-                columns={f"score__{m}": m for m in members})
-            frame["Regulated"] = frame.Regulated.map({True: "TRUE", False: "FALSE"})
+            frame = lib.metric_frame(sel, spec, weighted=True)
             path = args.outdir / "metric_inputs" / f"{cohort}_{group}.tsv"
             frame.to_csv(path, sep="\t", index=False)
             outputs[f"metric_inputs/{path.name}"] = path
@@ -212,6 +223,9 @@ def main():
     outputs[path.name] = path
     inputs = {k: getattr(args, k) for k in ["benchmark", "ag_gradient", "ag_permutation", "permutation_tracks",
                                             "cerberus_gradient", "cerberus_permutation", "comparators"]}
+    for key in ["ag2_gradient", "ag2_permutation"]:
+        if getattr(args, key) is not None:
+            inputs[key] = getattr(args, key)
     inputs["config"] = args.config
     provenance.write(args.outdir, step="crispri_build_heldout_cohorts", inputs=inputs, outputs=outputs,
                      parameters={"predictors": {name: preds[name] for name in order},

@@ -2,7 +2,7 @@
 """Pearson r, Spearman rho, Lin's CCC and error summaries per distance group.
 
 For Variant-EFFECTS, SWAP-seq and the pooled cohort, each distance group and
-each of the seven model/readout series. The edit is the counting unit.
+each of the nine model/readout series. The edit is the counting unit.
 
     python agreement_statistics.py --edit-dir results/sequence_edits/edit_effects \
         --config config/benchmarks/sequence_edits.yaml --out-dir results/sequence_edits/statistics

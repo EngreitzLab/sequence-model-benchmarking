@@ -71,7 +71,9 @@ def main():
             command.append("--weighted")
         if group in comparison_sets:
             pairs = cfg["comparisons"][comparison_sets[group]]
-            command += ["--comparisons", ",".join(f"{a}:{b}" for a, b in pairs)]
+            command += ["--comparisons", ",".join(f"{a}:{b}" for a, b in pairs),
+                        "--correction", cfg.get("correction", "none"),
+                        "--family", ("heldout" if args.weighted else "k562") + "_" + group + "_AUPRC"]
         commands[group] = command
         inputs[f"{group}_metric_input"] = source
 
@@ -113,6 +115,7 @@ def main():
         parameters={"cohort": args.cohort, "groups": args.groups, "iterations": iterations,
                     "seed": cfg["seed"], "confidence": cfg["confidence"], "ci_type": cfg["ci_type"],
                     "weighted": args.weighted, "curves": args.curves, "jobs": args.jobs,
+                    "correction": cfg.get("correction", "none"),
                     "comparison_sets": comparison_sets, "resampling_unit": cfg["resampling_unit"]},
         code=[__file__, HERE / "auprc_metrics.R", common / "load_crispr_comparison.R",
               common / "vendor/crispr_comparison/crisprComparisonPlotFunctions.R",

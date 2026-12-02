@@ -43,10 +43,16 @@ ENABLED_ANALYSES = set(CFG.get("analyses", ANALYSIS_AREAS))
 if ENABLED_ANALYSES - ANALYSIS_AREAS:
     raise ValueError(f"Unknown analyses: {sorted(ENABLED_ANALYSES - ANALYSIS_AREAS)}")
 
-for rules_file in sorted((REPO / "workflow" / "rules").glob("*.smk")):
+# Agreement combines the CRISPRi and sequence-edit routes; assembly comes last.
+rule_files = sorted((REPO / "workflow" / "rules").glob("*.smk"),
+                    key=lambda p: (p.stem == "zz_assembly", p.stem == "agreement", p.name))
+for rules_file in rule_files:
     statistics_start, figures_start = len(PAPER_STATISTICS), len(PAPER_FIGURES)
     include: str(rules_file)
     if rules_file.stem in ANALYSIS_AREAS and rules_file.stem not in ENABLED_ANALYSES:
+        del PAPER_STATISTICS[statistics_start:]
+        del PAPER_FIGURES[figures_start:]
+    if rules_file.stem == "agreement" and not {"crispri", "sequence_edits"} <= ENABLED_ANALYSES:
         del PAPER_STATISTICS[statistics_start:]
         del PAPER_FIGURES[figures_start:]
 
@@ -65,3 +71,27 @@ rule paper_statistics:
 rule paper_figures:
     input:
         PAPER_FIGURES,
+
+
+# Statistics supported by the deposited prediction package. The complete paper
+# additionally needs the explicitly excluded ablation, ChIP and simulation data.
+DEPOSIT_STATISTICS = []
+if "crispri" in ENABLED_ANALYSES:
+    DEPOSIT_STATISTICS += [*CRISPRI_STATISTICS, *rules.crispri_verify.output]
+if "sequence_edits" in ENABLED_ANALYSES:
+    DEPOSIT_STATISTICS += [SE_OUT / "statistics/statistics.tsv",
+                          SE_OUT / "distance_contrasts/pvalues.tsv",
+                          SE_OUT / "swap_weights/endpoint_verification.tsv"]
+if "mpra" in ENABLED_ANALYSES:
+    DEPOSIT_STATISTICS += [*MPRA_STATISTICS, *rules.mpra_ag2_reporter_parameters.output,
+                          *rules.mpra_ag2_reporter_models.output]
+if "ctcf" in ENABLED_ANALYSES:
+    DEPOSIT_STATISTICS += [*rules.ctcf_car2_readouts.output, *rules.ctcf_human_readouts.output,
+                          *rules.ctcf_ag2_readouts.output]
+if {"crispri", "sequence_edits"} <= ENABLED_ANALYSES:
+    DEPOSIT_STATISTICS += [AGREE_OUT / f"{p}_statistics.tsv" for p in AGREE_PANELS]
+
+
+rule deposited_statistics:
+    input:
+        DEPOSIT_STATISTICS,

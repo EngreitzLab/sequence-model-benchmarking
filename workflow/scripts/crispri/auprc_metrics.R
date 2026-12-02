@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # AUPRC, PR curves, paired link bootstrap intervals and P values for one
-# matched cohort, using the vendored CRISPR_comparison functions unchanged.
+# selected cohort, with a sorted-threshold estimator checked against the vendored functions.
 #
 # Usage:
 #   auprc_metrics.R --input metric_input.tsv --outdir DIR --common-dir workflow/scripts/common \
@@ -9,7 +9,7 @@
 #
 # Input columns: name, Regulated (TRUE/FALSE), optional weight in [0, 1],
 # then one column per predictor (higher = more likely regulated). Every row
-# must have finite scores for every predictor (the common eligible cohort).
+# must have finite scores for every predictor (the selected metric cohort).
 #
 # Outputs in DIR:
 #   point_statistics.tsv  AUPRC on the full cohort for every predictor
@@ -35,7 +35,7 @@ suppressPackageStartupMessages({
 
 parse_args <- function(args) {
   out <- list(curves = "none", iterations = 0L, seed = 42L, weighted = FALSE,
-              comparisons = "", confidence = 0.95)
+              comparisons = "", confidence = 0.95, correction = "none", family = "")
   i <- 1
   while (i <= length(args)) {
     key <- sub("^--", "", args[i])
@@ -62,7 +62,7 @@ if (anyDuplicated(input$name)) stop("Duplicate link names")
 input$Regulated <- factor(toupper(as.character(input$Regulated)), levels = c("FALSE", "TRUE"))
 predictors <- setdiff(names(input), c("name", "Regulated", "weight", "dataset"))
 if (anyNA(input) || !all(vapply(input[predictors], function(x) all(is.finite(x)), logical(1)))) {
-  stop("Input must be the common eligible cohort with finite scores")
+  stop("Input must contain finite metric scores")
 }
 if (length(unique(input$Regulated)) != 2) stop("Both labels are required")
 if (opt$weighted && (!"weight" %in% names(input) || any(input$weight < 0 | input$weight > 1))) {
@@ -112,11 +112,41 @@ if (opt$curves == "rocr") {
 write_tsv(point, file.path(opt$outdir, "point_statistics.tsv"))
 
 if (opt$iterations > 0) {
+  # Fixed score order and tied thresholds avoid re-sorting every resample.
+  weight <- if (opt$weighted) input$weight else rep(1, nrow(input))
+  orders <- lapply(input[predictors], order, decreasing=TRUE)
+  ends <- Map(function(x, idx) which(!duplicated(x[idx], fromLast=TRUE)), input[predictors], orders)
+  estimate <- function(dat, indices) {
+    multiplicity <- tabulate(indices, nbins=nrow(dat))
+    mass <- multiplicity * weight
+    positives <- mass * positive
+    total_positive <- sum(positives)
+    if (total_positive == 0 || total_positive == sum(mass)) return(rep(NA_real_, length(predictors)))
+    vapply(predictors, function(m) {
+      idx <- orders[[m]]
+      last <- ends[[m]]
+      present <- cumsum(multiplicity[idx])[last]
+      last <- last[!duplicated(c(0, present))[-1]]
+      last <- head(last, -1L)
+      tp <- cumsum(positives[idx])[last]
+      precision <- tp / cumsum(mass[idx])[last]
+      keep <- is.finite(precision)
+      recall <- tp[keep] / total_positive
+      precision <- precision[keep]
+      sum(diff(recall) * (head(precision, -1L) + tail(precision, -1L)) / 2)
+    }, numeric(1))
+  }
+  set.seed(opt$seed)
+  for (indices in c(list(seq_len(nrow(input))),
+                   replicate(8, sample.int(nrow(input), replace=TRUE), simplify=FALSE))) {
+    reference <- calculate_performance(input, indices, metric="auprc", thresholds=NULL, weighted=opt$weighted)
+    stopifnot(isTRUE(all.equal(estimate(input, indices), reference, tolerance=1e-12, check.attributes=FALSE)))
+  }
   set.seed(opt$seed)
   message("Running ", opt$iterations, " paired link bootstraps on ", length(predictors), " predictors")
-  bs <- boot(input, statistic = calculate_performance, metric = "auprc", R = opt$iterations,
-             parallel = "no", ncpus = 1, thresholds = NULL, weighted = opt$weighted)
+  bs <- boot(input, statistic=estimate, R=opt$iterations, parallel="no", ncpus=1)
   colnames(bs$t) <- names(bs$t0)
+
   if (!all(is.finite(bs$t))) stop("Non-finite bootstrap AUPRC")
   stopifnot(max(abs(bs$t0[predictors] - point$auprc)) < 1e-12)
   ci <- lapply(seq_along(bs$t0), FUN = boot.ci, boot.out = bs, conf = opt$confidence, type = "perc")
@@ -155,7 +185,17 @@ if (opt$iterations > 0) {
                method = "Two-sided percentile-bootstrap interval inversion; paired links",
                row.names = NULL)
   })
-  if (length(results)) write_tsv(do.call(rbind, results), file.path(opt$outdir, "pvalues.tsv"))
+  if (length(results)) {
+    tests <- do.call(rbind, results)
+    if (!opt$correction %in% c("none", "BH")) stop("Unsupported P-value correction")
+    if (opt$correction == "BH") {
+      tests$family <- opt$family
+      tests$n_tests <- nrow(tests)
+      tests$correction <- "Benjamini-Hochberg"
+      tests$p_adj_bh <- p.adjust(tests$p_raw, method="BH")
+    }
+    write_tsv(tests, file.path(opt$outdir, "pvalues.tsv"))
+  }
 }
 
 packages <- c("ROCR", "caTools", "yardstick", "boot", "dplyr", "tidyr", "data.table")

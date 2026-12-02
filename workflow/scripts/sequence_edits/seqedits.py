@@ -1,4 +1,4 @@
-"""Calculations for the sequence-edit benchmark (Figure 1e-h).
+"""Calculations for the sequence-edit benchmark (Figure 1e-i).
 
 Profile reduction (native-bin integration, reference-coordinate indel
 alignment, reverse-complement restoration and model inverse transforms),

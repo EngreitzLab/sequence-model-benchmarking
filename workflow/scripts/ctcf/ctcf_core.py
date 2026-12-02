@@ -454,3 +454,11 @@ def align_car2_profile(common, common_edits: pd.DataFrame, source, source_edits:
     assert np.isfinite(query).all() and (np.diff(query) >= 0).all()
     assert query.min() >= centers[0] and query.max() <= centers[-1]
     return np.interp(query, centers, values)
+
+
+def linear_enrichment_mean(log_pixels):
+    """Arithmetic linear enrichment from AG1 natural-log contact pixels."""
+    values = np.asarray(log_pixels, dtype=np.float64)
+    if values.size == 0 or not np.isfinite(values).all():
+        raise ValueError("Expected nonempty finite AG1 contact pixels")
+    return float(np.exp(values).mean())

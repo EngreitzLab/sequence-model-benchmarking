@@ -1,12 +1,5 @@
-# CRISPRi enhancer-gene benchmark definitions (Figure 1b-d, S1c-h, Figure 2b/c, S2a).
-#
-# Every cohort below is explicit and specific to its comparison. Do not unify
-# eligibility rules across sections: the Figure 1 cohort, the Figure 2b
-# agreement cohort, the two feature-separation cohorts and the S1e-h context
-# comparisons each have their own definition.
-
-# Predictor definitions. `orientation` multiplies the source column so that
-# higher values rank a link as more likely regulated. Genuine zeros are kept.
+# Figure 1 uses all valid tested links with predictor-specific zero imputation.
+# Figure 2b, Figure 2c and S2a retain their separate eligible cohorts.
 predictors:
   ag_rna_gradient_dual:
     label: AlphaGenome RNA-gradient
@@ -15,7 +8,10 @@ predictors:
     heldout_source: alphagenome_crispri_heldout_scores_v1/rna_gradient_dual_window_1mb.tsv.gz
     column: normalized_score
     orientation: 1
-    eligibility: [source_row_present, is_within_context, finite_score]
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - finite_score
   ag_permutation_midpoint:
     label: AlphaGenome permutation
     family: AlphaGenome
@@ -23,10 +19,19 @@ predictors:
     heldout_source: alphagenome_crispri_heldout_scores_v1/permutation_midpoint_10perm_tracks.tsv.gz
     column: mean_lfc
     orientation: -1
-    expected_settings: {center_strategy: midpoint, shuffle_mode: dinucleotide, permute_width: 2000, seed: 42}
+    expected_settings:
+      center_strategy: midpoint
+      shuffle_mode: dinucleotide
+      permute_width: 2000
+      seed: 42
     k562_track_index: 571
     n_permutations: 10
-    eligibility: [source_row_present, is_within_context, failure_reason_scored, n_permutations, finite_score]
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - failure_reason_scored
+    - n_permutations
+    - finite_score
   cerberus_rna_gradient:
     label: Cerberus RNA-gradient
     family: Cerberus
@@ -34,7 +39,12 @@ predictors:
     column: normalized_score
     orientation: 1
     n_checkpoints: 8
-    eligibility: [source_row_present, is_within_context, failure_reason_scored, n_checkpoints, finite_score]
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - failure_reason_scored
+    - n_checkpoints
+    - finite_score
   cerberus_permutation:
     label: Cerberus permutation
     family: Cerberus
@@ -43,7 +53,13 @@ predictors:
     orientation: -1
     n_checkpoints: 8
     n_permutations: 10
-    eligibility: [source_row_present, is_within_context, failure_reason_scored, n_checkpoints, n_permutations, finite_score]
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - failure_reason_scored
+    - n_checkpoints
+    - n_permutations
+    - finite_score
   re2g_extended:
     label: ENCODE-rE2G Extended
     family: rE2G
@@ -69,9 +85,6 @@ predictors:
   abc_dnase:
     label: ABC DNase
     family: ABC
-    # K562: sum of ABC.Score.Feature over candidate elements with the same
-    # chromosome, version-stripped Ensembl gene and cell type whose half-open
-    # interval overlaps the tested element. No overlap -> missing.
     source: crispri_comparator_scores_v1/k562_abc_dnase_candidates.tsv.gz
     column: ABC.Score.Feature
     aggregation: sum
@@ -82,210 +95,452 @@ predictors:
   distance_to_tss:
     label: Distance to TSS
     family: baseline
-    # Negative absolute distanceToTSS from the CRISPRi benchmark (bp).
     column: distanceToTSS
     orientation: -1
     transform: abs
-
-# Held-out permutation: one unstranded RNA-seq track per cell type, selected
-# from the per-track means. See resources/reference/crispri_heldout_permutation_tracks.tsv.
+  ag2_rna_gradient:
+    label: AlphaGenome 2 RNA-gradient
+    family: AlphaGenome 2
+    source: alphagenome2_crispri_scores_v1/k562_rna_gradient.tsv.gz
+    heldout_source: alphagenome2_crispri_scores_v1/heldout_rna_gradient.tsv.gz
+    column: normalized_score
+    orientation: 1
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - failure_reason_scored
+    - finite_score
+  ag2_permutation:
+    label: AlphaGenome 2 permutation
+    family: AlphaGenome 2
+    source: alphagenome2_crispri_scores_v1/k562_permutation.tsv.gz
+    heldout_source: alphagenome2_crispri_scores_v1/heldout_permutation.tsv.gz
+    column: score_oriented
+    orientation: 1
+    eligibility:
+    - source_row_present
+    - is_within_context
+    - failure_reason_scored
+    - n_permutations
+    - finite_score
+    n_permutations: 10
 heldout_permutation_tracks: resources/reference/crispri_heldout_permutation_tracks.tsv
-
 k562:
-  keys: [chrom, chromStart, chromEnd, measuredGeneSymbol]
-  cerberus_keys: [chrom, chromStart, chromEnd, gene_id]
+  keys:
+  - chrom
+  - chromStart
+  - chromEnd
+  - measuredGeneSymbol
+  cerberus_keys:
+  - chrom
+  - chromStart
+  - chromEnd
+  - gene_id
   require_valid_connection: true
   expected:
     source_links: 10356
     source_positives: 471
   cohorts:
-    # Seven-predictor intersection; Figure 2b uses this cohort for all ten
-    # Spearman correlations.
     shared_seven:
-      predictors: [ag_permutation_midpoint, ag_rna_gradient_dual, re2g_extended, re2g_dnase, abc_extended, abc_dnase, distance_to_tss]
-      expected: {n_pairs: 9053, n_positive: 433}
-    # Nine-predictor intersection: Figure 1b and 1c.
+      predictors:
+      - ag_permutation_midpoint
+      - ag_rna_gradient_dual
+      - re2g_extended
+      - re2g_dnase
+      - abc_extended
+      - abc_dnase
+      - distance_to_tss
+      expected:
+        n_pairs: 9053
+        n_positive: 433
     figure1:
-      predictors: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_extended, re2g_dnase, abc_extended, abc_dnase, distance_to_tss]
-      expected: {n_pairs: 7638, n_positive: 425}
-
+      predictors:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_extended
+      - re2g_dnase
+      - abc_extended
+      - abc_dnase
+      - distance_to_tss
+      expected:
+        n_pairs: 10356
+        n_positive: 471
+      missing_predictions: zero
 heldout:
-  keys: [ExperimentCellType, chrom, chromStart, chromEnd, measuredGeneSymbol]
-  cell_types: [GM12878, HCT116, Jurkat, WTC11]
+  keys:
+  - ExperimentCellType
+  - chrom
+  - chromStart
+  - chromEnd
+  - measuredGeneSymbol
+  cell_types:
+  - GM12878
+  - HCT116
+  - Jurkat
+  - WTC11
   weight_column: direct_vs_indirect_negative
   require_valid_connection: true
   expected:
     source_links: 2460
+    source_positives: 72
   cohorts:
-    # Five-predictor AlphaGenome/comparator intersection retained for
-    # comparison with the earlier S1 records (2,104 links).
     shared_five:
-      predictors: [ag_rna_gradient_dual, ag_permutation_midpoint, re2g_dnase, abc_dnase, distance_to_tss]
-      expected: {n_pairs: 2104, n_positive: 63}
-    # Seven-predictor intersection: Figure 1d and S1c/d.
+      predictors:
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - re2g_dnase
+      - abc_dnase
+      - distance_to_tss
+      expected:
+        n_pairs: 2104
+        n_positive: 63
     figure1d:
-      predictors: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_dnase, abc_dnase, distance_to_tss]
-      expected: {n_pairs: 1798, n_positive: 63}
-
-# Absolute distance between element and target TSS (distanceToTSS), lower
-# bound inclusive and upper bound exclusive.
+      predictors:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_dnase
+      - abc_dnase
+      - distance_to_tss
+      expected:
+        n_pairs: 2460
+        n_positive: 72
+      missing_predictions: zero
 distance_groups:
-  all: [0, null]
-  0_20kb: [0, 20000]
-  20_100kb: [20000, 100000]
-  100kb_1mb: [100000, 1000000]
-
+  all:
+  - 0
+  - null
+  0_20kb:
+  - 0
+  - 20000
+  20_100kb:
+  - 20000
+  - 100000
+  100kb_plus:
+  - 100000
+  - null
 auprc:
-  # Vendored CRISPR_comparison functions (workflow/scripts/common/vendor).
   iterations: 10000
   example_iterations: 200
   seed: 42
   confidence: 0.95
   ci_type: perc
   resampling_unit: CRISPRi link (paired across predictors; scores fixed)
-  # Two-sided P values by percentile-interval inversion over the alpha grid
-  # seq(0, 1, 1/R) using boot.ci; reported as max(p, 1/R). No correction.
   comparisons:
     k562_all:
-      - [ag_rna_gradient_dual, re2g_extended]
-      - [ag_permutation_midpoint, re2g_extended]
-      - [ag_rna_gradient_dual, re2g_dnase]
-      - [ag_permutation_midpoint, re2g_dnase]
-    k562_100kb_1mb:
-      - [ag_rna_gradient_dual, re2g_dnase]
-      - [ag_permutation_midpoint, re2g_dnase]
-      - [ag_rna_gradient_dual, re2g_extended]
-      - [ag_permutation_midpoint, re2g_extended]
+    - - ag_rna_gradient_dual
+      - re2g_extended
+    - - ag_permutation_midpoint
+      - re2g_extended
+    - - ag2_rna_gradient
+      - re2g_extended
+    - - ag2_permutation
+      - re2g_extended
+    - - ag_rna_gradient_dual
+      - re2g_dnase
+    - - ag_permutation_midpoint
+      - re2g_dnase
+    - - ag2_rna_gradient
+      - re2g_dnase
+    - - ag2_permutation
+      - re2g_dnase
     heldout_all:
-      - [ag_rna_gradient_dual, re2g_dnase]
-      - [ag_permutation_midpoint, re2g_dnase]
-      - [cerberus_rna_gradient, re2g_dnase]
-      - [cerberus_permutation, re2g_dnase]
-      - [abc_dnase, re2g_dnase]
-      - [distance_to_tss, re2g_dnase]
-
+    - - ag2_rna_gradient
+      - re2g_dnase
+    - - ag2_permutation
+      - re2g_dnase
+    - - ag_rna_gradient_dual
+      - re2g_dnase
+    - - ag_permutation_midpoint
+      - re2g_dnase
+    - - cerberus_rna_gradient
+      - re2g_dnase
+    - - cerberus_permutation
+      - re2g_dnase
+    - - abc_dnase
+      - re2g_dnase
+    - - distance_to_tss
+      - re2g_dnase
+    k562_100kb_plus:
+    - - ag_rna_gradient_dual
+      - re2g_extended
+    - - ag_permutation_midpoint
+      - re2g_extended
+    - - ag2_rna_gradient
+      - re2g_extended
+    - - ag2_permutation
+      - re2g_extended
+    - - ag_rna_gradient_dual
+      - re2g_dnase
+    - - ag_permutation_midpoint
+      - re2g_dnase
+    - - ag2_rna_gradient
+      - re2g_dnase
+    - - ag2_permutation
+      - re2g_dnase
+  correction: BH
 model_agreement:
-  # Figure 2b: Spearman (average ranks) on the k562 shared_seven cohort.
   cohort: shared_seven
-  predictors: [ag_permutation_midpoint, ag_rna_gradient_dual, re2g_extended, re2g_dnase, abc_dnase]
-
+  predictors:
+  - ag_permutation_midpoint
+  - ag_rna_gradient_dual
+  - re2g_extended
+  - re2g_dnase
+  - abc_dnase
 feature_separation:
-  # Cliff's delta between model-positive and model-negative calls at an
-  # inclusive threshold recovering ceil(0.7 * positives) CRISPRi positives,
-  # chosen on each comparison's own cohort and held fixed during resampling.
   recall_target: 0.7
   iterations: 10000
   seed: 42
   resampling_unit: version-stripped measuredGeneEnsemblId (all links of a sampled gene)
-  # Figure 2c: AlphaGenome permutation vs ENCODE-rE2G DNase.
   fig2c:
     features_file: crispri_k562_feature_table_v1/dnase_features.tsv.gz
-    feature_prefix: "DNASE::"
+    feature_prefix: 'DNASE::'
     comparator: re2g_dnase
     comparator_source: k562_comparators
-    expected: {n_pairs: 9055, n_positive: 434, n_genes: 2045}
-    features: [distanceToTSS.Feature, contactFrequency.Feature, ubiquitousExpressedGene.Feature,
-      normalizedDNase_prom.Feature, numTSSEnhGene.Feature, numCandidateEnhGene.Feature,
-      sumNearbyEnhancers.Feature, ABC.Score.Feature]
+    expected:
+      n_pairs: 9055
+      n_positive: 434
+      n_genes: 2045
+    features:
+    - distanceToTSS.Feature
+    - contactFrequency.Feature
+    - ubiquitousExpressedGene.Feature
+    - normalizedDNase_prom.Feature
+    - numTSSEnhGene.Feature
+    - numCandidateEnhGene.Feature
+    - sumNearbyEnhancers.Feature
+    - ABC.Score.Feature
     pvalues: true
-  # Supplementary Fig. S2a: AlphaGenome permutation vs ENCODE-rE2G Extended,
-  # whose score here is the LOCOCV CRISPRi prediction table joined directly.
   s2a:
     features_file: crispri_k562_feature_table_v1/extended_features.tsv.gz
-    feature_prefix: ""
+    feature_prefix: ''
     comparator: re2g_extended
     comparator_source: lococv_crispr_table
-    expected: {n_pairs: 9090, n_positive: 439, n_genes: 2058}
-    features: [distanceToTSS.Feature, 3DContact.Feature, inTAD.Feature, ubiquitousExpressedGene.Feature,
-      P2PromoterClass.Feature, normalizedDNase_prom.Feature, normalizedEP300_enh.Feature,
-      normalizedDNase_enh.Feature, normalizedH3K27ac_enh.Feature]
+    expected:
+      n_pairs: 9090
+      n_positive: 439
+      n_genes: 2058
+    features:
+    - distanceToTSS.Feature
+    - 3DContact.Feature
+    - inTAD.Feature
+    - ubiquitousExpressedGene.Feature
+    - P2PromoterClass.Feature
+    - normalizedDNase_prom.Feature
+    - normalizedEP300_enh.Feature
+    - normalizedDNase_enh.Feature
+    - normalizedH3K27ac_enh.Feature
     pvalues: false
   derivations:
     distanceToTSS.Feature: abs
     inTAD.Feature: indicator_positive
-
 context_comparisons:
-  # S1e-h: separate pairwise intersections; no promoter/exon-overlap
-  # (ValidConnection) restriction beyond what each source record applied.
   s1e:
-    x: {file: permutation_element_centered_10perm.tsv.gz, column: mean_lfc, orientation: -1}
-    y: {file: permutation_midpoint_10perm.tsv.gz, column: mean_lfc, orientation: -1}
+    x:
+      file: permutation_element_centered_10perm.tsv.gz
+      column: mean_lfc
+      orientation: -1
+    y:
+      file: permutation_midpoint_10perm.tsv.gz
+      column: mean_lfc
+      orientation: -1
     universe: k562_benchmark
     require_valid_connection: true
-    expected: {n: 6513}
+    expected:
+      n: 6513
   s1g:
-    x: {file: rna_gradient_gene_centered_1mb.tsv.gz, column: normalized_score, orientation: 1}
-    y: {file: rna_gradient_dual_window_1mb.tsv.gz, column: normalized_score, orientation: 1}
+    x:
+      file: rna_gradient_gene_centered_1mb.tsv.gz
+      column: normalized_score
+      orientation: 1
+    y:
+      file: rna_gradient_dual_window_1mb.tsv.gz
+      column: normalized_score
+      orientation: 1
     universe: k562_benchmark
     require_valid_connection: true
-    expected: {n: 6653}
+    expected:
+      n: 6653
   s1f:
-    reference: {file: permutation_fixed_context.tsv.gz, context_bp: 1048576, column: mean_lfc, orientation: -1}
-    smaller: {file: permutation_fixed_context.tsv.gz, column: mean_lfc, orientation: -1}
-    keys: [chr, start, end, TargetGeneEnsemblID]
-    contexts: [131072, 262144, 524288]
-    expected: {131072: 1720, 262144: 3518, 524288: 6371}
+    reference:
+      file: permutation_fixed_context.tsv.gz
+      context_bp: 1048576
+      column: mean_lfc
+      orientation: -1
+    smaller:
+      file: permutation_fixed_context.tsv.gz
+      column: mean_lfc
+      orientation: -1
+    keys:
+    - chr
+    - start
+    - end
+    - TargetGeneEnsemblID
+    contexts:
+    - 131072
+    - 262144
+    - 524288
+    expected:
+      131072: 1720
+      262144: 3518
+      524288: 6371
   s1h:
-    reference: {file: rna_gradient_dual_window_1mb.tsv.gz, column: normalized_score, orientation: 1}
-    smaller: {file: rna_gradient_dual_window_short_context.tsv.gz, column: normalized_score, orientation: 1}
-    keys: [chr, start, end, TargetGeneEnsemblID]
-    contexts: [131072, 262144, 524288]
-    expected: {131072: 1950, 262144: 3736, 524288: 6503}
-
-# Small runnable example (resources/example/crispri).
+    reference:
+      file: rna_gradient_dual_window_1mb.tsv.gz
+      column: normalized_score
+      orientation: 1
+    smaller:
+      file: rna_gradient_dual_window_short_context.tsv.gz
+      column: normalized_score
+      orientation: 1
+    keys:
+    - chr
+    - start
+    - end
+    - TargetGeneEnsemblID
+    contexts:
+    - 131072
+    - 262144
+    - 524288
+    expected:
+      131072: 1950
+      262144: 3736
+      524288: 6503
 example:
   cohort: figure1
   iterations: 200
   seed: 42
-
-# Display settings shared by the CRISPRi render scripts (local Figure 1
-# registry: colors, labels and predictor numbers).
 display:
   numbers:
-    ag_rna_gradient_dual: 1
-    ag_permutation_midpoint: 2
-    cerberus_rna_gradient: 3
-    cerberus_permutation: 4
-    re2g_extended: 5
-    re2g_dnase: 6
-    abc_extended: 7
-    abc_dnase: 8
-    distance_to_tss: 9
+    ag2_rna_gradient: 1
+    ag2_permutation: 2
+    ag_rna_gradient_dual: 3
+    ag_permutation_midpoint: 4
+    cerberus_rna_gradient: 5
+    cerberus_permutation: 6
+    re2g_extended: 7
+    re2g_dnase: 8
+    abc_extended: 9
+    abc_dnase: 10
+    distance_to_tss: 11
   colors:
-    ag_rna_gradient_dual: "#C55A5A"
-    ag_permutation_midpoint: "#8E2C36"
-    cerberus_rna_gradient: "#817AA6"
-    cerberus_permutation: "#51456F"
-    re2g_extended: "#216E4B"
-    re2g_dnase: "#A8C97B"
-    abc_extended: "#356A9B"
-    abc_dnase: "#79A9CE"
-    distance_to_tss: "#9A9A9A"
+    ag_rna_gradient_dual: '#C55A5A'
+    ag_permutation_midpoint: '#8E2C36'
+    cerberus_rna_gradient: '#817AA6'
+    cerberus_permutation: '#51456F'
+    re2g_extended: '#216E4B'
+    re2g_dnase: '#A8C97B'
+    abc_extended: '#356A9B'
+    abc_dnase: '#79A9CE'
+    distance_to_tss: '#9A9A9A'
+    ag2_rna_gradient: '#C98F1D'
+    ag2_permutation: '#8A5F0E'
   labels:
-    ag_rna_gradient_dual: AlphaGenome RNA-gradient
-    ag_permutation_midpoint: AlphaGenome permutation
+    ag_rna_gradient_dual: AlphaGenome 1 RNA-gradient
+    ag_permutation_midpoint: AlphaGenome 1 permutation
     cerberus_rna_gradient: Cerberus RNA-gradient
     cerberus_permutation: Cerberus permutation
-    re2g_extended: "ENCODE-rE2G$^{Extended}$"
-    re2g_dnase: "ENCODE-rE2G$^{DNase}$"
-    abc_extended: "ABC$^{A=DNase\\times H3K27ac,\\ C=ENCODE\\ Hi-C}$"
-    abc_dnase: "ABC$^{A=DNase,\\ C=Average\\ ENCODE\\ Hi-C}$"
+    re2g_extended: ENCODE-rE2G$^{Extended}$
+    re2g_dnase: ENCODE-rE2G$^{DNase}$
+    abc_extended: ABC$^{A=DNase\times H3K27ac,\ C=ENCODE\ Hi-C}$
+    abc_dnase: ABC$^{A=DNase,\ C=Average\ ENCODE\ Hi-C}$
     distance_to_tss: Distance to TSS
+    ag2_rna_gradient: AlphaGenome 2 RNA-gradient
+    ag2_permutation: AlphaGenome 2 permutation
   panels:
-    1b1: {title: "K562: full-feature\ncomparators", reference: re2g_extended,
-          series: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_extended, abc_extended, distance_to_tss]}
-    1b2: {title: "K562: DNase-only\ncomparators", reference: re2g_dnase,
-          series: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_dnase, abc_dnase, distance_to_tss]}
-    1c: {series: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_extended, re2g_dnase, abc_extended, abc_dnase, distance_to_tss]}
-    1d: {series: [ag_rna_gradient_dual, ag_permutation_midpoint, cerberus_rna_gradient, cerberus_permutation, re2g_dnase, abc_dnase, distance_to_tss], reference: re2g_dnase}
-  significance_stars: [[0.0001, "****"], [0.001, "***"], [0.01, "**"], [0.05, "*"]]
-  cliffs_stars: [[0.001, "***"], [0.01, "**"], [0.05, "*"]]
-  agreement_colors: ["#79A9CE", "#FFFFFF", "#DE776E"]
+    1b1:
+      title: 'K562: full-feature
+
+        comparators'
+      reference: re2g_extended
+      series:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_extended
+      - abc_extended
+      - distance_to_tss
+    1b2:
+      title: 'K562: DNase-only
+
+        comparators'
+      reference: re2g_dnase
+      series:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_dnase
+      - abc_dnase
+      - distance_to_tss
+    1c:
+      series:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_extended
+      - re2g_dnase
+      - abc_extended
+      - abc_dnase
+      - distance_to_tss
+    1d:
+      series:
+      - ag2_rna_gradient
+      - ag2_permutation
+      - ag_rna_gradient_dual
+      - ag_permutation_midpoint
+      - cerberus_rna_gradient
+      - cerberus_permutation
+      - re2g_dnase
+      - abc_dnase
+      - distance_to_tss
+      reference: re2g_dnase
+  significance_stars:
+  - - 0.0001
+    - '****'
+  - - 0.001
+    - '***'
+  - - 0.01
+    - '**'
+  - - 0.05
+    - '*'
+  cliffs_stars:
+  - - 0.001
+    - '***'
+  - - 0.01
+    - '**'
+  - - 0.05
+    - '*'
+  agreement_colors:
+  - '#79A9CE'
+  - '#FFFFFF'
+  - '#DE776E'
   feature_family_colors:
-    "Distance & 3D Context": "#7A7A7A"
-    "Promoter and Gene": "#4C86B5"
-    "Enhancer": "#E6A04B"
-    "Genomic Context": "#BFA58A"
-    "Scores and Correlations": "#817AA6"
-  context_colors: {131072: "#E6A04B", 262144: "#817AA6", 524288: "#4FA6A5"}
-  context_markers: {131072: o, 262144: "^", 524288: s}
+    Distance & 3D Context: '#7A7A7A'
+    Promoter and Gene: '#4C86B5'
+    Enhancer: '#E6A04B'
+    Genomic Context: '#BFA58A'
+    Scores and Correlations: '#817AA6'
+  context_colors:
+    131072: '#E6A04B'
+    262144: '#817AA6'
+    524288: '#4FA6A5'
+  context_markers:
+    131072: o
+    262144: ^
+    524288: s

@@ -23,8 +23,8 @@
   {
     "file": "figures/figure_2/source_data/2n_reference.tsv",
     "staging_source": "sp_analysis/sp_AlphaGenome/figures/figure_2/2n/statistics.tsv",
-    "source_sha256": "ba71a376a1802e1aebc69549b6481e8ea87c4f0ed1dad8deb448bb9b8e0555d0",
-    "sha256": "3f0147dd2c614ec715512a0df9ae6fd340ef72507b76d4438b62c832c519c183",
+    "source_sha256": "0aa443ffd8ce5d7417725096367eab43190584caad0dae167fa4bb6916d93394",
+    "sha256": "4ab2cb7dea4a73629a920528a944fee73230decf43213dec9810b9e1dae40056",
     "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
   },
   {
@@ -36,9 +36,9 @@
   },
   {
     "file": "figures/supplementary/figure_s4/source_data/s4b_contact_reference.tsv",
-    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_contact_source_data.tsv",
-    "source_sha256": "52800b6f0a957035a972b6436af03158f4b529d024c2cb0c2b68d2293e6ef358",
-    "sha256": "f71e3e698f387f2505e7572f992760a37e3b4e2796a03d1f8808261a57ca0136",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_contact_source_data.tsv",
+    "source_sha256": "c8e75aabe8722f7e5a1dff14a88c898cc167af800c299ae10ce17ef6dcde275a",
+    "sha256": "690c15420ddd26d9bd0b8af5148f164cbb4f259f28fed527dd2f6da8485d291c",
     "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
   },
   {
@@ -50,14 +50,14 @@
   },
   {
     "file": "figures/supplementary/figure_s4/source_data/s4a_summary_reference.tsv",
-    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_summary.tsv",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_car2_summary.tsv",
     "source_sha256": "00896c0b3d6c0b079e6901671d80c938f0337b84cd8bc9605b238c7fe35b1ef3",
     "sha256": "170061394d319d9268d7edd3b878ec68b34449ae97e4835bcecac9ecd3bb8741",
     "selection": "All rows; path-bearing source columns removed; scientific values unchanged"
   },
   {
     "file": "figures/supplementary/figure_s4/source_data/s4a_profiles_reference.npz",
-    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/draft_s4_car2_source_data.npz",
+    "staging_source": "sp_analysis/sp_AlphaGenome/figures/supplementary/S_4/figure_s4_car2_source_data.npz",
     "source_sha256": "12da75e642c8ccb69773387d1accc3806ced02571339f4357cc6259684e8a252",
     "sha256": "04c519b46148a9ae4bac77b1f13901fdd07b9d469d28bce931579b45119388f6",
     "selection": "Selected named arrays; values and dtypes unchanged"

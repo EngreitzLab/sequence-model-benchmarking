@@ -127,6 +127,8 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--benchmark", required=True, type=Path)
     parser.add_argument("--ag-gradient", required=True, type=Path)
+    parser.add_argument("--ag2-gradient", type=Path)
+    parser.add_argument("--ag2-permutation", type=Path)
     parser.add_argument("--ag-permutation", required=True, type=Path)
     parser.add_argument("--cerberus-gradient", required=True, type=Path)
     parser.add_argument("--cerberus-permutation", required=True, type=Path)
@@ -182,10 +184,18 @@ def main():
     scores["distance_to_tss"] = distance
     statuses["distance_to_tss"] = np.where(np.isfinite(distance), "eligible", "nonfinite_score")
 
+    for name, path in [("ag2_rna_gradient", args.ag2_gradient), ("ag2_permutation", args.ag2_permutation)]:
+        if name in preds:
+            if path is None:
+                parser.error(f"{name} is configured; supply --ag2-{'gradient' if 'gradient' in name else 'permutation'}")
+            scores[name], statuses[name] = lib.match_ag2(obs, path, preds[name], heldout=False)
+
     order = list(preds)
     for name in order:
         obs[f"score__{name}"] = scores[name].to_numpy()
         obs[f"status__{name}"] = statuses[name]
+        obs[f"eligible__{name}"] = np.asarray(statuses[name]) == "eligible"
+        obs[f"imputed__{name}"] = np.asarray(statuses[name]) != "eligible"
     obs["raw_match_count__abc_dnase"] = abc_counts
     obs["distance_abs"] = obs.distanceToTSS.abs()
     groups = lib.distance_groups(obs.distance_abs, cfg["distance_groups"])
@@ -197,8 +207,7 @@ def main():
     count_rows, outputs = [], {}
     for cohort, spec in section["cohorts"].items():
         members = spec["predictors"]
-        eligible = np.logical_and.reduce([obs[f"status__{m}"].eq("eligible") for m in members])
-        mask = eligible & (obs.ValidConnection if section["require_valid_connection"] else True)
+        mask = lib.cohort_mask(obs, spec, section["require_valid_connection"])
         obs[f"cohort__{cohort}"] = mask
         if not args.skip_expected:
             lib.check_expected(cohort, int(mask.sum()), int(obs.Regulated[mask].sum()), spec.get("expected"))
@@ -213,9 +222,7 @@ def main():
             count_rows.append(dict(cohort=cohort, group_id=group, n_pairs=len(selected),
                                    n_positive=int(selected.Regulated.sum()),
                                    n_negative=int((~selected.Regulated).sum())))
-            frame = selected[["name", "Regulated"] + [f"score__{m}" for m in members]].rename(
-                columns={f"score__{m}": m for m in members})
-            frame["Regulated"] = frame.Regulated.map({True: "TRUE", False: "FALSE"})
+            frame = lib.metric_frame(selected, spec)
             path = args.outdir / "metric_inputs" / f"{cohort}_{group}.tsv"
             frame.to_csv(path, sep="\t", index=False)
             outputs[f"metric_inputs/{path.name}"] = path
@@ -235,6 +242,9 @@ def main():
     outputs[path.name] = path
     inputs = {k: getattr(args, k) for k in ["benchmark", "ag_gradient", "ag_permutation", "cerberus_gradient",
                                             "cerberus_permutation", "comparators", "abc_dnase_candidates"]}
+    for key in ["ag2_gradient", "ag2_permutation"]:
+        if getattr(args, key) is not None:
+            inputs[key] = getattr(args, key)
     inputs["config"] = args.config
     provenance.write(args.outdir, step="crispri_build_k562_cohorts", inputs=inputs, outputs=outputs,
                      parameters={"predictors": {name: preds[name] for name in order},

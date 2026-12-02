@@ -9,7 +9,7 @@
   "tables": [
     {
       "table": "S1",
-      "rows": 73,
+      "rows": 78,
       "columns": 7,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
@@ -25,13 +25,13 @@
       "files": [
         {
           "file": "Table_S1_software.tsv",
-          "bytes": 19937,
-          "sha256": "314acb069e51c11e89c391f2a145fa32af16a30a90efadbdb3499e3f45d08493"
+          "bytes": 23153,
+          "sha256": "bd488fcf2fd465dbb4fcd8578670a21c56cbb0319c4cd948aa356002688922a1"
         },
         {
           "file": "Table_S1_software.xlsx",
-          "bytes": 8966,
-          "sha256": "cc5e9d96e4d7134c10479dd3bed9323756d8ac8fe9b2c52695041d928106b5a3"
+          "bytes": 9551,
+          "sha256": "831734760d40ecfec910633e413193746b8e23ce44bb0a5b9d42f4007a2a48a0"
         }
       ],
       "previous_table_number": "S1",
@@ -39,7 +39,7 @@
     },
     {
       "table": "S2",
-      "rows": 43,
+      "rows": 48,
       "columns": 12,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
@@ -55,13 +55,13 @@
       "files": [
         {
           "file": "Table_S2_data_sources.tsv",
-          "bytes": 73755,
-          "sha256": "a9e36d3803c4737419906812fda320ebfa741c46ae5f4083be49dcc2a0731bba"
+          "bytes": 80215,
+          "sha256": "998b45fda8b79e2af23dc56e05e13c08ad54a35842ef81c7a0e634528a46a5de"
         },
         {
           "file": "Table_S2_data_sources.xlsx",
-          "bytes": 21198,
-          "sha256": "8f32533bb2d0e7abcb2b5786cc593693f9256bde440d468592df3feb49246603"
+          "bytes": 22875,
+          "sha256": "182fab5841cf3734721c7a36900ac962411c046dc8d46f658fa3ed16137cf9d4"
         }
       ],
       "previous_table_number": "S2",
@@ -69,8 +69,8 @@
     },
     {
       "table": "S3",
-      "rows": 84,
-      "columns": 33,
+      "rows": 117,
+      "columns": 39,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
@@ -85,13 +85,13 @@
       "files": [
         {
           "file": "Table_S3_inference_tracks.tsv",
-          "bytes": 95947,
-          "sha256": "0ea62d815b1a3ab9c15305f67b1e5b8739a453b040787a2c8c2d906da3275e64"
+          "bytes": 144612,
+          "sha256": "731cd1feeed69c5a2c89214aec4146bb132bddb7a4eaa3628e08620c08c20fc1"
         },
         {
           "file": "Table_S3_inference_tracks.xlsx",
-          "bytes": 20625,
-          "sha256": "a9ad5cb188f1e652cdd0fb67e3a9938ed872a9eb8ced4ca5d303e68abbe2f5b2"
+          "bytes": 30454,
+          "sha256": "af5481589e5917e73b144bf091016e5f93e78da783e9eb474ab8af86f5a0eb07"
         }
       ],
       "previous_table_number": "S4",
@@ -99,8 +99,8 @@
     },
     {
       "table": "S4",
-      "rows": 144,
-      "columns": 23,
+      "rows": 220,
+      "columns": 27,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
@@ -115,13 +115,13 @@
       "files": [
         {
           "file": "Table_S4_K562_pairwise_AUPRC.tsv",
-          "bytes": 39493,
-          "sha256": "9a1ca6f89278564e15e11d964db20669764c5e12ea8714320c15b9e3fd99ed70"
+          "bytes": 75503,
+          "sha256": "0af86ca2bd5910087bfd413d0dbb7d26156ea0ade8b07a28d58c29e07c13ea0a"
         },
         {
           "file": "Table_S4_K562_pairwise_AUPRC.xlsx",
-          "bytes": 27688,
-          "sha256": "1a55581f98af155b39348cf1ff875b5a55d90913cc374db84bb7e3e8e39db400"
+          "bytes": 44085,
+          "sha256": "5f476a4071b6ca041fac0950c05580b50e8b5e6330e15e5e871892b37c4fcd57"
         }
       ],
       "previous_table_number": "S5",
@@ -130,8 +130,8 @@
     },
     {
       "table": "S5",
-      "rows": 21,
-      "columns": 23,
+      "rows": 36,
+      "columns": 27,
       "manuscript_status": "Current numbering requested by author on 2026-11-18",
       "sources": [
         {
@@ -146,13 +146,13 @@
       "files": [
         {
           "file": "Table_S5_heldout_pairwise_AUPRC.tsv",
-          "bytes": 6187,
-          "sha256": "46a5fe291f1e86ed8a8612f02a3725051ec5963fda68725c8849aaaa9e2d1b13"
+          "bytes": 12583,
+          "sha256": "fc0b0c9ddc2df4b1bbf0a2688a2acabba5bcf677c9222ad93844003d4c68fa5b"
         },
         {
           "file": "Table_S5_heldout_pairwise_AUPRC.xlsx",
-          "bytes": 6740,
-          "sha256": "95947855ea781312581073adf206aca329f4dd14a13ad919941ff4cdb223768b"
+          "bytes": 9966,
+          "sha256": "0ea086fc25fa96a8441cac92f303af3ba5fc41a39cee05a7d9406fdbfb62e320"
         }
       ],
       "previous_table_number": "S6",
@@ -211,7 +211,9 @@
     "Updated human contact readouts to the 2026-11-17 arithmetic mean of exponentiated pixels; Car2 retains its separate geometric-mean reduction.",
     "Renumbered active cross-references within the tables without changing references to published Variant-EFFECTS Table S3.",
     "Historical source paths and hashes describe the pre-update inputs; output hashes describe the current deliverables.",
-    "Added unweighted Pearson and Spearman score correlations for all and positive links to S4/S5, preserving all existing AUPRC fields."
+    "On 2026-11-18, added unweighted Pearson and Spearman score correlations for all and positive links to S4/S5.",
+    "On 2026-11-20, recomputed S4 and S5 on the existing Figure 1 cohorts using the arithmetic mean of matched ENCODE-rE2G candidates. ABC uses the sum of matched candidates. All pairs of predictors share 10,000 link resamples within each cohort and distance group.",
+    "S2 and S3 identify the WTC11 ENCSR450EXF-only Cerberus permutation input. Gradients retain the original track selection. S5 uses the same WTC11 permutation scores as Figure 1d."
   ],
   "retired_software_rows": [
     {
@@ -276,73 +278,53 @@
       "Notes": "19 DNase and 16 RNA annotations. Retrieval and completion records identify cached score shards and reused chromosome-22 inputs; scorer metadata identify the selected outputs. Table S3 is retained because v17 names it explicitly. S-LDSC regression and Figure S5 are outside the current manuscript scope; Atlas scores are not inputs to the paper workflow."
     }
   ],
-  "pairwise_correlations": {
-    "date": "2026-11-18",
-    "script_sha256": "1d79b5dbb9b25fe85f77c3cc9790f216b003bbf9995de97ed9341616cfa7017f",
-    "scipy_version": "1.17.1",
-    "columns": [
-      "Pearson r (all links)",
-      "Spearman rho (all links)",
-      "Pearson r (positive links)",
-      "Spearman rho (positive links)",
-      "Correlation case weighted"
-    ],
-    "positive_definition": "Regulated=TRUE",
-    "scores": "Oriented benchmark scores without further transformation",
-    "cohort": "Same common-predictor cohort and distance bin as each AUPRC row",
-    "case_weighted": false,
-    "spearman_ties": "Average ranks",
-    "missing_values": "All retained scores must be finite; no pair-specific deletion",
-    "undefined": "NA for fewer than two observations or a constant score vector",
-    "undefined_values": 0,
-    "inference": "Descriptive correlations; no correlation P values or intervals",
-    "tables": {
-      "S4": {
-        "rows": 144,
-        "columns": 23,
-        "existing_auprc_columns_sha256": "b7870c0bd85b4c835404465df81129cf6a4ad8e8f6ee59d047589e86942bbedf",
-        "distance_groups": [
-          "All distances",
-          "0-20 kb",
-          "20-100 kb",
-          "100 kb-1 Mb"
-        ]
-      },
-      "S5": {
-        "rows": 21,
-        "columns": 23,
-        "existing_auprc_columns_sha256": "aeaa0acfa371f07133899cbb8fc88ab6beff4e1bc0fc78263223b61ef04ad56b",
-        "distance_groups": [
-          "All distances"
-        ]
-      }
+  "pairwise_updated": "2026-11-23",
+  "figure1_pairwise": {
+    "analysis": "../../figure_1/analysis/task15_full_benchmark",
+    "manifest_sha256": "4e0f64fdcac23201c514f06a62bd7aff4a3c3c6eee2522e45f7cc31c9718323e",
+    "inputs": {
+      "k562/all/metric_input.tsv": "81d0dde0f6c3f830a6e007ef5838be2d85fd586c8960910aec56e10db0d56b43",
+      "k562/all/statistics.tsv": "f4f0aa5a78eed129c8062f75a0a0ab2c2b1b015f2b157d76ff686ea944896d4f",
+      "k562/all/auprc_draws.tsv": "185c443a542223cb2370f1d55e2b4c12f3c597a35daa6b1141d85108a0a36b08",
+      "k562/all/pvalues.tsv": "cbdbc770c75227f6c8a7425f31aabe0934849b2952259d4073ea2237ea713e36",
+      "k562/0_20kb/metric_input.tsv": "0f30d1554a1849af968d13cb421c03ab11af16c24e85c80827192860d24316fa",
+      "k562/0_20kb/statistics.tsv": "85e0b7b40ecd1b3cebf8e79c1110c0b6008ea1065136c56047ce5ef14edbf336",
+      "k562/0_20kb/auprc_draws.tsv": "946af9f31d59ce92ae8e1c62e8ddd0cefcac592538aae33098c1583af3e202c3",
+      "k562/20_100kb/metric_input.tsv": "9403d57143415903e9756195b1272a40133d6baa35f0e765037d033080cc2bbc",
+      "k562/20_100kb/statistics.tsv": "da1d97102a7fabad65109f446a73e246b3db542bd3001d6e80dd16ed72a12157",
+      "k562/20_100kb/auprc_draws.tsv": "c98a25fc6a7206b1f8b7331f93956b54445d9f7c19f85cce17cdb6a6d23934bd",
+      "k562/100kb_plus/metric_input.tsv": "a3f6863d6a38fcbbe2287dcaf335d02bd6959b41742c6231c5775213d26d6497",
+      "k562/100kb_plus/statistics.tsv": "377e585899047c8de13aff84f312dfe1d5f92684db22e2f5640740e7aba6ed21",
+      "k562/100kb_plus/auprc_draws.tsv": "b04f59c3ca47ce017a23b2340ef1bacebf064b34e120955e0a8c466868cb254c",
+      "k562/100kb_plus/pvalues.tsv": "a7ec8419319209c8eac3884eb3d89335e1598294e5aa8ccf865ce87f44838d83",
+      "heldout/all/metric_input.tsv": "f037997318ff4e1a41c255f294f4fd0b42e048bf1c7ba3ea677187589543d91f",
+      "heldout/all/statistics.tsv": "cbb46194d08054e2b1aa5b43f0c21eeb74a557e7bd30e2850a4f15838416ec92",
+      "heldout/all/auprc_draws.tsv": "0169d0b54a5e1359817a73beaedd3a83a20b2b62ff686bc510c8ee8954d52614",
+      "heldout/all/pvalues.tsv": "0c44f692a3d1098a7c968141d7faa3855b673bc153c87aecc00c530271c3aa68"
     },
-    "inputs_relative_to_cohort_root": {
-      "k562/metric_inputs/figure1_all.tsv": {
-        "sha256": "cd726304f44c7476347606485c922f78cbc226f618a524e946a7ea277d6d0fdf",
-        "links": 7638,
-        "positive_links": 425
-      },
-      "k562/metric_inputs/figure1_0_20kb.tsv": {
-        "sha256": "109c186616fd0309714b5c37820343cc8f04e38f7d3d7595b8f137a389ce8d88",
-        "links": 381,
-        "positive_links": 180
-      },
-      "k562/metric_inputs/figure1_20_100kb.tsv": {
-        "sha256": "a62eb58d2cd691b0de395cc65b3f1fe3a31e2e19d2de37321c354ef68eda7844",
-        "links": 1300,
-        "positive_links": 181
-      },
-      "k562/metric_inputs/figure1_100kb_1mb.tsv": {
-        "sha256": "0d64cf9d496128a571a072977a9a63716f12b3e11fa875a420296f259beffa63",
-        "links": 5957,
-        "positive_links": 64
-      },
-      "heldout/metric_inputs/figure1d_all.tsv": {
-        "sha256": "d41b322cab6fe227c414573883f4e8c32796b39da49a4a018940a36f188c3b1b",
-        "links": 1798,
-        "positive_links": 63
-      }
-    }
+    "script_sha256": "128c65c0aefff336734352e6140caf7c3d533ad23bba96744fc78d2dcd31efce",
+    "bootstrap": {
+      "iterations": 10000,
+      "seed": 42,
+      "unit": "link",
+      "paired": true
+    },
+    "adjustment": "Published Figure 1 families; remaining pairs adjusted by BH within cohort and group"
+  },
+  "reviewed_against": {
+    "date": "2026-12-01",
+    "manuscript": "papers/simon/AG_benchmarking_versions/AG_Benchmarking_Outline_v22.docx",
+    "sha256": "ed97f310e5cdc785d5d3c202c33daf019a3357936c07343906a462d9401dd225",
+    "manuscript_modified": false
+  },
+  "ag2_provenance": {
+    "file": "provenance/ag2_sources.json",
+    "sha256": "aae20da1dc80e5dabacab753655f0b1eecfc5a393a0a32fbf703ee78748d05bb"
+  },
+  "data_deposit": {
+    "doi": "10.5281/zenodo.24738764",
+    "status": "draft",
+    "archive_sha256": "711939cdb68827fa2aacb1ea783ff62f3ee600bc0556980924a8aea8629af562",
+    "note": "Reserved DOI confirmed by the author; replaces the earlier reserved identifier in active Table S2. Archived source hashes remain historical."
   }
 }

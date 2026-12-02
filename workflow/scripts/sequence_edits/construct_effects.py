@@ -27,7 +27,7 @@ import seqedits  # noqa: E402
 
 
 def read_member_sums(path) -> pd.DataFrame:
-    frame = seqedits.read_table(path, dtype={"allele_id": str, "edit_id": str,
+    frame = pd.read_parquet(path) if Path(path).suffix == ".parquet" else seqedits.read_table(path, dtype={"allele_id": str, "edit_id": str,
                                                "reference_sequence_id": str, "alternate_sequence_id": str})
     for column in ["eligible", "observed_construct", "tss_deleted"]:
         if frame[column].dtype != bool:

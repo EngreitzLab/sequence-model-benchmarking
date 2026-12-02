@@ -160,3 +160,54 @@ def check_expected(label: str, n_pairs: int, n_positive: int, expected: dict | N
     for key, value in expected.items():
         if observed.get(key) != value:
             raise ValueError(f"{label}: expected {key}={value}, observed {observed.get(key)}")
+
+
+def match_ag2(universe, path, spec, heldout=False):
+    """Join saved AG2 predictions by element coordinates and the target gene."""
+    raw = read_tsv(path)
+    raw["chrom"] = raw["chr"]
+    raw["chromStart"] = raw["start"]
+    raw["chromEnd"] = raw["end"]
+    keys = ["chrom", "chromStart", "chromEnd"]
+    frame = universe.copy()
+    if heldout:
+        raw["ExperimentCellType"] = raw["CellType"]
+        keys += ["ExperimentCellType", "measuredGeneSymbol"]
+    else:
+        frame["gene_id"] = strip_version(frame.measuredGeneEnsemblId)
+        raw["gene_id"] = strip_version(raw.TargetGeneEnsemblID)
+        keys += ["gene_id"]
+    joined = left_join(frame, raw, keys, str(path))
+    score = oriented(joined[spec["column"]], spec["orientation"])
+    status = status_from_rules(joined, spec["eligibility"], score, spec.get("n_permutations"))
+    return score, status
+
+
+def cohort_mask(observations, spec, require_valid=True):
+    """Select valid links, intersecting eligibility only for legacy cohorts."""
+    policy = spec.get("missing_predictions", "exclude")
+    if policy not in {"zero", "exclude"}:
+        raise ValueError(f"Unknown missing_predictions policy: {policy}")
+    mask = np.ones(len(observations), dtype=bool)
+    if policy == "exclude":
+        mask &= np.logical_and.reduce([
+            observations[f"status__{m}"].eq("eligible") for m in spec["predictors"]])
+    if require_valid:
+        mask &= observations.ValidConnection.to_numpy()
+    return mask
+
+
+def metric_frame(selected, spec, weighted=False):
+    """Build finite estimator inputs while retaining raw scores in observations."""
+    members = spec["predictors"]
+    columns = ["name", "Regulated"] + (["weight"] if weighted else [])
+    frame = selected[columns].copy()
+    for model in members:
+        scores = selected[f"score__{model}"]
+        if spec.get("missing_predictions", "exclude") == "zero":
+            scores = scores.where(selected[f"status__{model}"].eq("eligible"), 0.0)
+        if not np.isfinite(scores.to_numpy()).all():
+            raise ValueError(f"Non-finite metric input for {model}")
+        frame[model] = scores
+    frame["Regulated"] = frame.Regulated.map({True: "TRUE", False: "FALSE"})
+    return frame

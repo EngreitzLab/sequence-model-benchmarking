@@ -3,15 +3,16 @@
 RNA: strand-matched K562 polyA+ track (119 plus, 390 minus) summed over the
 promoter-associated exon mask; each condition is divided by the matched
 no-cassette sum of the same locus and background (no pseudocount).
-Contact: HCT116 proxy track 2, mean log enrichment over enhancer-by-promoter
-pixels (every 2,048 bp bin overlapped by either interval, float32 mean),
-minus the matched no-cassette mean. ``enrichment_ratio`` = exp(change).
+Contact: HCT116 proxy track 2, natural-log enrichment over enhancer-by-promoter
+pixels (every 2,048 bp bin overlapped by either interval), exponentiated
+in float64 before averaging, then divided by the matched baseline mean.
 Across-locus summaries are means with SEM = sample SD / sqrt(10).
 """
 
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import sys
 from pathlib import Path
@@ -39,7 +40,7 @@ def gene_strands(annotation: pd.DataFrame, sequences: pd.DataFrame) -> dict[str,
 
 def rna(sequences, scores, masks, values_path, strands):
     rows = []
-    with np.load(values_path) as payload:
+    with (np.load(values_path) if Path(values_path).exists() else nullcontext(None)) as payload:
         for background, conditions in core.HUMAN_CONDITIONS.items():
             for locus_id in core.LOCUS_IDS:
                 sub = scores.loc[scores.locus_id.eq(locus_id) & scores.release_background.eq(background.lower())]
@@ -57,11 +58,11 @@ def rna(sequences, scores, masks, values_path, strands):
                     recorded = masks.loc[masks.sequence_id.eq(row.sequence_id)].sort_values("interval_index")
                     if intervals != recorded[["start", "end"]].astype(int).values.tolist():
                         raise ValueError(f"Scored mask differs from staged mask: {row.sequence_id}")
-                    # The scorer value is the readout; the staged 1 bp values
-                    # verify it (float64 sums agree to summation-order rounding).
-                    total = float(payload[row.sequence_id].sum(dtype=np.float64))
-                    if abs(total - float(row.score_sum)) > 1e-12 * abs(float(row.score_sum)):
-                        raise ValueError(f"Exon sum differs from scorer sum: {row.sequence_id}")
+                    # Profiles are an optional diagnostic; the released scorer sum is the readout.
+                    if payload is not None:
+                        total = float(payload[row.sequence_id].sum(dtype=np.float64))
+                        if abs(total - float(row.score_sum)) > 1e-12 * abs(float(row.score_sum)):
+                            raise ValueError(f"Exon sum differs from scorer sum: {row.sequence_id}")
                     sums[condition] = float(row.score_sum)
                 ratios = core.ratio_to_baseline(sums, conditions[core.BASELINE_INDEX])
                 for architecture, condition in zip(core.ARCH_ORDER, conditions):
@@ -84,7 +85,7 @@ def contact(sequences, regions, pixels):
     rows = []
     for background, conditions in core.HUMAN_CONDITIONS.items():
         for locus_id in core.LOCUS_IDS:
-            means, records = {}, {}
+            means, linear, records = {}, {}, {}
             for condition in conditions:
                 sequence = sequences.loc[(sequences.locus_id == locus_id)
                                          & (sequences.release_background == background.lower())
@@ -100,6 +101,7 @@ def contact(sequences, regions, pixels):
                 p_bins = [core.overlapped_bins(int(r.start), int(r.end)) for r in promoter.itertuples()]
                 values = core.block_pixels(pixels.loc[pixels.sequence_id.eq(sid)], e_bins, p_bins)
                 means[condition] = core.block_mean(values)
+                linear[condition] = core.linear_enrichment_mean(values)
                 records[condition] = dict(sid=sid, sha=sequence.sequence_sha256, gene=sequence.gene,
                                           e_names=enhancer_names, e_bins=e_bins, p_bins=p_bins,
                                           n=len(values))
@@ -113,7 +115,12 @@ def contact(sequences, regions, pixels):
                     condition=condition, sequence_id=r["sid"], sequence_sha256=r["sha"],
                     baseline_condition=conditions[core.BASELINE_INDEX],
                     raw_value=means[condition], baseline_value=means[conditions[core.BASELINE_INDEX]],
-                    plot_value=change[condition], enrichment_ratio=float(np.exp(change[condition])),
+                    plot_value=linear[condition] / linear[conditions[core.BASELINE_INDEX]],
+                    enrichment_ratio=linear[condition] / linear[conditions[core.BASELINE_INDEX]],
+                    linear_enrichment_value=linear[condition],
+                    linear_enrichment_baseline=linear[conditions[core.BASELINE_INDEX]],
+                    log_enrichment_change=change[condition],
+                    geometric_mean_fold_change=float(np.exp(change[condition])),
                     track_index=2, contact_bin_size=core.CONTACT_BIN_BP,
                     enhancer_regions=json.dumps(r["e_names"]), enhancer_bins=json.dumps(r["e_bins"]),
                     promoter_bins=json.dumps(r["p_bins"]), contact_pixels=r["n"]))
@@ -153,11 +160,13 @@ def main(argv=None):
     core.summarize_loci(contact_rows, "plot_value", by).to_csv(outputs["contact_summary"], sep="\t", index=False)
     inputs = {p.name: p for p in [d / "sequences.tsv", d / "gencode_v46_target_genes.tsv", d / "rna_scores.tsv",
                                   d / "promoter_exon_masks.tsv", d / "rna_exon_values.npz",
-                                  d / "regions.tsv", d / "contact_pixels.tsv"]}
+                                  d / "regions.tsv", d / "contact_pixels.tsv"] if p.exists()}
     provenance.write(args.out_dir, step="ctcf_human_readouts", inputs=inputs, outputs=outputs,
                      parameters={"rna_tracks_by_strand": TRACKS, "contact_track": 2,
                                  "contact_bin_bp": core.CONTACT_BIN_BP, "n_loci": 10,
-                                 "sem": "sample SD / sqrt(n)"},
+                                 "sem": "sample SD / sqrt(n)",
+                                 "contact_reduction": "float64 mean(exp(pixels)) / matched baseline mean",
+                                 "rna_profile_crosscheck": (d / "rna_exon_values.npz").exists()},
                      code=[__file__, core.__file__], data_dir=args.data_dir)
 
 

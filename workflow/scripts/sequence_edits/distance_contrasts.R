@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Proximal-minus-distal Pearson r and Lin's CCC contrasts on the pooled
-# RNA-seq cohort (Figure 1e, 1f). Edits are resampled with replacement within
+# THP-1 CAGE cohort (Figure 1e-g). Edits are resampled with replacement within
 # distance groups (boot strata), predictions held fixed; two-sided P values
 # invert percentile intervals. Port of the research script
 # figures/figure_1/scripts/compute_expression_distance_pvalues.R.
@@ -20,8 +20,8 @@ statistics_path <- option("statistics")
 out <- option("out-dir")
 iterations <- as.integer(option("iterations", "10000"))
 seed <- as.integer(option("seed", "42"))
-models <- strsplit(option("series", "ag_rna,cerberus_rna"), ",")[[1]]
-panels <- strsplit(option("panels", "1e,1f"), ",")[[1]]
+models <- strsplit(option("series", "cerberus_cage,ag_cage,ag2_cage"), ",")[[1]]
+panels <- strsplit(option("panels", "1e,1f,1g"), ",")[[1]]
 stopifnot(!is.null(pooled_path), !is.null(statistics_path), !is.null(out), length(models) == length(panels))
 metrics <- c("pearson_r", "ccc")
 keys <- unlist(lapply(models, function(model) paste(model, metrics, sep = ".")))
@@ -97,11 +97,15 @@ results <- lapply(seq_along(keys), function(i) {
              delta_proximal_minus_distal = delta$t0, ci_lower = ci[1], ci_upper = ci[2],
              p_raw = max(raw, 1 / iterations), below_resolution = raw < 1 / iterations,
              n_proximal = n_proximal, n_distal = n_distal, n_bootstrap = iterations,
-             seed = seed, correction = "none", resampling_unit = "edit",
+             seed = seed, resampling_unit = "edit",
              strata = "distance group", studies = "Variant-EFFECTS and SWAP-seq pooled",
              method = "Two-sided percentile-bootstrap confidence-interval inversion")
 })
 results <- do.call(rbind, results)
+results$family <- "PPIF_proximal_minus_distal"
+results$n_tests <- nrow(results)
+results$correction <- "Benjamini-Hochberg"
+results$p_adj_bh <- p.adjust(results$p_raw, method = "BH")
 write.table(results, file.path(out, "pvalues.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 versions <- data.frame(package = c("R", "boot"),
                        version = c(as.character(getRversion()), as.character(packageVersion("boot"))))

@@ -1,7 +1,9 @@
 # Release maintenance
 
-These instructions prepare input archives from the original research workspace.
-Readers with released artifacts can use [reproduction](reproduction.md) directly.
+These instructions maintain the v22 release inputs and figure records.
+Readers importing the deposited package should use [reproduction](reproduction.md).
+Author-side staging requires the analysis environment and access to the original
+research workspace; it does not run model inference.
 
 ## Stage artifacts
 
@@ -10,19 +12,31 @@ Set `research_root` in `config/local.yaml` to the research workspace root and
 
 ```bash
 python workflow/scripts/release/stage_crispri.py
-python workflow/scripts/release/stage_sequence_edits.py --profile-crops
+python workflow/scripts/release/stage_sequence_edits.py --profile-crops \
+  --package /path/to/AG_benchmarking_data_v1
 python workflow/scripts/release/stage_ablations.py
 python workflow/scripts/release/stage_ablation_designs.py
 python workflow/scripts/release/stage_mpra.py
 python workflow/scripts/release/stage_ctcf.py
+python workflow/scripts/release/stage_mechanistic_ag2.py \
+  --package /path/to/AG_benchmarking_data_v1 --area mpra --data-dir results/release
+python workflow/scripts/release/stage_mechanistic_ag2.py \
+  --package /path/to/AG_benchmarking_data_v1 --area ctcf --data-dir results/release
 python workflow/scripts/release/merge_registries.py
 python workflow/scripts/release/verify_manifest.py
 ```
 
-Each stager reads its source map in `config/release/`, copies or selects the
-required fields, and records source paths and checksums. It can also refresh
-its frozen numerical comparison tables. It does not run model inference.
+The research-workspace stagers read source maps in `config/release/`; the AG2
+mechanistic stager reads the pinned package manifest. Stagers copy or select
+required fields and record paths and checksums. Frozen comparison tables can
+be refreshed separately. Staging does not run model inference.
 Source research inputs remain unchanged.
+
+`stage_crispri.py --source-data` refreshes the CRISPRi frozen tables and records
+their source and output checksums and sizes in `results/crispri/staging/source_data_index.tsv`.
+`--only ARTIFACT_ID/FILE` restages a single release input. The local staging
+directory retains the previous comparator and Cerberus permutation files with
+their original manifest under `previous/ea05cfe6bc9ba6ee71dc4a72c9a433f3a5382b51/`.
 
 This sequence includes optional sequence-edit profile crops and ablation
 inference designs. Paper calculations do not require those artifacts, but a
@@ -32,8 +46,9 @@ complete manifest verification checks them.
 
 [Development conventions](development.md) describe registry updates and tests.
 The [figure index](../figures/README.md) records the selected Figure 1/2 and
-S1-S4 artwork. The [supplementary tables](../figures/supplementary/tables/README.md)
-include a v17 checksum and source/output manifests. Reference exports are snapshots for inspection; generated figures
+S1-S5 artwork. The [supplementary tables](../figures/supplementary/tables/README.md)
+include manuscript provenance and source/output manifests. Reference exports
+are snapshots for inspection; generated figures
 are written separately under `results/figures/`.
 
 The [review archive](reviews/README.md) retains the implementation reviews and
@@ -49,69 +64,64 @@ metadata.
 
 ## Manuscript reconciliation
 
-The v17 text inspected on 2026-11-14 retained differences from the implemented
-calculations. Reconcile these before creating the manuscript release:
+The [v22 audit](reviews/v22_repository_audit_20261201.md) records the remaining
+manuscript corrections. Current calculation definitions include:
 
 | Location | Implemented definition |
 |---|---|
-| Figure 2b caption and M6 | One shared 9,053-pair cohort, 433 positives, for all displayed correlations |
-| Figure 2c in M6 | ENCODE-rE2G DNase comparator; Extended is used for S2a |
-| M5 SWAP-seq averaging | Weighted percent effects across barcode/design/replicate groups; 452 contributing constructs |
-| S1c/d caption | The final seven-predictor cohort has no pair at or beyond 1 Mb |
-| M3 track-table reference | Table S2 D48 describes the selection; individual track indices and ENCODE accessions are in Table S4 |
-| M7 and S2 caption cross-references | Feature panels are S2d/e; composition panels are S2f/g. S2e's cohort reference should point to d, and S2g's distributed-condition reference to f |
-| S3 caption | Reconstructions d-i use enhancer-promoter pairs, including 5,592 pairs for the displayed 203Ex78P subset; 325 is a promoter-parameter count. Motif classes are panel q |
-| M10 panel references | Car2 RNA/contact are 2k/l; human RNA/contact are 2m/n. Selected S4a is Car2 ChIP and S4b contains per-locus human comparisons |
-| M10 human RNA mask | GENCODE v46 exons from transcripts whose TSS lies within 500 bp of the nominated promoter |
-| M10 and S4b contact display | Figure 2n uses contact log-enrichment differences; 2l and S4b exponentiate differences, assuming natural log. Mouse contact track 3 and CTCF ChIP track 96 are listed in Table S4 |
-| Supplementary table list | S1-S4 preserve v17 titles. S5/S6 contain additional Figure 1 pairwise statistics and need entries if retained in the manuscript |
+| Figure 1b-d and S1c/d | All 10,356 K562 links (471 positives), eleven predictors; all 2,460 held-out links (72 positives), nine predictors. Predictor-specific ineligible scores receive zero; eligibility and imputation flags are retained |
+| Figure 2b/c and S2a | Separate cohorts: 9,053/433, 9,055/434 and 9,090/439 links/positives. Figure 2c uses rE2G DNase; S2a uses Extended and includes experimental-label separation |
+| Figure 1e-i | CAGE scatterplots for Cerberus, AG1 and AG2; nine-readout CCC comparisons on 324 edits. SWAP-seq preserves percent-space design/replicate weighting |
+| S3 caption | Each reconstruction d-i uses 5,592 pairs; observed reconstructions are d-f. S3n has 325 mean-basal estimates; S3o has 3,419 host-specific values |
+| Figure 2n and S4b | AG1 human contact is float64 `mean(exp(condition pixels))/mean(exp(matched baseline pixels))`, followed by across-locus mean and SEM. Car2 retains geometric ratios |
+| S4a-c | Standard composition: Car2 CTCF ChIP in a, human contact in b and human RNA in c. RNA uses GENCODE v46 exons from transcripts starting within 500 bp of the nominated promoter |
+| S5a-q | AG1/AG2 agreement a-d; AG2 MPRA e-l; AG2 CTCF m-q. AG2 contact pixels are already linear O/E. Car2 uses imputed ES-E14 rather than AG1's mESC track |
+| Supplementary table list | S3 contains inference tracks; S4 and S5 contain K562 and held-out pairwise statistics |
 
-The table manifest records the SHA-256 of the inspected v17 document.
-These notes do not modify the manuscript. The benchmark guides retain the
-calculation definitions independent of draft numbering.
+These notes do not modify the manuscript. Earlier implementation reviews retain
+their historical cohorts and panel numbering; use the benchmark guides for
+current definitions.
 
-## Proposed public release
+## Draft data release
 
-This is a packaging proposal; no archive or DOI has been created. The current
-manifest contains 230 files totaling 358,382,074 bytes (358.4 MB, decimal).
-One versioned data deposit can contain the following separate downloads:
+The author confirmed reserved DOI
+[10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764) for the draft
+data record. The December 1 archive `AG_benchmarking_data_v1.tar.gz` and its
+unpacked package exist locally. The archive SHA256 and package-manifest SHA256
+are pinned in [zenodo.yaml](../config/release/zenodo.yaml). The record remains
+unpublished; its public API currently returns 404.
 
-| Proposed download | Contents | Current file sizes before archive compression |
-|---|---|---|
-| `paper-inputs-v1.tar.gz` | Observations, saved predictions, masks and reference records used by CRISPRi, sequence-edit, ablation, MPRA and CTCF calculations | 114 files; 156,524,038 bytes |
-| `inference-audit-inputs-v1.tar.gz` | `ablations_inference_designs_v1` and `sequence_edits_profile_crops_v1` | 116 files; 201,858,036 bytes |
+From the repository root, import the unpacked package into a new artifact directory:
 
-Preserve the `<artifact_id>/<file>` directory layout in each archive. Include
-`manifest.tsv` and a short archive README with the associated code tag.
-Archive sizes above exclude those additional metadata files. Code, the small
-example and figure reference exports belong in the GitHub release. Reference
-genomes and model weights should be obtained from their upstream distributions
-using documented versions and checksums.
+```bash
+python workflow/scripts/release/import_zenodo.py \
+  --package /path/to/AG_benchmarking_data_v1 --output resources/data
+snakemake -s workflow/Snakefile -c1 deposited_statistics
+```
 
-After publishing the data, replace `UNRESOLVED` in the manifest fragments with
-version-specific archive URLs; the `file` column retains the path within each
-artifact. Merge the registries and add download instructions
-that check archive hashes, extract into `data_dir`, and run per-file manifest
-verification. Document the optional archive separately; the existing default
-verifier checks every manifest entry.
+Set `data_dir: resources/data` in `config/local.yaml` for this command. The
+importer checks package hashes, restores artifact directories and prepares AG2
+inputs. Import provenance and conversion manifests are written under
+`resources/data/.import/`; tracked manifests remain unchanged. Conflicting
+existing artifacts require a new output directory.
 
-Archive the matching tagged code release separately through
-[Zenodo's GitHub integration](https://help.zenodo.org/docs/github/).
-Use distinct identifiers for the manuscript, code release and data deposit.
-Zenodo permits [reserving a DOI before publication](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/).
+`deposited_statistics` covers the deposited CRISPRi, precise-edit, MPRA and
+CTCF numerical inputs, including AG2. Complete paper targets also require the
+excluded ablation, ChIP and simulation artifacts. Optional profile crops are
+excluded as well. The full manifest verifier expects the complete artifact
+set; use `--artifact ARTIFACT_ID` to verify selected installed artifacts.
 
-A root `CITATION.cff` should identify the software authors, title, version,
-release date, repository URL and code DOI. Add the manuscript as
-`preferred-citation` once its citation is settled; record the data DOI in
-`docs/data_sources.md` and the manuscript's data availability statement.
-[GitHub's citation-file documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files)
-describes the supported fields. Use the paper author list for the manuscript
-citation; establish software authorship separately. Omit identifiers that have
-not been assigned.
+After the author publishes the record, the downloader obtains file URLs from
+the Zenodo API and checks the pinned archive hash:
 
-Complete original-study DOIs/accessions in `config/datasets.tsv` through its
-source fragments, and retain model/checkpoint identities in `config/models.tsv`.
-The manuscript's supplementary source tables can supply candidate metadata, but
-each entry must match the source used by the released analysis. The repository
-license and any redistribution terms for included source data remain to be
-settled before publication.
+```bash
+python workflow/scripts/release/download_zenodo.py --output results/downloads --extract
+python workflow/scripts/release/import_zenodo.py \
+  --package results/downloads/AG_benchmarking_data_v1 --output resources/data
+```
+
+Before publication, reconcile the remaining manuscript references, refresh or
+document the deposit's older code snapshot, and confirm software citation and
+license metadata. Keep manuscript, software and data identifiers distinct.
+Preserve upstream license notices and complete original-study accessions in
+registry source fragments; merge and verify the registries after changes.

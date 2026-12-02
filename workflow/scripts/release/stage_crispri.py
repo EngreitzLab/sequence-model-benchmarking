@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 import yaml
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -68,11 +69,12 @@ def read_text_table(path: Path) -> pd.DataFrame:
 
 
 def write_tsv_gz(frame: pd.DataFrame, path: Path) -> None:
-    buffer = io.StringIO()
-    frame.to_csv(buffer, sep="\t", index=False, lineterminator="\n")
-    with open(path, "wb") as raw:
-        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as handle:
-            handle.write(buffer.getvalue().encode())
+    buffer = io.BytesIO()
+    with gzip.GzipFile(fileobj=buffer, mode="wb", mtime=0, filename="") as handle:
+        handle.write(frame.to_csv(sep="\t", index=False, lineterminator="\n").encode())
+    content = buffer.getvalue()
+    if not path.exists() or path.read_bytes() != content:
+        path.write_bytes(content)
 
 
 def parquet_as_text(path: Path, columns: list[str]) -> pd.DataFrame:
@@ -99,6 +101,12 @@ def stage_table(spec: dict, root: Path, out: Path, record: dict) -> list[str]:
             record.setdefault("completion_markers", {})[source["path"]] = marker
         columns = spec["columns"]
         if path.suffix == ".parquet":
+            if "re2g_aggregation" in source:
+                metadata = pq.read_schema(path).metadata or {}
+                policy = json.loads(metadata.get(b"encode_re2g_aggregation", b"{}"))
+                if policy.get("models") != source["re2g_aggregation"]:
+                    raise ValueError(f"Unexpected ENCODE-rE2G aggregation in {path}")
+                record["re2g_aggregation"] = policy["models"]
             frame = parquet_as_text(path, columns)
         else:
             frame = read_text_table(path)
@@ -169,15 +177,18 @@ def stage_source_data(source_map_path) -> None:
     rows = []
     for target, spec in entries.items():
         source = root / spec["source"]
-        frame = read_text_table(source)
         if "columns" in spec:
-            frame = frame[spec["columns"]]
+            frame = read_text_table(source)[spec["columns"]]
+            content = frame.to_csv(sep="\t", index=False, lineterminator="\n").encode()
+        else:
+            content = source.read_bytes()
         out = REPO / target
         out.parent.mkdir(parents=True, exist_ok=True)
-        frame.to_csv(out, sep="\t", index=False, lineterminator="\n")
+        if not out.exists() or out.read_bytes() != content:
+            out.write_bytes(content)
         rows.append(dict(file=target, source=spec["source"], source_sha256=sha256(source),
                          columns="all" if "columns" not in spec else ",".join(spec["columns"]),
-                         sha256=sha256(out)))
+                         sha256=sha256(out), source_bytes=source.stat().st_size, bytes=out.stat().st_size))
         print(target)
     index = Path(cfg["results_dir"]) / "crispri" / "staging" / "source_data_index.tsv"
     index.parent.mkdir(parents=True, exist_ok=True)
@@ -191,7 +202,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source-map", default=str(REPO / "config/release/crispri.yaml"))
     parser.add_argument("--fragment", default=str(REPO / "resources/manifest_fragments/crispri.tsv"))
-    parser.add_argument("--only", nargs="*", help="Restage only these artifact IDs")
+    parser.add_argument("--only", nargs="*", help="Restage these artifact IDs or artifact_id/filename paths")
     parser.add_argument("--source-data", action="store_true",
                         help="Copy the frozen publication tables listed under `source_data` and exit")
     args = parser.parse_args()
@@ -209,17 +220,37 @@ def main() -> None:
         if fragment.exists()
         else pd.DataFrame(columns=MANIFEST_COLUMNS)
     )
-    rows, records = [], {}
+    ag2_fragment = fragment.with_name("crispri_ag2.tsv")
+    if ag2_fragment.exists() and ag2_fragment != fragment:
+        previous = pd.concat([previous, pd.read_csv(ag2_fragment, sep="\t", dtype=str,
+                                                    keep_default_na=False)], ignore_index=True)
+    previous = previous.drop_duplicates(["artifact_id", "file"], keep="last")
+    record_dir = Path(cfg["results_dir"]) / "crispri" / "staging"
+    record_path = record_dir / "staging_record.json"
+    records = json.loads(record_path.read_text()) if args.only and record_path.exists() else {}
+    selected = set(args.only or [])
+    known = set(source_map["artifacts"])
+    known.update(f"{aid}/{name}" for aid, artifact in source_map["artifacts"].items()
+                 for name in artifact["files"])
+    if selected - known:
+        parser.error(f"Unknown artifact or file: {sorted(selected - known)}")
+    rows = []
     for artifact_id, artifact in source_map["artifacts"].items():
-        if args.only and artifact_id not in args.only:
-            rows.extend(previous.loc[previous.artifact_id.eq(artifact_id)].to_dict("records"))
-            continue
         target = data_dir / artifact_id
-        target.mkdir(parents=True, exist_ok=True)
         version = artifact_id.rsplit("_", 1)[-1]
+        description = " ".join(artifact["description"].split())
         for filename, spec in artifact["files"].items():
+            entry = f"{artifact_id}/{filename}"
+            selection = " ".join(spec["selection"].split())
+            if selected and not ({artifact_id, entry} & selected):
+                old = previous.loc[previous.artifact_id.eq(artifact_id) & previous.file.eq(filename)]
+                rows.extend(old.assign(description=description).to_dict("records"))
+                if entry in records:
+                    records[entry]["selection"] = selection
+                continue
+            target.mkdir(parents=True, exist_ok=True)
             out = target / filename
-            record = {"sources": {}, "selection": " ".join(spec["selection"].split())}
+            record = {"sources": {}, "selection": selection}
             print(f"Staging {artifact_id}/{filename}", flush=True)
             if spec["handler"] == "copy":
                 src = (root / spec["source"]).resolve()
@@ -237,16 +268,19 @@ def main() -> None:
                     kind=artifact["kind"],
                     sha256=sha256(out),
                     bytes=out.stat().st_size,
-                    description=" ".join(artifact["description"].split()),
+                    description=description,
                     staging_source=";".join(sources),
                     release_location="UNRESOLVED",
                 )
             )
     fragment.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows, columns=MANIFEST_COLUMNS).to_csv(fragment, sep="\t", index=False)
-    record_dir = Path(cfg["results_dir"]) / "crispri" / "staging"
+    manifest = pd.DataFrame(rows, columns=MANIFEST_COLUMNS)
+    ag2_rows = manifest.artifact_id.eq("alphagenome2_crispri_scores_v1")
+    manifest.loc[~ag2_rows].to_csv(fragment, sep="\t", index=False)
+    if ag2_rows.any():
+        manifest.loc[ag2_rows].to_csv(ag2_fragment, sep="\t", index=False)
     record_dir.mkdir(parents=True, exist_ok=True)
-    (record_dir / "staging_record.json").write_text(json.dumps(records, indent=2) + "\n")
+    record_path.write_text(json.dumps(records, indent=2) + "\n")
     outputs = {f"{r['artifact_id']}/{r['file']}": data_dir / r["artifact_id"] / r["file"] for r in rows}
     provenance.write(
         record_dir,

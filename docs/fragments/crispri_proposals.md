@@ -1,11 +1,11 @@
-# CRISPRi manuscript notes
+# CRISPRi definitions for the current figures
 
-Retain selected numerical figures. Reconcile v16 Figure 2b's 403-positive
-caption and M6 pairwise intersections with the fixed 9,053/433 cohort.
-Figure 2c uses ENCODE-rE2G DNase; Extended belongs to S2a.
+Figure 1b/c uses all 10,356 K562 links (471 positives); Figure 1d/S1c/d uses all
+2,460 heldout links (72 positives). Each predictor imputes only its ineligible
+predictions to zero and retains separate raw scores, status and imputation
+flags. Distal strata are open-ended at 100 kb. P values use separate
+Benjamini-Hochberg families of eight contrasts.
 
-S1c/d's one-negative-beyond-1-Mb statement belongs to the earlier 2,104-pair
-five-predictor cohort. Final seven-predictor counts are 43+316+1,439=1,798,
-with zero pairs beyond 1 Mb. Raw heldout permutation multiRNA track lists
-must be distinguished from the selected unstranded downstream readout.
-These source-document changes await confirmation.
+Figure 2b retains 9,053/433. Figure 2c and S2a retain 9,055/434 and 9,090/439
+and include gray observed-label Cliff's delta bars. These cohorts remain
+separate.

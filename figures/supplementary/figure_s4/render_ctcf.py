@@ -1,8 +1,8 @@
-"""Render the selected S4: Car2 CTCF profiles plus human contact/expression.
+"""Render S4: Car2 CTCF profiles, human contact and human expression.
 
-Display geometry follows supplementary/S_4/draft_s4.svg in the research
+Display geometry follows supplementary/S_4/figure_s4.svg in the research
 workspace. Inputs are repository analysis outputs; no inference or numerical
-aggregation occurs here. Natural-log contact conversion is precomputed.
+aggregation occurs here. Arithmetic linear-enrichment contact ratios are precomputed.
 """
 from __future__ import annotations
 import argparse
@@ -27,10 +27,10 @@ from matplotlib.patches import Patch, Polygon, Rectangle
 from ctcf.ctcf_core import ARCH_ORDER, LOCI, compress_s4 as human_compress, expand_s4 as human_expand
 from common import provenance
 CFG = {"architectures": ARCH_ORDER, "loci": LOCI}
-DRAFT = {"car2": {"xlim_kb": [-50,200], "ymin": -1000, "ymax": 4000,
+DISPLAY = {"car2": {"xlim_kb": [-50,200], "ymin": -1000, "ymax": 4000,
                    "xticks_kb": [-50,0,50,100,150,200]}}
 W, H = 180, 188
-LEFT, STEP, WIDTH, HEIGHT = 25, 30.3, 27, 18
+LEFT, STEP, WIDTH, HEIGHT = 25, 30.3, 27, 19
 Y_LIM = (7.65, -0.65)
 RED, BLUE, PURPLE = "#C55A5A", "#6C96AF", "#817AA6"
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@ def condition_numbers(fig, top):
     for index in range(8):
         fraction = (index - Y_LIM[1]) / (Y_LIM[0] - Y_LIM[1])
         text(fig, 19, top + fraction * HEIGHT, f"({index + 1})", 5,
-             ha="right", fontweight="bold" if index == 4 else "normal")
+             ha="right", fontweight="normal")
 
 
 def schematic_geometry(profiles):
@@ -58,9 +58,9 @@ def schematic_geometry(profiles):
     left_i = sites["I"]["start_kb"] + .119 / 2
     right_i = sites["I"]["end_kb"] - .189 / 2
     genomic = np.array([
-        DRAFT["car2"]["xlim_kb"][0], sites["P"]["center_kb"], 0.,
+        DISPLAY["car2"]["xlim_kb"][0], sites["P"]["center_kb"], 0.,
         left_i, sites["I"]["center_kb"], right_i,
-        np.mean(enhancer), sites["E"]["center_kb"], DRAFT["car2"]["xlim_kb"][1],
+        np.mean(enhancer), sites["E"]["center_kb"], DISPLAY["car2"]["xlim_kb"][1],
     ])
     schematic = np.array([
         40., (75.951925 + 91.98) / 2, 126.,
@@ -92,6 +92,10 @@ def cartoon_card(fig, group, profile, left, top, width):
         )]).reshape(-1, 2)
         points[:, 1] -= origin
         if tag == "path":
+            if child.get("stroke") == "#4C86B5":
+                points[-1, 0] = 172
+            elif child.get("stroke") == "#E6A04B":
+                points[0, 0] = 410
             ax.plot(points[:, 0], points[:, 1], color=child.get("stroke"),
                     lw=max(.25, float(child.get("stroke-width")) * scale * 72 / 25.4),
                     solid_capstyle=child.get("stroke-linecap", "butt"))
@@ -99,7 +103,7 @@ def cartoon_card(fig, group, profile, left, top, width):
             ax.add_patch(Polygon(points, facecolor=child.get("fill"), linewidth=0))
         else:
             raise ValueError(f"Unexpected cartoon shape: {tag}")
-    for position, label in [(126., "Promoter"), (462.5, "Enhancer")]:
+    for position, label in [(139., "Promoter"), (447.5, "Enhancer")]:
         ax.text(position, 60, label, fontsize=5, ha="center", va="center",
                 color="black", clip_on=False)
 
@@ -107,7 +111,7 @@ def cartoon_card(fig, group, profile, left, top, width):
 def car2_panel(fig, profiles):
     text(fig, 1.8, 3.5, "a", 9, fontweight="bold")
     title = text(fig, 95, 3.5, r"Predicted CTCF change at $\mathbfit{Car2}$", 6, ha="center")
-    text(fig, 3.3, 33.5,
+    text(fig, 7, 28.5,
          "Predicted CTCF ChIP-seq\n" + r"signal change ($\times 10^3$)",
          6, rotation=90, ha="center")
     anchors = schematic_geometry(profiles)
@@ -119,13 +123,13 @@ def car2_panel(fig, profiles):
         row, col = divmod(index, 4)
         left = 14 + col * 42
         width = 35.5
-        offset = row * 24
+        offset = row * 19
         text(fig, left, 8 + offset, f"({index+1})", 5,
-             fontweight="bold" if index == 4 else "normal")
+             fontweight="normal")
         cartoon_card(fig, groups[index], profile, left, 10 + offset, width)
-        ax = axes(fig, left, 15.5 + offset, width=width, height=12)
+        ax = axes(fig, left, 15.5 + offset, width=width, height=7)
         ax.set_gid(f"car2_ctcf_{index+1}")
-        lo, hi = DRAFT["car2"]["xlim_kb"]
+        lo, hi = DISPLAY["car2"]["xlim_kb"]
         edges = profile["edges"]
         visible = np.flatnonzero((edges[:-1] < hi) & (edges[1:] > lo))
         first, stop = int(visible[0]), int(visible[-1]) + 1
@@ -138,10 +142,10 @@ def car2_panel(fig, profiles):
                   edgecolor=PURPLE, linewidth=.4)
         ax.set_xlim(30, 566)
         ax.axhline(0, color="black", linewidth=.3, zorder=0)
-        ax.set_ylim(DRAFT["car2"]["ymin"] / 1000, DRAFT["car2"]["ymax"] / 1000)
+        ax.set_ylim(DISPLAY["car2"]["ymin"] / 1000, DISPLAY["car2"]["ymax"] / 1000)
         ax.set_yticks([-1, 0, 2, 4])
         ax.tick_params(axis="both", labelsize=5, pad=1)
-        ticks = DRAFT["car2"]["xticks_kb"]
+        ticks = DISPLAY["car2"]["xticks_kb"]
         ax.set_xticks(track_position(ticks, anchors), [str(x) for x in ticks])
         for site in profile["sites"]:
             guide_points = [site["center_kb"]]
@@ -157,14 +161,14 @@ def car2_panel(fig, profiles):
         if col > 0:
             ax.tick_params(axis="y", labelleft=False)
     baseline_box = Rectangle(
-        (10 / W, 1 - 55.9 / H), 41.8 / W, 25.2 / H,
+        (10 / W, 1 - 45.9 / H), 41.8 / W, 20.2 / H,
         transform=fig.transFigure, facecolor="none", edgecolor=RED,
         linewidth=.6, linestyle=(0, (3, 2)), zorder=900,
     )
     baseline_box.set_gid("car2_baseline_box")
     fig.add_artist(baseline_box)
-    text(fig, 95, 58.5, r"Distance from $\mathbfit{Car2}$ TSS (kb)", 6, ha="center")
-    text(fig, 95, 61.1, "Nonlinear spacing to match cartoons", 4, ha="center")
+    text(fig, 95, 48.5, r"Distance from $\mathbfit{Car2}$ TSS (kb)", 6, ha="center")
+    text(fig, 95, 51.1, "Nonlinear spacing to match cartoons", 4, ha="center")
     return title
 
 
@@ -189,8 +193,6 @@ def bar_panel(fig, gene, top, col, kind, data, simulation):
     for background, alpha, offset in [("Native", .9, -.26), ("Scrubbed", .12, 0)]:
         part = selected.loc[selected.background.eq(background)].sort_values("condition_order")
         values = part.plot_value.to_numpy()
-        if kind == "contact":
-            values = part.enrichment_ratio.to_numpy()
         assert np.isfinite(values).all() and (values > 0).all()
         ax.barh(part.condition_order + offset, values - 1, left=1, height=.21,
                 facecolor=to_rgba(RED, alpha), edgecolor="black", linewidth=.5)
@@ -244,25 +246,25 @@ def main(argv=None):
     fig=plt.figure(figsize=(W/25.4,H/25.4),dpi=450)
     title=car2_panel(fig,profiles)
     center=LEFT+(4*STEP+WIDTH)/2
-    for batch,gene_top in enumerate([64,123]):
-        contact_top,rna_top=gene_top+4,gene_top+31
-        if batch==0:
-            text(fig,1.8,gene_top,"b",9,fontweight="bold")
-        text(fig,center,gene_top+28,"Contact FC",6,ha="center")
-        text(fig,center,gene_top+55,"Expression FC",6,ha="center")
-        text(fig,5,contact_top+HEIGHT/2,"Contact",6,rotation=90,ha="center")
-        text(fig,5,rna_top+HEIGHT/2,"Expression",6,rotation=90,ha="center")
-        condition_numbers(fig,contact_top)
-        condition_numbers(fig,rna_top)
-        for col,gene in enumerate(LOCI[batch*5:batch*5+5]):
-            text(fig,LEFT+col*STEP+WIDTH/2,gene_top,gene.upper(),6,ha="center",
-                 fontstyle="italic",fontweight="bold")
-            bar_panel(fig,gene,contact_top,col,"contact",contact,simulation)
-            bar_panel(fig,gene,rna_top,col,"rna",rna,simulation)
+    for panel,kind,gene_tops,xlabel_y in [
+        ("b","contact",[57,86],115), ("c","rna",[123,152],181)]:
+        text(fig,1.8,gene_tops[0],panel,9,fontweight="bold")
+        label = ("Enhancer-promoter contact fold change vs. baseline" if kind == "contact"
+                 else "Expression fold change vs. baseline")
+        text(fig,center,xlabel_y,label,6,ha="center")
+        text(fig,14,(gene_tops[0]+gene_tops[1]+HEIGHT)/2,
+             "Contact" if kind == "contact" else "Expression",6,rotation=90,ha="center")
+        for batch,gene_top in enumerate(gene_tops):
+            top=gene_top+4
+            condition_numbers(fig,top)
+            for col,gene in enumerate(LOCI[batch*5:batch*5+5]):
+                text(fig,LEFT+col*STEP+WIDTH/2,gene_top,gene.upper(),6,ha="center",
+                     fontstyle="italic",fontweight="bold")
+                bar_panel(fig,gene,top,col,kind,contact if kind == "contact" else rna,simulation)
     handles=[Patch(facecolor=to_rgba(RED,a),edgecolor="black",lw=.5,label=l)
-             for l,a in [("AG native",.9),("AG scrubbed",.12)]]
+             for l,a in [("AlphaGenome native",.9),("AlphaGenome scrubbed",.12)]]
     handles.append(Patch(facecolor=BLUE,edgecolor="black",lw=.5,label="Simulation"))
-    fig.legend(handles=handles,loc="center",bbox_to_anchor=(center/W,1-184/H),ncol=3,
+    fig.legend(handles=handles,loc="center",bbox_to_anchor=(center/W,1-185.5/H),ncol=3,
                handlelength=1.3,columnspacing=2,handletextpad=.7,frameon=False)
     fig.canvas.draw()
     box=title.get_window_extent(fig.canvas.get_renderer())
@@ -272,7 +274,7 @@ def main(argv=None):
         raise ValueError("Expected 16 Car2 axes and 20 human axes")
     outputs=shared_style.save(fig,args.out/"figure_s4")
     plt.close(fig)
-    for name,frame in [("s4b_rna_plotted",rna),("s4b_contact_plotted",contact),("s4b_simulation_plotted",simulation)]:
+    for name,frame in [("s4c_rna_plotted",rna),("s4b_contact_plotted",contact),("s4b_simulation_plotted",simulation)]:
         outputs[name]=args.out/f"{name}.tsv"
         frame.to_csv(outputs[name],sep="\t",index=False)
     inputs={name:args.ctcf/path for name,path in {
@@ -281,7 +283,7 @@ def main(argv=None):
         "rna":"human/rna_per_locus.tsv", "contact":"human/contact_per_locus.tsv",
         "simulation":"simulation/human_selected.tsv"}.items()}
     provenance.write(args.out,step="render_ctcf_s4",inputs=inputs,outputs=outputs,
-                     parameters={"selected_source":"supplementary/S_4/draft_s4.svg",
+                     parameters={"selected_source":"supplementary/S_4/figure_s4.svg",
                                  "canvas_mm":[W,H],"bar_origin":1},code=[__file__,CARTOON])
 
 if __name__ == "__main__":

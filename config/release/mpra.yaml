@@ -45,3 +45,11 @@ sources:
 reporter_track: {head: rna_seq, track_index: 571}
 # Gene-class labels: K562 rows of this flag.
 gene_class: {cell_type: K562, feature_column: ubiquitousExpressedGene.Feature}
+
+# Deposited raw AG2 inputs; stage with stage_mechanistic_ag2.py --area mpra.
+alphagenome2:
+  artifact_id: mpra_reporter_alphagenome2_v1
+  package_prediction: predictions/ag2_mpra/reporter_exon_sums.parquet
+  package_setup: inference_setup/alphagenome2/mpra
+  model_version: ALL_FOLDS
+  doi: 10.5281/zenodo.24738764

@@ -1,0 +1,13 @@
+{
+  "archive": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/before_single_sheet_S4_20261029.zip",
+  "retired_top_level_files": [
+    "Table_S2_cerberus_tracks.tsv",
+    "Table_S2_sequence_edit_readouts.tsv",
+    "Table_S2_source_details.tsv",
+    "table_notes.tsv"
+  ],
+  "source_details": "Full source fields are now columns in Table S2.",
+  "inference_tracks": "Former S2 track worksheets are consolidated with AlphaGenome mechanistic tracks in Table S4.",
+  "notes": "provenance/table_notes.tsv",
+  "atlas": "Original 42 rows unchanged."
+}

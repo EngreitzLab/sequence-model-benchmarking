@@ -35,9 +35,9 @@ FORMULA_COLORS = dict(BAX="#C55A5A", FTH1="#b9a642", GTSF1="#56b65f", HBG2="#4FA
 SERIES = {  # registry display_encodings
     "mpra_background": ("Other sequences", "#BDBDBD"),
     "mpra_myc_enhancers": ("$\\it{MYC}$ e1-e7", "#4C86B5"),
-    "mpra_globin_enhancers": ("Beta-globin LCR", "#E6A04B"),
+    "mpra_globin_enhancers": ("Beta-globin LCR", "#4FA6A5"),
     "mpra_myc_negative": ("$\\it{MYC}$ negative control", "#C77DA6"),
-    "mpra_negative_enhancers": ("Basal negative controls", "#000000"),
+    "mpra_negative_enhancers": ("Negative controls", "#817AA6"),
 }
 CLASS_COLORS = {"housekeeping": "#1b9e77", "non_housekeeping": "#d95f02"}
 CLASS_LABELS = {"housekeeping": "Housekeeping", "non_housekeeping": "Non-housekeeping"}
@@ -259,10 +259,11 @@ def formula_key(fig, x, y, ncol=6, size=style.KEY_PT, markersize=3):
                       handletextpad=0.3, columnspacing=0.8, borderpad=0, frameon=False)
 
 
-def formula_panel(p, assay, model, table, stats, ylabel=True):
+def formula_panel(p, assay, model, table, stats, ylabel=True, group_title=True):
     left, top, width, height = 7.1, 14.5, 22, 22
     centre = left + width / 2
-    p.text(centre, 2.8, "MPRA" if assay == "mpra" else "AG MPRA")
+    if group_title:
+        p.text(centre, 2.8, "MPRA" if assay == "mpra" else "AlphaGenome (MPRA)")
     p.text(centre, 7.4, FORMULA_TITLES[model], size=style.AXIS_PT)
     p.text(centre, 11.2, FORMULAS[model])
     ax = p.axes(left, top, width, height)

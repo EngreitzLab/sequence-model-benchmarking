@@ -1,12 +1,16 @@
 figure: figure_s4
 canvas_mm: [180, 188]
-selected_source: supplementary/S_4/draft_s4.svg
+selected_source: supplementary/S_4/figure_s4.svg
 renderer: figures/supplementary/figure_s4/render_ctcf.py
 output: results/figures/figure_s4/figure_s4
 panels:
   a: {analysis: ctcf/car2_chip, track: 96, organism: mouse, resolution_bp: 128}
-  b: {analysis: ctcf/human, loci: 10, backgrounds: [Native, Scrubbed]}
-contact_display: exp of condition-minus-control mean log enrichment
+  b: {analysis: ctcf/human/contact_per_locus.tsv, loci: 10, backgrounds: [Native, Scrubbed]}
+  c: {analysis: ctcf/human/rna_per_locus.tsv, loci: 10, backgrounds: [Native, Scrubbed]}
+contact_display: "float64 mean(exp(condition pixels)) / mean(exp(matched baseline pixels))"
+contact_input_scale: natural_log_enrichment_inferred
+rna_display: condition promoter-exon sum / matched baseline sum
+backgrounds: [Native, Scrubbed]
 simulation_contact: B/B_baseline
 simulation_expression: Q/Q_baseline
 bar_origin: 1

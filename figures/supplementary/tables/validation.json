@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-18",
+  "checked": "2026-12-01",
   "active_numbering": {
     "S1": "Software",
     "S2": "Reference datasets and experimental sources",
@@ -20,28 +20,33 @@
   "atlas_only_software_rows_removed": 5,
   "atlas_dataset_row_removed": "D28",
   "manuscript_edited": false,
-  "local_copy_root": "sp_analysis/sp_AlphaGenome/figures/supplementary/tables",
-  "local_table_files_byte_identical": true,
   "checks": [
-    "export_workbooks.py --check",
-    "S2 dataset IDs unique and S3 references resolve",
-    "S3 model/species/head/index keys unique",
-    "Retired Atlas TSV/XLSX unchanged",
-    "Local and repository table/support files have matching SHA256 hashes",
-    "All existing AUPRC fields unchanged against prior commit",
-    "660 Pearson/Spearman coefficients agree with base R cor within 1e-12",
-    "Correlation generator --check"
+    "All table TSVs agree cell for cell with their workbooks and match the hashes in manifest.json.",
+    "All S2 dataset IDs and S3 model/organism/head/index keys are unique. Every S3 dataset reference resolves to S2.",
+    "WTC11 tracks 3878 and 3879 are used for Cerberus permutation. WTC11 gradient rows include tracks 3878, 3879, 4141 and 4142.",
+    "The active S1 and archived Atlas table files match their 2026-11-18 versions."
   ],
   "archived_atlas_tsv_xlsx_unchanged": true,
-  "existing_auprc_columns_unchanged": true,
-  "pairwise_correlations": {
-    "rows": 165,
-    "coefficients": 660,
-    "all_and_positive_links": true,
-    "unweighted": true,
-    "matches_base_R_cor_at_1e_12": true,
-    "maximum_absolute_difference": 4.440892098500626e-16,
-    "undefined_coefficients": 0,
-    "sample_counts_match_auprc_rows": true
-  }
+  "historical_method_and_numbering_checks": "2026-11-18",
+  "figure1_pairwise": {
+    "date": "2026-11-23",
+    "source": "Figure 1 task15_full_benchmark",
+    "S4_rows": 220,
+    "S5_rows": 36,
+    "figure_comparisons_exact": 24,
+    "pearson_spearman_coefficients_verified": 1024,
+    "pointwise_intervals_verified": 256,
+    "BH_agrees_with_scipy": true,
+    "family_sizes": {
+      "S4/0_20kb/Additional pairwise comparisons": 55,
+      "S4/20_100kb/Additional pairwise comparisons": 55,
+      "S4/all/Additional pairwise comparisons": 47,
+      "S4/all/Figure 1b": 8,
+      "S4/100kb_plus/Additional pairwise comparisons": 47,
+      "S4/100kb_plus/Figure 1c distal": 8,
+      "S5/all/Additional pairwise comparisons": 28,
+      "S5/all/Figure 1d / S1c,d": 8
+    }
+  },
+  "ag2_metadata_rows": 33
 }

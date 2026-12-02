@@ -5,7 +5,7 @@ Variant-EFFECTS: one alternate per edit; observed effects from Table S3
 (219 alleles) or 100 * IGVF effect_size (3 promoter substitutions).
 SWAP-seq: construct predictions combined in percent space with the
 experimental construct weights; observed effects are the full-precision
-experimental edit effects. Cohort: all seven series eligible and finite,
+experimental edit effects. Cohort: all configured series eligible and finite,
 minus biological exclusions. Distance groups: proximal <= 10 kb.
 
     python edit_effects.py --observations <release>/sequence_edits_observations_v1 \
@@ -31,10 +31,6 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 from common import provenance  # noqa: E402
 import seqedits  # noqa: E402
-
-PANEL_SERIES_ORDER = ["ag_cage", "ag_rna", "borzoi_cage", "borzoi_rna",
-                      "cerberus_cage", "cerberus_rna", "enformer_cage"]
-
 
 def read_text(path) -> pd.DataFrame:
     return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
@@ -100,7 +96,7 @@ def attach(observations: pd.DataFrame, scores: pd.DataFrame, study: str, series:
            exclusions: dict[str, str]) -> pd.DataFrame:
     table = observations.copy()
     selected = scores[scores.study.eq(study) & scores.construct_set.eq("observed")]
-    for name in PANEL_SERIES_ORDER:
+    for name in series:
         model, readout = name.split("_")
         group = selected[selected.model.eq(model) & selected.readout.eq(readout)]
         columns = group[["edit_id", "predicted_percent", "eligible", "n_constructs"]].rename(columns={
@@ -174,7 +170,8 @@ def main() -> None:
     ve["distance_bp"] = (ve.edit_start_hg38 + ve.ref.str.len() / 2 - tss).abs()
     ve["distance_group"] = np.where(ve.distance_bp <= threshold, "Proximal", "Distal")
     swap = attach(swap_observations(obs), scores, "swap", series, exclusions)
-    swap["distance_group"] = np.where(swap.distance_kb * 1000 <= threshold, "Proximal", "Distal")
+    swap["distance_bp"] = swap.distance_kb * 1000
+    swap["distance_group"] = np.where(swap.distance_bp <= threshold, "Proximal", "Distal")
     if not (ve.kind.eq("promoter") == ve.distance_group.eq("Proximal")).all():
         raise ValueError("Variant-EFFECTS promoter/enhancer kinds do not match distance groups")
 

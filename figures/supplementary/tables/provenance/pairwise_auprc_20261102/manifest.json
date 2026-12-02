@@ -1,0 +1,198 @@
+{
+  "completed_utc": "2026-11-03T00:18:36.406051+00:00",
+  "cohort": "Figure 1 Cerberus shared-all cohorts",
+  "method": {
+    "metric": "Primary trapezoidal AUPRC",
+    "resampling_unit": "enhancer-gene link",
+    "paired": true,
+    "predictions_fixed": true,
+    "iterations": 10000,
+    "seed": 42,
+    "p_value": "Two-sided percentile-bootstrap confidence-interval inversion",
+    "correction": "none",
+    "resolution": 0.0001,
+    "heldout_weight_column": "direct_vs_indirect_negative"
+  },
+  "execution": {
+    "cpus_used": 2,
+    "allocated_cpus": 4,
+    "allocated_memory_gb": 16,
+    "estimated_peak_memory_gb": 2,
+    "estimated_runtime_minutes": 15,
+    "estimated_storage_mb": 15,
+    "gpu": 0,
+    "slurm_job_id": "50684028",
+    "groups": [
+      {
+        "group_id": "all",
+        "reused": "FALSE",
+        "seconds": "353.161",
+        "n_comparisons": "36",
+        "input": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/task14_cerberus/primary/all/metric_input.tsv",
+        "input_md5": "1030a5856f69dd2517157a6a350af9fd",
+        "bootstrap_path": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/pairwise_auprc_20261102/k562_all_paired_bootstrap.rds"
+      },
+      {
+        "group_id": "0_20kb",
+        "reused": "FALSE",
+        "seconds": "161.681",
+        "n_comparisons": "36",
+        "input": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/task14_cerberus/primary/0_20kb/metric_input.tsv",
+        "input_md5": "93b9dce0220aa6678c93ccdf5eb2ab93",
+        "bootstrap_path": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/pairwise_auprc_20261102/k562_0_20kb_paired_bootstrap.rds"
+      },
+      {
+        "group_id": "20_100kb",
+        "reused": "FALSE",
+        "seconds": "196.426",
+        "n_comparisons": "36",
+        "input": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/task14_cerberus/primary/20_100kb/metric_input.tsv",
+        "input_md5": "24fc6e1f31ff215fdcdce7203b8b5047",
+        "bootstrap_path": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/pairwise_auprc_20261102/k562_20_100kb_paired_bootstrap.rds"
+      },
+      {
+        "group_id": "100kb_1mb",
+        "reused": "FALSE",
+        "seconds": "306.888",
+        "n_comparisons": "36",
+        "input": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/task14_cerberus/primary/100kb_1mb/metric_input.tsv",
+        "input_md5": "935f52e834b2a1c40c6d1825fb493619",
+        "bootstrap_path": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/pairwise_auprc_20261102/k562_100kb_1mb_paired_bootstrap.rds"
+      },
+      {
+        "group_id": "heldout",
+        "reused": "TRUE",
+        "seconds": "0.307999999999993",
+        "n_comparisons": "21",
+        "input": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/task14_cerberus/heldout/metric_input.tsv",
+        "input_md5": "8689d9130c8e449641202db71a97a452",
+        "bootstrap_path": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/heldout_pvalues_20261029/paired_bootstrap.rds"
+      }
+    ]
+  },
+  "validation": {
+    "group_checks": [
+      {
+        "group_id": "all",
+        "comparisons": 36,
+        "passed": true
+      },
+      {
+        "group_id": "0_20kb",
+        "comparisons": 36,
+        "passed": true
+      },
+      {
+        "group_id": "20_100kb",
+        "comparisons": 36,
+        "passed": true
+      },
+      {
+        "group_id": "100kb_1mb",
+        "comparisons": 36,
+        "passed": true
+      },
+      {
+        "group_id": "heldout",
+        "comparisons": 21,
+        "passed": true
+      }
+    ],
+    "preserved_files": 37,
+    "tsv_xlsx_exact_match": true,
+    "single_sheet_no_formulas_no_merged_cells": true,
+    "r_checks": [
+      "All panel point estimates and marginal intervals match within 1e-12",
+      "Historical K562 and held-out draws match within 1e-12",
+      "All 14 historical contrasts match in differences, intervals, p-values and resolution flags"
+    ],
+    "pilot": "20 draws per cohort; all paired contrasts match the vendored source function"
+  },
+  "python": {
+    "version": "3.12.13",
+    "executable": "/scratch/users/skpritch/miniforge3/envs/alphagenome/bin/python",
+    "xlsx_export": "Python standard library; Table S1 workbook styles"
+  },
+  "inputs_sha256": {
+    "supplementary/tables/Table_S1_software.xlsx": "46b6475486a32e7de49b1325491e12ecc19ed85b1c1d8eb0ae57cfa4e6dc7972",
+    "supplementary/tables/Table_S3_Atlas_tracks.xlsx": "b1a744898c1f763313bdf6e5b1ac95a7a271bd200b9bb33bf70b012a102f48af",
+    "supplementary/tables/Table_S4_inference_tracks.xlsx": "4ff8a913541815f64119f088ebc95fda2730bd3b8cf0ba61ff0cbd39551d9321",
+    "supplementary/tables/Table_S3_Atlas_tracks.tsv": "4a7765aed153594c87fc213bc65e31617d22e31d6a867da5386592ad69c5a8aa",
+    "supplementary/tables/Table_S2_data_sources.xlsx": "7dfa219a7a801cb96ac0aa86623b98ab0f4f65fd8b01ea0dbe321c04e81ba211",
+    "supplementary/tables/Table_S1_software.tsv": "7f3df68ad91aef6be937d76cfae149289c0ec00d26c56659a4f8cffd780067ed",
+    "supplementary/tables/Table_S4_inference_tracks.tsv": "03a0164826462dc37163060b958a42ccf1a998aabb1852cbf4d057cb70dac81a",
+    "supplementary/tables/Table_S2_data_sources.tsv": "6483c75cb23c4627bec11e972781e5f852609b04eb32490a016a7cc077b597bf",
+    "supplementary/tables/provenance/table_notes.tsv": "002573943442e098aeaf31f06b2e2dafcf95fdf7b71b79659afc187d62cca166",
+    "figure_1_cerb/assets/registry.json": "758f5b63c1110bbe38dcab8f00344fd53ad52320940e653d209afa21acbebe67",
+    "figure_1_cerb/analysis/task14_cerberus/primary/all/metric_input.tsv": "be57f7efe7188b222cd88d1d19255b537e19c35d8222b91c0ff1418d5e4bd44a",
+    "figure_1_cerb/analysis/task14_cerberus/primary/0_20kb/metric_input.tsv": "81c3525959e5d932707ed72b466f9b1d2ed64b24e6ed363b11209051264509c9",
+    "figure_1_cerb/analysis/task14_cerberus/primary/20_100kb/metric_input.tsv": "4d86c8b6035c6bdc9cbf3febbd23fffd81f6814583a3e0036b324b48a2717ea2",
+    "figure_1_cerb/analysis/task14_cerberus/primary/100kb_1mb/metric_input.tsv": "c3cf48b8f639faa485c2ba34559fee5dc661e458cfc5d5bf9a3db5661c88735a",
+    "figure_1_cerb/analysis/task14_cerberus/heldout/metric_input.tsv": "6bce231f29285160780967c2c1d24df5725a09839a473e916d5391f5ca564cf6",
+    "figure_1_cerb/1b1/statistics.tsv": "bdb32520a1f57dc1c46a8e55e17558d5001cf2b6165a6e3117e2b008ac3d8c5b",
+    "figure_1_cerb/1b1/pvalues.tsv": "95da4fd7893b39a62873efdc3d87ba75e4b73800670fb10c4fb38f5e5c0db40b",
+    "figure_1_cerb/1b1/config.json": "9515466de298075637a8116d30248ae6be80442b6cb021e6060e2fcf0ac2d560",
+    "figure_1_cerb/1b2/statistics.tsv": "bdb32520a1f57dc1c46a8e55e17558d5001cf2b6165a6e3117e2b008ac3d8c5b",
+    "figure_1_cerb/1b2/pvalues.tsv": "adf25854b2acab55766c610fce449ce12fca7a1d1f186f89f85381f553282444",
+    "figure_1_cerb/1b2/config.json": "c2848c68e8abce278b4dbae69cf123bb662d1ae6629d60b43991d8e847710569",
+    "figure_1_cerb/1c/statistics.tsv": "452885b8934dbfa5ff0556bbe862b9fefe70f1da7b59c75d0dc216ce0c5a70e4",
+    "figure_1_cerb/1c/config.json": "6f2dbb9bebe891d0f5f08e12f5ca769962b6a06facf2e65717e371dd78d45ba1",
+    "figure_1_cerb/1d/statistics.tsv": "1dbb6b9db05c3fad6ebe7b8c0740d23e55982062e88ba3b88d5daa96159ed4b9",
+    "figure_1_cerb/1d/pvalues.tsv": "5b4df0ed1db07af666360e18fec75a422ffbd84daf1fc685ea99ba4d9cb18779",
+    "figure_1_cerb/1d/config.json": "80b5d29ebea897f32458ca3812a921dff60101ae19d50a08b8f6e432dfe1b44b",
+    "figure_1_cerb/analysis/k562_pvalues_20261031/paired_bootstrap.rds": "f53f5f5d6e3af1d769f4efa3315fbbcd90720ede234ca1731a00a84b15158abd",
+    "figure_1_cerb/analysis/k562_pvalues_20261031/pvalues.tsv": "64d23aff5b297bfa65c2e8905d272c43e09eee57191cb99138eba3a8725fd96f",
+    "figure_1_cerb/analysis/k562_pvalues_20261031/manifest.json": "4fa0f2957eed87943dbab540c457952e06e4703704f8416e1557fc450c5c83e8",
+    "figure_1_cerb/analysis/k562_100kb_1mb_pvalues_20261031/paired_bootstrap.rds": "61ab38f803600eb921d572379bd34ac0ddd6cb54db046df88f556c64eb3aef39",
+    "figure_1_cerb/analysis/k562_100kb_1mb_pvalues_20261031/pvalues.tsv": "cd46ce62c124f775b3a6c57d93f101c601aba59145f387ebef208a5b6891819a",
+    "figure_1_cerb/analysis/k562_100kb_1mb_pvalues_20261031/manifest.json": "4d370ab15e7fd14049831cccd32b045d539c096f0edb6721862e8ed916a99ebc",
+    "figure_1_cerb/analysis/heldout_pvalues_20261029/paired_bootstrap.rds": "563cca6799678842557611ccf560851ceef9d4a3c3516e1552382c6ae2d8f5d6",
+    "figure_1_cerb/analysis/heldout_pvalues_20261029/pvalues.tsv": "5b4df0ed1db07af666360e18fec75a422ffbd84daf1fc685ea99ba4d9cb18779",
+    "figure_1_cerb/analysis/heldout_pvalues_20261029/manifest.json": "1e4f95bd098ec7318bedd6c5b3e9284c3f251c87f41df4c69f7f129a3a8f29f1",
+    "_shared/vendor/crisprComparisonBootstrapFunctions.R": "81a90d9975e7b70acbd0bbc214ab80d62b2b7fac45b9441bd18820219ee5dbe6",
+    "_shared/vendor/crisprComparisonPlotFunctions.R": "80310359b4be6a428702c61dcf2923f1385be024881a63f86fc10a5351885625"
+  },
+  "outputs": {
+    "Table_S5_K562_pairwise_AUPRC": {
+      "rows": 144,
+      "columns": 18,
+      "worksheets": 1,
+      "tsv_sha256": "36e9d081cf944da0c0b2d80f96a882b2cc50205eff41806451e1b001954af6ec",
+      "xlsx_sha256": "e34f43968a4ad3b7364700d9c07f78a8e43c985c7bb88dc85d6fd8c0b520c3b0"
+    },
+    "Table_S6_heldout_pairwise_AUPRC": {
+      "rows": 21,
+      "columns": 18,
+      "worksheets": 1,
+      "tsv_sha256": "fb9c42d9be11b1eefef5b6b2b90535b10ea1847249b4bc0d40f7e14667f2292f",
+      "xlsx_sha256": "830dbd97c3340f87f4913fc4737d78efcfb3bd103eb0338f2beda0b515475d44"
+    }
+  },
+  "provenance_sha256": {
+    "0_20kb_auprc_draws.tsv": "fc2b946bd59e6aebf165e0b78638ff72923cfb4a568fc48980ab80e9a2779198",
+    "0_20kb_pairwise.tsv": "d30ebfe581b89edbe27acfe6cf7ccaf129dc3fad8a6e1f1c564dc59dfa325fc7",
+    "100kb_1mb_auprc_draws.tsv": "d17ad8a49e3e5c41a9764be84ee869b91af0c8e9a131c2889cf8f29008b55526",
+    "100kb_1mb_pairwise.tsv": "00b2699a130c0b681468aff5b2c5e27cd6a239f63eb81c32ab6a0ba101598fc2",
+    "20_100kb_auprc_draws.tsv": "22a9921da78ad45b510531be4b58ca75dbfa39396d243f5c1a3c044af3a3eaa3",
+    "20_100kb_pairwise.tsv": "b575c6f0a7439378e0f67559bbd7b8824539e5bc103f9946cbd42093d2a1d3b9",
+    "README.md": "fb079ee0c6e9becb9b2d801f8137621f22f3032f31ec3f88024c318a64f7def1",
+    "all_auprc_draws.tsv": "a5fbd21f3b3c5a8c8ce0e314e44d98bf668c72f284ab097c1b210fb2606430ff",
+    "all_pairwise.tsv": "3080e874da2c7dfc6819ffa6127533eb66f116c725db447bf95f55daf7088d22",
+    "compute_pairwise.R": "4cba92ae3b2058ecc75949133b0b6ca171d7eb1dbf05e6dbc00bf643ae0d76ff",
+    "execution.tsv": "01d1a070cf623a9c7cd40194b7d814d6fdbd4e91cb2a93b14df1225588211d39",
+    "heldout_auprc_draws.tsv": "6d5b68d91b81e261737690e8d48a408f1938ca7ea26c18acb10ae2865db8cc82",
+    "heldout_pairwise.tsv": "399c4cda786c0609b40be80241d8caf790015580cfedad358b4b211ac18648b9",
+    "inputs_before.json": "8bff226e0ef8bf21e921be37178080ba50e8992d1417e685af623bc8621e2358",
+    "k562_0_20kb_paired_bootstrap.rds": "7151f4bf63cdb610446ca106084fd6b10a71cd6b9299a8dd75973293cb2a98a2",
+    "k562_100kb_1mb_paired_bootstrap.rds": "4737f886924421e0d7a1705689aa969328efa68bf0276ac224dc6c2973fa9538",
+    "k562_20_100kb_paired_bootstrap.rds": "0130aec712924ff004e8a9497a604132c054f6b1ac8f6b426d310522e1b92d1d",
+    "k562_all_paired_bootstrap.rds": "09f5cbee46046da002e48c5944819b55deeb60caed6e28aadddbe2c41cc55ff1",
+    "legends.tsv": "16fdd978cbd9385ea18b1f9b04fa37bf2552a2abee747d8bdb73af107f88fd7a",
+    "package_tables.py": "39cf608cc14feb766cce336351b65c3f09895c3f7a24865ffd93057504a71fe8",
+    "pairwise_statistics.tsv": "5e6d903eed31f56c5173dcd8305c85f6fe057c020f2c134f2ba85ffaa2037d6c",
+    "pilot.log": "e0055eaf83d938cf6c74c1bf5ac9c41c26d68cbd21ab17fd1d63fb5abfcd53b4",
+    "reference_punch_list.json": "5ea38143523b8998a3d7c133cd46e4f59eb6aac44ee81a9b76111eab43ba920b",
+    "run.log": "1014777d462511046525e9852f257aa693d219345940106351d81622d70fda16",
+    "versions.tsv": "26b7b80980d6913cad34104d6b175599249bb33558953025d2bdd8af0e649b83"
+  }
+}

@@ -25,6 +25,7 @@ benchmarks:
   sequence_edits: config/benchmarks/sequence_edits.yaml
   ablations: config/benchmarks/ablations.yaml
   mpra: config/benchmarks/mpra.yaml
+  mpra_ag2: config/benchmarks/mpra_ag2.yaml
   ctcf: config/benchmarks/ctcf.yaml
 
 # Interpreters. Override in config/local.yaml when they are not on PATH.

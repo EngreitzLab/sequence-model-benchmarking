@@ -34,8 +34,9 @@ out-of-context rows, failed rows and partial permutations remain distinguishable
 through status/count fields and are excluded by downstream benchmark contracts.
 
 Cerberus preserves the frozen library -> experiment -> assay/strand category
-aggregation. WTC11 unstranded total RNA is a strand-sum proxy from experiments
-ENCSR450EXF and ENCSR673UKZ. RNA inverse transform is `((y+1)^2-1)/scale`,
+aggregation. WTC11 permutation uses the sum of tracks 3878 and 3879 from
+ENCSR450EXF. WTC11 gradients retain both ENCSR450EXF and ENCSR673UKZ.
+RNA inverse transform is `((y+1)^2-1)/scale`,
 with scale 0.3. Checkpoint files f0c0-f7c0, parameters, download URLs/checksums
 and inspected Baskerville source hashes are recorded in `resources/reference/scoring/`.
 
@@ -92,7 +93,7 @@ for the current release.
 | Changed input or definition | Outputs requiring regeneration |
 |---|---|
 | CRISPRi sequence window, annotation mask, track, checkpoint or shuffle implementation | Affected pair-level scores, then cohort statistics and Figures 1/S1 or 2b/c/S2a; a changed sequential seed stream can affect later pairs as well |
-| Sequence-edit allele construction or model settings | Affected model/study native profiles and member sums, then construct effects and Figure 1e-h |
+| Sequence-edit allele construction or model settings | Affected model/study native profiles and member sums, then construct effects and Figure 1e-i |
 | Native-profile inverse transform, strand mapping or indel readout alignment | Re-reduce complete saved profiles if available; the released verification crops cover a subset, so otherwise regenerate affected predictions |
 | SWAP-seq replicate exclusions or design weights | Construct aggregation and downstream statistics/figures; existing construct predictions remain usable |
 | Ablation mask, reference realization or focal permutation settings | Affected condition scores and downstream Figure 2d/S2 statistics; retain the exact pair order for sequential seeds |

@@ -13,7 +13,8 @@ keep ``{"+": [plus], "-": [minus]}``; unstranded members ``{".": [track]}``.
 WTC11 has no unstranded total RNA track, so its unstranded category uses the
 paired stranded files with both strands under ``"."`` (summed: strand-sum
 proxy). Experiments whose libraries are fractionated, treated or genetically
-modified are rejected. Permutation uses only the last (unstranded) category.
+modified are rejected. Permutation uses the last (unstranded) category.
+The WTC11 permutation uses ENCSR450EXF. Its gradient retains both experiments.
 
 Geometry (``prepare_cohort``): genes and exon unions come from the same
 GENCODE v46 parquet as AlphaGenome (``annotation.load_genes``). Gradient
@@ -164,7 +165,13 @@ def build_track_config(candidates: pd.DataFrame, experiments: dict[str, dict]):
                 members_by_experiment.append({"experiment": experiment, "members": members})
             groups.append({"assay": assay, "stranded": stranded, "strand_sum_proxy": proxy,
                            "experiments": members_by_experiment})
-        cells[cell] = {"gradient_groups": groups, "permutation_groups": [groups[-1]]}
+        permutation = groups[-1]
+        if cell == "WTC11":
+            experiments_used = [e for e in permutation["experiments"] if e["experiment"] == "ENCSR450EXF"]
+            if len(experiments_used) != 1:
+                raise ValueError("WTC11 permutation requires ENCSR450EXF")
+            permutation = dict(permutation, experiments=experiments_used)
+        cells[cell] = {"gradient_groups": groups, "permutation_groups": [permutation]}
     used = sorted({i for c in cells.values() for g in c["gradient_groups"]
                    for e in g["experiments"] for m in e["members"]
                    for indices in m.values() for i in indices})

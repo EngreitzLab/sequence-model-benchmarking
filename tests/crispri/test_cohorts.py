@@ -26,10 +26,13 @@ def build(data, out, heldout=False, example=False):
         "cerberus-permutation": ("cerberus_crispri_scores_v1", "permutation.tsv.gz"),
         "comparators": ("crispri_comparator_scores_v1", f"{kind}_comparators.tsv.gz"),
     }
+    if not example:
+        files["ag2-gradient"] = ("alphagenome2_crispri_scores_v1", f"{kind}_rna_gradient.tsv.gz")
+        files["ag2-permutation"] = ("alphagenome2_crispri_scores_v1", f"{kind}_permutation.tsv.gz")
     if not heldout:
         files["abc-dnase-candidates"] = ("crispri_comparator_scores_v1", "k562_abc_dnase_candidates.tsv.gz")
     command = [sys.executable, str(REPO / f"workflow/scripts/crispri/build_{kind}_cohorts.py"),
-        "--config", str(CFG), "--outdir", str(out)]
+        "--config", str(REPO / "config/benchmarks/crispri_example.yaml" if example else CFG), "--outdir", str(out)]
     for arg, (artifact, filename) in files.items():
         command += ["--" + arg, str(data / artifact / filename)]
     if heldout:
@@ -61,7 +64,7 @@ def cohorts(tmp_path_factory):
 @pytest.mark.requires_data
 def test_frozen_cohort_identities_and_labels(cohorts):
     _, k562, heldout = cohorts
-    for frame, flag, n, positive, panel in [(k562,"figure1",7638,425,"1b"), (heldout,"figure1d",1798,63,"1d")]:
+    for frame, flag, n, positive, panel in [(k562,"figure1",10356,471,"1b"), (heldout,"figure1d",2460,72,"1d")]:
         subset = frame[frame["cohort__"+flag]]
         frozen = pd.read_csv(REPO / f"figures/figure_1/source_data/{panel}_cohort_links.tsv", sep="\t", float_precision="round_trip")
         assert len(subset) == n and subset.Regulated.sum() == positive
@@ -74,7 +77,24 @@ def test_frozen_cohort_identities_and_labels(cohorts):
     assert len(fixed) == 9053 and fixed.Regulated.sum() == 433
     assert set(heldout.ExperimentCellType) == {"GM12878", "HCT116", "Jurkat", "WTC11"}
     assert (heldout[heldout.cohort__figure1d].distance_group == "outside_bins").sum() == 0
-    assert (heldout[heldout.cohort__shared_five].distance_group == "outside_bins").sum() == 1
+    assert (heldout[heldout.cohort__shared_five].distance_group == "outside_bins").sum() == 0
+
+
+@pytest.mark.requires_data
+def test_corrected_dnase_and_wtc11_scores(cohorts):
+    _, k562, heldout = cohorts
+    index = ["ExperimentCellType", "chrom", "chromStart", "chromEnd", "measuredGeneSymbol"]
+    primary = k562.set_index(index)
+    pooled = heldout.set_index(index)
+    # Two overlapping candidates for LRRC47 and PEX10, and the repaired FEZ1 target.
+    for frame, key, expected in [
+        (primary, ("K562", "chr1", 3803570, 3805848, "LRRC47"), 0.10207481555749254),
+        (primary, ("K562", "chr11", 125532640, 125533140, "FEZ1"), 0.3613673063268209),
+        (pooled, ("WTC11", "chr1", 3070011, 3070510, "PEX10"), 0.00392220962717875),
+    ]:
+        assert frame.loc[key, "score__re2g_dnase"] == pytest.approx(expected, rel=0, abs=1e-14)
+    wtc11 = pooled.loc[("WTC11", "chr1", 2545925, 2546424, "PEX10")]
+    assert wtc11.score__cerberus_permutation == pytest.approx(0.002879905700683594, rel=0, abs=1e-15)
 
 
 @pytest.mark.requires_data
@@ -82,12 +102,31 @@ def test_heldout_single_track_extraction_for_every_retained_pair(cohorts):
     data, _, heldout = cohorts
     raw = pd.read_csv(data / "alphagenome_crispri_heldout_scores_v1/permutation_midpoint_10perm_tracks.tsv.gz",
         sep="\t", dtype={"track_indices":str, "track_mean_lfcs":str}, float_precision="round_trip").set_index("name")
-    subset = heldout[heldout.cohort__figure1d]
+    subset = heldout[heldout.cohort__figure1d & heldout.eligible__ag_permutation_midpoint]
     extracted = []
     for row in subset.itertuples():
-        source = raw.loc[row.name]
+        source = raw.loc[row.source_name]
         value, _ = track_value(source.track_indices, source.track_mean_lfcs, source.mean_lfc, row.permutation_track_index)
         extracted.append(-value)
     np.testing.assert_array_equal(extracted, subset.score__ag_permutation_midpoint)
     assert (subset.loc[subset.Regulated,"weight"] < 1).any()
     assert (subset.loc[~subset.Regulated,"weight"] < 1).any()
+
+
+@pytest.mark.requires_data
+def test_full_cohort_imputation_flags_and_ag2_ag1_intersection(cohorts):
+    _, k562, heldout = cohorts
+    for model, pairs, positives in [
+        ("ag2_rna_gradient", 3690, 18), ("ag_rna_gradient_dual", 594, 7),
+        ("ag_permutation_midpoint", 646, 7), ("ag2_permutation", 646, 7),
+        ("cerberus_rna_gradient", 2031, 11), ("cerberus_permutation", 2155, 15),
+    ]:
+        imputed = k562[f"imputed__{model}"]
+        assert int(imputed.sum()) == pairs
+        assert int(k562.loc[imputed, "Regulated"].sum()) == positives
+        assert imputed.equals(~k562[f"eligible__{model}"])
+        assert imputed.equals(k562[f"status__{model}"].ne("eligible"))
+    flags = [column for column in k562 if column.startswith("imputed__")]
+    complete = k562.loc[~k562[flags].any(axis=1)]
+    assert (len(complete), int(complete.Regulated.sum())) == (6182, 418)
+    assert heldout.loc[heldout.cohort__figure1d, "weight"].between(0, 1).all()

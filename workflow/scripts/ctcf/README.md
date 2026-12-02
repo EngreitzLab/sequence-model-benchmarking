@@ -1,6 +1,6 @@
 # CTCF architecture scripts
 
-These scripts generate Figure 2j-n and the selected S4a/b composition.
+These scripts generate Figure 2j-n and S4a-c and AG2 S5m-q.
 [The benchmark](../../../docs/benchmarks/ctcf.md) defines readouts, baselines,
 coordinate conventions and simulation units;
 [the review](../../../docs/reviews/ctcf_scoring.md) records source selection,
@@ -17,8 +17,9 @@ frozen figure tables are comparison references.
 `car2_readouts.py`, `human_readouts.py`, `chip_profiles.py` and
 `simulation_summary.py` write under `results/ctcf/`, with `provenance.json`.
 Human RNA ratios are formed within locus/background before mean/SEM across
-ten loci. Contact differences retain log-enrichment units; displayed fold
-changes and simulation bridged-time ratios remain separate quantities.
+ten loci. Human contact ratios average linear enrichment before normalization.
+Car2 retains geometric ratios. AG2 pixels are already linear O/E.
+Contact and simulation bridged-time ratios remain separate quantities.
 Simulation summaries pool trajectory counts before normalization and bootstrap
 trajectories rather than treating updates as independent observations.
 

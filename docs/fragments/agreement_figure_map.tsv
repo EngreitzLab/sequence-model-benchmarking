@@ -1,0 +1,5 @@
+figure	panel	analysis	benchmark_config	numerical_output	render_command	status
+figure_s5	S5a	AG1/AG2 RNA-gradient agreement	config/benchmarks/crispri.yaml	results/agreement/S5a_statistics.tsv	snakemake -s workflow/Snakefile -c1 version_agreement_render	Implemented; 6182 shared eligible links
+figure_s5	S5b	AG1/AG2 permutation agreement	config/benchmarks/crispri.yaml	results/agreement/S5b_statistics.tsv	snakemake -s workflow/Snakefile -c1 version_agreement_render	Implemented; original scores
+figure_s5	S5c	AG1/AG2 CAGE edit-effect agreement	config/benchmarks/sequence_edits.yaml	results/agreement/S5c_statistics.tsv	snakemake -s workflow/Snakefile -c1 version_agreement_render	Implemented; 324 shared edits
+figure_s5	S5d	AG1/AG2 RNA edit-effect agreement	config/benchmarks/sequence_edits.yaml	results/agreement/S5d_statistics.tsv	snakemake -s workflow/Snakefile -c1 version_agreement_render	Implemented; 324 shared edits

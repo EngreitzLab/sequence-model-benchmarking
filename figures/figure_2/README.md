@@ -3,7 +3,7 @@
 [Current PNG](reference/figure_2.png) | [Current SVG](reference/figure_2.svg)
 
 Reference exports preserve the selected research assembly captured on
-2026-11-14; source paths and checksums are in the
+2026-12-01. Source paths and checksums are in the
 [main-figure manifest](../reference_manifest.json).
 
 Molecular-feature comparisons, MPRA parameters and CTCF architecture. Methods are specified in [CRISPRi](../../docs/benchmarks/crispri.md), [ablations](../../docs/benchmarks/ablations.md), [MPRA](../../docs/benchmarks/mpra.md) and [CTCF](../../docs/benchmarks/ctcf.md). Panel b uses one fixed shared cohort. Panels e/i are equal-compatibility reconstructions; h uses own-basal residuals. Panels k/l compare Car2, m/n ten human loci; the contact transformations differ.

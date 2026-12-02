@@ -3,7 +3,7 @@
 
   2b  upper-triangle Spearman correlations on the K562 shared_seven cohort
   2c  Cliff's delta for AlphaGenome permutation vs ENCODE-rE2G DNase calls at
-      70% recall; stars from gene-bootstrap percentile-inversion P values
+      70% recall; stars from two-sided gene-bootstrap tail fractions
       (* P < 0.05, ** P < 0.01, *** P < 0.001)
 
 `cliffs_panel` is also used by figures/supplementary/figure_s2/render_crispri.py.
@@ -24,14 +24,11 @@ import style  # noqa: E402
 from crispri import crispri_lib as lib  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, Normalize, to_rgb  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
-DARK_WHITE, LIGHT_WHITE = 0.35, 0.78
-FAMILY_NAMES = {"Distance & 3D Context": "Distance &\n3D context", "Promoter and Gene": "Promoter\nand gene",
-                "Enhancer": "Enhancer", "Genomic Context": "Genomic\ncontext", "Scores and Correlations": "ABC\nscore"}
-AGREEMENT_LABELS = ["(1) AlphaGenome\nPermutation", "(2) AlphaGenome\nRNA-Gradient",
-                    "(3) ENCODE-rE2G\n" + r"$^{\mathrm{Extended}}$", "(4) ENCODE-rE2G\n" + r"$^{\mathrm{DNase}}$",
+AGREEMENT_LABELS = ["(1) AlphaGenome 1\npermutation", "(2) AlphaGenome 1\nRNA-gradient",
+                    "(3) ENCODE-rE2G\nfull-feature", "(4) ENCODE-rE2G\nDNase",
                     "(5) ABC" + r"$^{\mathrm{DNase}}$"]
 
 
@@ -67,29 +64,28 @@ def agreement(results, cfg):
     return fig
 
 
-def shade(color, white):
-    return tuple(np.array(to_rgb(color)) * (1 - white) + white)
-
-
 def cliffs_panel(analysis_dir, cfg, *, labels, families, comparator_label, width_mm, stars_from, center_mm=None):
-    """Paired horizontal bars of Cliff's delta (AlphaGenome dark, comparator light)."""
+    """Model-call and observed-label Cliff's deltas on each panel's cohort."""
     display = cfg["display"]
     stats = pd.read_csv(analysis_dir / "cliffs_delta_statistics.tsv", sep="\t")
     intervals = pd.read_csv(analysis_dir / "cliffs_delta_intervals.tsv", sep="\t", keep_default_na=False)
     pvalues = pd.read_csv(analysis_dir / "pvalues.tsv", sep="\t")
+    observed = pd.read_csv(analysis_dir / "crispri_cliffs_delta.tsv", sep="\t").set_index("feature")
     features = intervals.feature.tolist()
     height = 49
     fig = plt.figure(figsize=(width_mm * style.MM, height * style.MM))
     ax = fig.add_axes([25 / width_mm, 1 - (8 + 26.5) / height, 26 / width_mm, 26.5 / height])
     for j, feature in enumerate(features):
-        color = display["feature_family_colors"][families[feature]]
         block = stats.loc[stats.feature.eq(feature)].set_index("model").cliffs_delta
-        for model, offset, white in [("AG", -0.19, DARK_WHITE), ("comparator", 0.19, LIGHT_WHITE)]:
-            ax.barh(j + offset, block[model], height=0.32, color=shade(color, white), edgecolor="black", linewidth=0.5)
+        colors = [display["colors"]["ag_permutation_midpoint"],
+                  display["colors"]["re2g_dnase" if "DNase" in comparator_label else "re2g_extended"], "#999999"]
+        for offset, value, bar_color in zip([-0.26, 0, 0.26],
+                                            [block["AG"], block["comparator"], observed.loc[feature, "cliffs_delta"]], colors):
+            ax.barh(j + offset, value, height=0.23, color=bar_color, linewidth=0)
         if stars_from == "pvalues":
             row = pvalues.loc[pvalues.feature.eq(feature)].iloc[0]
             p = row.p_value if np.isfinite(row.p_value) else row.p_upper_display_bound
-            label = next((s for bound, s in display["cliffs_stars"] if p < bound), "")
+            label = next((s for bound, s in display["cliffs_stars"] if p < bound), "ns")
         else:
             label = intervals.loc[intervals.feature.eq(feature), "asterisk"].iloc[0]
         direction = 1 if block.mean() >= 0 else -1
@@ -105,14 +101,9 @@ def cliffs_panel(analysis_dir, cfg, *, labels, families, comparator_label, width
     center = ax.get_position().x0 + ax.get_position().width / 2 if center_mm is None else center_mm / width_mm
     fig.text(center, 1 - 0.6 / height, "Feature enrichment in positive calls", ha="center", va="top",
              fontsize=style.AXIS_PT)
-    order = [f for f in FAMILY_NAMES if f in set(families[x] for x in features)]
-    fig.legend(handles=[Patch(facecolor=shade(display["feature_family_colors"][f], DARK_WHITE), edgecolor="black",
-                              linewidth=0.5, label=FAMILY_NAMES[f]) for f in order],
-               loc="center", bbox_to_anchor=(center, 1 - 43 / height), ncol=len(order), fontsize=style.KEY_PT,
-               handlelength=0.9, columnspacing=0.7, borderpad=0, frameon=False)
-    fig.legend(handles=[Patch(facecolor=shade("#555555", w), edgecolor="black", linewidth=0.5, label=lab)
-                        for w, lab in [(DARK_WHITE, "AlphaGenome"), (LIGHT_WHITE, comparator_label)]],
-               loc="center", bbox_to_anchor=(center, 1 - 47.5 / height), ncol=2, fontsize=style.KEY_PT,
+    fig.legend(handles=[Patch(facecolor=color, label=label) for color, label in zip(
+                   colors, ["AlphaGenome 1", comparator_label, "CRISPRi labels"])],
+               loc="center", bbox_to_anchor=(center, 1 - 45 / height), ncol=1, fontsize=style.KEY_PT,
                handlelength=0.9, columnspacing=0.8, borderpad=0, frameon=False)
     return fig
 

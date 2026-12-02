@@ -2,9 +2,11 @@
 # Inputs are the mpra_* release artifacts (resources/manifest_fragments/mpra.tsv).
 # Paper rules use released predictions; optional inference_* rules are separate.
 
+import shlex
+
 MPRA_CFG = str(smb_config.resolve(CFG["benchmarks"]["mpra"]))
 MPRA = RESULTS / "mpra"
-MPRA_ENV = f"OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR={RESULTS}/.cache/matplotlib"
+MPRA_ENV = f"OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR={shlex.quote(str(RESULTS / '.cache/matplotlib'))}"
 MPRA_F2 = ["2e", "2f", "2g", "2h", "2i"]
 MPRA_S3 = list("abcdefghijklmnopq")
 
@@ -24,8 +26,8 @@ rule mpra_reporter_parameters:
     params:
         outdir=MPRA / "reporter_parameters",
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/reporter_parameters.py --pairs {input.pairs} "
-        "--scores {input.scores} --benchmark-config {input.config} --outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/reporter_parameters.py --pairs {input.pairs:q} "
+        "--scores {input.scores:q} --benchmark-config {input.config:q} --outdir {params.outdir:q}"
 
 
 rule mpra_reporter_models:
@@ -46,8 +48,8 @@ rule mpra_reporter_models:
         indir=MPRA / "reporter_parameters",
         outdir=MPRA,
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/reporter_models.py --parameters-dir {params.indir} "
-        "--benchmark-config {input.config} --outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/reporter_models.py --parameters-dir {params.indir:q} "
+        "--benchmark-config {input.config:q} --outdir {params.outdir:q}"
 
 
 rule mpra_ingenome_parameters:
@@ -71,9 +73,9 @@ rule mpra_ingenome_parameters:
         artifact_dir=lambda w, input: Path(input.scores).parent,
         outdir=MPRA / "ingenome_parameters",
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/ingenome_parameters.py --ingenome-dir {params.artifact_dir} "
-        "--reporter-observations {input.observations} --benchmark-config {input.config} "
-        "--outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/ingenome_parameters.py --ingenome-dir {params.artifact_dir:q} "
+        "--reporter-observations {input.observations:q} --benchmark-config {input.config:q} "
+        "--outdir {params.outdir:q}"
 
 
 rule mpra_promoter_classes:
@@ -93,9 +95,9 @@ rule mpra_promoter_classes:
         artifact_dir=lambda w, input: Path(input.labels).parent,
         outdir=MPRA / "promoter_classes",
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/promoter_classes.py --reporter-observations {input.observations} "
-        "--ingenome-promoters {input.promoters} --annotations-dir {params.artifact_dir} "
-        "--benchmark-config {input.config} --outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/promoter_classes.py --reporter-observations {input.observations:q} "
+        "--ingenome-promoters {input.promoters:q} --annotations-dir {params.artifact_dir:q} "
+        "--benchmark-config {input.config:q} --outdir {params.outdir:q}"
 
 
 MPRA_STATISTICS = (
@@ -116,7 +118,7 @@ rule mpra_figure_2:
     params:
         outdir=RESULTS / "figures/figure_2",
     shell:
-        "{MPRA_ENV} {PY} {FIGURES}/figure_2/render_mpra.py --mpra-results {MPRA} --outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {FIGURES:q}/figure_2/render_mpra.py --mpra-results {MPRA:q} --outdir {params.outdir:q}"
 
 
 rule mpra_figure_s3:
@@ -132,8 +134,8 @@ rule mpra_figure_s3:
     params:
         outdir=RESULTS / "figures/figure_s3",
     shell:
-        "{MPRA_ENV} {PY} {FIGURES}/supplementary/figure_s3/render.py --mpra-results {MPRA} "
-        "--benchmark-config {input.config} --outdir {params.outdir}"
+        "{MPRA_ENV} {PY:q} {FIGURES:q}/supplementary/figure_s3/render.py --mpra-results {MPRA:q} "
+        "--benchmark-config {input.config:q} --outdir {params.outdir:q}"
 
 
 PAPER_STATISTICS.extend(MPRA_STATISTICS)
@@ -171,7 +173,7 @@ rule inference_mpra_reporter_prepare:
     params:
         design=lambda w, input: str(Path(input.design[0]).parent),
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/prepare_sequences.py reporter --pairs {input.pairs:q} "
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/prepare_sequences.py reporter --pairs {input.pairs:q} "
         "--constructs-dir {params.design:q} --shards 1 --out {output:q}"
 
 
@@ -187,8 +189,8 @@ rule inference_mpra_reporter:
         mem_mb=64000,
         gpu=1,
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/scoring/explicit_forward.py "
-        "--manifest {input.prepared}/sequence_manifest.tsv --regions {input.prepared}/region_manifest.tsv "
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/scoring/explicit_forward.py "
+        "--manifest {input.prepared:q}/sequence_manifest.tsv --regions {input.prepared:q}/region_manifest.tsv "
         "--model {input.model:q} --metadata {input.metadata:q} {MPRA_FORWARD_FLAGS} --output {output:q}"
 
 
@@ -209,8 +211,8 @@ rule inference_mpra_endogenous_prepare:
     resources:
         mem_mb=4000,
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/prepare_sequences.py endogenous --constructs-dir {params.inserts:q} "
-        "--ingenome-dir {params.design:q} --fasta {input.fasta:q} --shards {params.shards} --out {output:q}"
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/prepare_sequences.py endogenous --constructs-dir {params.inserts:q} "
+        "--ingenome-dir {params.design:q} --fasta {input.fasta:q} --shards {params.shards:q} --out {output:q}"
 
 
 rule inference_mpra_endogenous_shard:
@@ -227,9 +229,9 @@ rule inference_mpra_endogenous_shard:
         mem_mb=64000,
         gpu=1,
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/scoring/explicit_forward.py "
-        "--manifest {input.prepared}/sequence_manifest_{wildcards.shard}.tsv "
-        "--regions {input.prepared}/region_manifest_{wildcards.shard}.tsv "
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/scoring/explicit_forward.py "
+        "--manifest {input.prepared:q}/sequence_manifest_{wildcards.shard:q}.tsv "
+        "--regions {input.prepared:q}/region_manifest_{wildcards.shard:q}.tsv "
         "--model {input.model:q} --metadata {input.metadata:q} {MPRA_FORWARD_FLAGS} --output {output:q}"
 
 
@@ -245,5 +247,46 @@ rule inference_mpra_endogenous:
         design=lambda w, input: str(Path(input.design[0]).parent),
         outdir=MPRA_INFERENCE / "endogenous",
     shell:
-        "{MPRA_ENV} {PY} {SCRIPTS}/mpra/collect_predictions.py --scores {input.scores:q} "
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/collect_predictions.py --scores {input.scores:q} "
         "--design {params.design:q} --out {params.outdir:q}"
+
+# AG2 shares the corrected reporter observations and estimator definitions.
+MPRA_AG2 = RESULTS / "mpra_ag2"
+MPRA_AG2_CONFIG = str(smb_config.resolve(CFG["benchmarks"].get("mpra_ag2", "config/benchmarks/mpra_ag2.yaml")))
+
+rule mpra_ag2_reporter_parameters:
+    input:
+        pairs=artifact("mpra_reporter_observations_v1", "pairs.tsv.gz"),
+        scores=artifact("mpra_reporter_alphagenome2_v1", "reporter_exon_sums.parquet"),
+        tracks=artifact("mpra_reporter_alphagenome2_v1", "selected_tracks.tsv"),
+        config=MPRA_AG2_CONFIG,
+        code=[SCRIPTS / "mpra/reporter_parameters.py", SCRIPTS / "mpra/estimators.py"],
+    output:
+        observations=MPRA_AG2 / "reporter_parameters/observations.tsv",
+        statistics=MPRA_AG2 / "reporter_parameters/statistics.tsv",
+        pairs=MPRA_AG2 / "reporter_parameters/pair_metrics.parquet",
+        expression=MPRA_AG2 / "reporter_parameters/expression_records.tsv.gz",
+        expression_stats=MPRA_AG2 / "reporter_parameters/expression_statistics.tsv",
+    shell:
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/reporter_parameters.py --pairs {input.pairs:q} "
+        "--scores {input.scores:q} --benchmark-config {input.config:q} --outdir {MPRA_AG2:q}/reporter_parameters"
+
+rule mpra_ag2_reporter_models:
+    input:
+        observations=rules.mpra_ag2_reporter_parameters.output.observations,
+        pairs=rules.mpra_ag2_reporter_parameters.output.pairs,
+        config=MPRA_AG2_CONFIG,
+        code=[SCRIPTS / "mpra/reporter_models.py", SCRIPTS / "mpra/estimators.py"],
+    output:
+        residuals=MPRA_AG2 / "residuals/residuals.tsv",
+        residual_stats=MPRA_AG2 / "residuals/statistics.tsv",
+        basal_response=MPRA_AG2 / "basal_response/basal_response.tsv",
+        basal_response_stats=MPRA_AG2 / "basal_response/statistics.tsv",
+        mpra_formulas=MPRA_AG2 / "reconstructions/mpra_formula_comparisons.tsv.gz",
+        ag_formulas=MPRA_AG2 / "reconstructions/ag_formula_comparisons.tsv.gz",
+        formula_stats=MPRA_AG2 / "reconstructions/statistics.tsv",
+    shell:
+        "{MPRA_ENV} {PY:q} {SCRIPTS:q}/mpra/reporter_models.py --parameters-dir {MPRA_AG2:q}/reporter_parameters "
+        "--benchmark-config {input.config:q} --outdir {MPRA_AG2:q}"
+
+PAPER_STATISTICS.extend([str(MPRA_AG2 / p) for p in ["reporter_parameters/statistics.tsv", "residuals/statistics.tsv", "reconstructions/statistics.tsv"]])

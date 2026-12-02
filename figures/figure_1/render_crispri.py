@@ -31,8 +31,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
-GROUPS = ["all", "0_20kb", "20_100kb", "100kb_1mb"]
-GROUP_LABELS = ["All", "0-20 kb", "20-100 kb", "100 kb-1 Mb"]
+GROUPS = ["all", "0_20kb", "20_100kb", "100kb_plus"]
+GROUP_LABELS = ["All", "0-20 kb", "20-100 kb", "100 kb+"]
 REFERENCE_LINE = dict(color="#666666", linewidth=0.3, linestyle=(0, [4, 4]), zorder=0)
 FORMAT = FuncFormatter(lambda value, _: f"{value:g}")
 
@@ -88,14 +88,15 @@ def draw_pr(ax, curves, models, display, n_positive, baseline, *, weighted=False
 def add_legend(fig, rect, models, display, ncol):
     legend = fig.add_axes(rect)
     legend.set_axis_off()
-    handles = [Line2D([], [], color=display["colors"][m], lw=1) for m in models]
-    legend.legend(handles, [legend_label(display, m) for m in models], loc="upper left", borderaxespad=0,
+    ordered = [m for column in range(ncol) for m in models[column::ncol]]
+    handles = [Line2D([], [], color=display["colors"][m], lw=1) for m in ordered]
+    legend.legend(handles, [legend_label(display, m) for m in ordered], loc="upper left", borderaxespad=0,
                   handlelength=2, labelspacing=0.2, ncol=ncol, columnspacing=1, frameon=False,
                   fontsize=style.KEY_PT)
 
 
 def grouped_bars(ax, count_ax, stats, models, display, ylabel, weighted=False):
-    width = 0.081 if len(models) == 9 else 0.105
+    width = min(0.105, 0.89 / len(models))
     for i, model in enumerate(models):
         values = stats.loc[stats.model_id.eq(model)].set_index("group_id").loc[GROUPS]
         x = np.arange(4) + (i - (len(models) - 1) / 2) * width
@@ -131,14 +132,16 @@ def panel_1b(name, results, display, outdir):
     ax = axes_pt(fig, 49.8, 26.1, 132.9, 132.9)
     draw_pr(ax, curves, spec["series"], display, int(stats.n_positive.iloc[0]), stats.baseline_precision.iloc[0])
     ax.set_title(spec["title"], pad=5)
-    ax.text(0.035, 0.25, "AUPRC comparisons", transform=ax.transAxes, ha="left", va="center", fontsize=style.KEY_PT)
+    ax.text(0.035, 0.30, "AUPRC comparisons", transform=ax.transAxes, ha="left", va="center", fontsize=style.KEY_PT)
     for i, row in enumerate(pvalues.itertuples(index=False)):
         better, worse = (row.model_id, row.reference_id) if row.delta_auprc > 0 else (row.reference_id, row.model_id)
-        relation = "<" if row.below_resolution else "="
-        ax.text(0.035, 0.19 - i * 0.06,
-                f"({display['numbers'][better]}) > ({display['numbers'][worse]}): P {relation} {row.p_raw:.4f}",
+        relation = "<=" if row.below_resolution else "="
+        p_display = row.p_adj_bh if hasattr(row, "p_adj_bh") else row.p_raw
+        p_label = "adj. P" if hasattr(row, "p_adj_bh") else "P"
+        ax.text(0.035, 0.24 - i * 0.055,
+                f"({display['numbers'][better]}) > ({display['numbers'][worse]}): {p_label} {relation} {p_display:.4f}",
                 transform=ax.transAxes, ha="left", va="center", fontsize=style.KEY_PT)
-    add_legend(fig, [0.04, 0.005, 0.92, 0.2], spec["series"], display, 1)
+    add_legend(fig, [0.03, 0.005, 0.92, 0.2], spec["series"], display, 2)
     return fig
 
 
@@ -150,7 +153,7 @@ def panel_1c(results, display, outdir):
     count_ax = axes_pt(fig, 69.4, 190, 446.3, 38)
     grouped_bars(ax, count_ax, stats, models, display, "AUPRC")
     ax.set_title("K562 enhancer-gene prediction", pad=4)
-    add_legend(fig, [0.1, 0.01, 0.89, 0.14], models, display, 3)
+    add_legend(fig, [0.1, 0.01, 0.89, 0.14], models, display, 4)
     return fig
 
 
@@ -178,9 +181,9 @@ def panel_1d(results, display, outdir):
         if model == spec["reference"]:
             ax.text(i, label_y, "ref.", ha="center", va="baseline", fontsize=style.AXIS_PT, fontweight="bold")
         else:
-            ax.text(i, label_y, stars(pvalues.loc[model, "p_raw"], display["significance_stars"]),
+            ax.text(i, label_y, stars(pvalues.loc[model, "p_adj_bh" if "p_adj_bh" in pvalues else "p_raw"], display["significance_stars"]),
                     ha="center", va="baseline", fontsize=style.KEY_PT)
-    add_legend(fig, [0.04, 0.005, 0.92, 0.2], models, display, 1)
+    add_legend(fig, [0.03, 0.005, 0.92, 0.2], models, display, 2)
     return fig
 
 

@@ -83,8 +83,8 @@ def row_axes(panel):
     ax = fig.add_axes([6.9 / width, 0.277, (width - 7.9) / width, 0.553])
     ax.set_ylim(7.6, -0.6)
     ax.set_yticks(np.arange(8), [f"({i})" for i in range(1, 9)], fontsize=style.KEY_PT)
-    ax.get_yticklabels()[4].set_fontweight("bold")
-    ax.get_yticklabels()[4].set_fontsize(style.AXIS_PT)
+    ax.get_yticklabels()[4].set_fontweight("normal")
+    ax.get_yticklabels()[4].set_fontsize(style.KEY_PT)
     ax.tick_params(axis="y", length=2, pad=1.5)
     letter(fig, width, panel[-1])
     return fig, ax
@@ -135,6 +135,14 @@ def draw_svg(ax, node, matrix):
     elif tag == "polygon":
         pts = np.array([float(v) for v in re.findall(r"[-+]?\d*\.?\d+", attrs["points"])]).reshape(-1, 2)
         ax.add_patch(Polygon(apply(pts), closed=True, facecolor=attrs.get("fill", "black"), linewidth=0))
+    elif tag == "rect":
+        x,y,w,h = [float(attrs.get(k,0)) for k in ["x","y","width","height"]]
+        patch = Polygon(apply(np.array([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])),
+                        closed=True,facecolor=attrs.get("fill","none"),
+                        edgecolor=attrs.get("stroke","black"),
+                        linewidth=float(attrs.get("stroke-width",.2))*scale*PT_PER_MM,
+                        linestyle="--" if attrs.get("stroke-dasharray") else "-")
+        ax.add_patch(patch)
     elif tag == "line":
         pts = np.array([[float(attrs["x1"]), float(attrs["y1"])], [float(attrs["x2"]), float(attrs["y2"])]])
         xy = apply(pts)
@@ -235,7 +243,7 @@ def native_panel(panel, summary, display, out):
     if not data.n.eq(10).all():
         raise ValueError("Expected ten loci per bar")
     rna = panel == "2m"
-    origin = 1 if rna else 0
+    origin = 1
     y = np.arange(8)
     ax.barh(y, data["mean"] - origin, left=origin, height=0.52, color=to_rgba(RED, 0.9),
             edgecolor="black", linewidth=0.5)
@@ -249,7 +257,7 @@ def native_panel(panel, summary, display, out):
     ax.axvline(origin, color="black", linewidth=0.45, ls=(0, (4, 4)), zorder=0)
     if rna:
         ax.axvline(0, color="black", linewidth=0.3, ls=(0, (4, 4)), zorder=0)
-    ax.set_xlabel("Predicted RNA FC" if rna else "Contact log-enrichment\nchange", labelpad=2 if rna else 4)
+    ax.set_xlabel("Predicted RNA FC" if rna else "Contact fold change\nvs. baseline", labelpad=2 if rna else 4)
     ax.set_title("RNA predictions\n(10 loci)" if rna else "Contact predictions\n(10 loci)",
                  fontsize=style.AXIS_PT, pad=7.5).set_gid("panel_title")
     data.reset_index().assign(bar_origin=origin).to_csv(out / f"{panel}_plotted.tsv", sep="\t", index=False)

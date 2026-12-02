@@ -29,6 +29,17 @@ def load_pairs(pairs_path, scores_path, cfg):
     assert pairs.pair_uid.is_unique
     assert not pairs.duplicated(["library", "enhancer_id", "promoter_id"]).any()
     track = cfg["track"]
+    if cfg.get("model") == "ag2":
+        metadata = pd.read_parquet(scores_path, columns=["model", "model_version", "imputation_mode", "track_biosample_name", "column", "ag2_track_name"])
+        selected = pd.read_csv(Path(scores_path).parent / "selected_tracks.tsv", sep="\t")
+        selected = selected.loc[selected["head"].eq(track["head"]) & selected.ag1_equivalent.eq(track["track_index"])]
+        assert len(selected) == 1
+        row = selected.iloc[0]
+        assert row.column == track["request_column"] and row.response_column == track["response_column"]
+        assert row["name"] == track["api_name"]
+        assert metadata["column"].eq(track["request_column"]).all() and metadata.ag2_track_name.eq(track["api_name"]).all()
+        assert metadata.model.eq("ag2").all() and metadata.model_version.eq(cfg["model_version"]).all()
+        assert metadata.imputation_mode.eq("observed").all() and metadata.track_biosample_name.eq("K562").all()
     scores = pd.read_parquet(scores_path, columns=[
         "pair_uid", "construct_condition", "head", "track_index", "region_name", "score_sum",
         "construct_within_model_window", "model_sequence_length"])
@@ -37,7 +48,7 @@ def load_pairs(pairs_path, scores_path, cfg):
                      & scores.region_name.eq(cfg["region"])]
     assert rna.pair_uid.is_unique and set(rna.pair_uid) == set(pairs.pair_uid)
     assert rna.construct_within_model_window.all()
-    assert rna.model_sequence_length.eq(cfg["construct_length_bp"]).all()
+    assert rna.model_sequence_length.eq(cfg["model_sequence_length_bp"]).all()
     assert np.isfinite(rna.score_sum).all() and rna.score_sum.ge(0).all()
     return pairs.merge(rna[["pair_uid", "score_sum"]].rename(columns={"score_sum": "ag_rna_raw"}),
                        on="pair_uid", validate="one_to_one")
@@ -194,8 +205,11 @@ def main():
     expression.to_csv(files["expression_records"], sep="\t", index=False)
     expression_stats.to_csv(files["expression_statistics"], sep="\t", index=False)
     files["alignment"].write_text(json.dumps(alignment, indent=2) + "\n")
+    inputs = {"pairs": args.pairs, "scores": args.scores, "benchmark_config": args.benchmark_config}
+    if cfg.get("model") == "ag2":
+        inputs["selected_tracks"] = Path(args.scores).parent / "selected_tracks.tsv"
     provenance.write(out, step="mpra_reporter_parameters",
-                     inputs={"pairs": args.pairs, "scores": args.scores, "benchmark_config": args.benchmark_config},
+                     inputs=inputs,
                      outputs=files, parameters=cfg,
                      code=[__file__, Path(__file__).with_name("estimators.py")])
     print(statistics.query("library == 'pooled' and ag_scale == 'aligned'").to_string(index=False))

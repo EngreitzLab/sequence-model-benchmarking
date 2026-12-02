@@ -6,7 +6,7 @@ Supplementary Figure S3. Promoter responsiveness and expression reconstructions 
 
 (j-m) In-genome estimates use donor-promoter/host-matched shuffled backgrounds. Other editable screened enhancers are shuffled in both conditions; unscreened sequence, target exons and donor footprints remain intact. The same frozen alignment applies to logged focal-intact and background RNA.
 
-(j) Enhancer activity versus MPRA, 145 enhancer/library estimates. (k) Host-specific basal strength versus MPRA, 3,419 promoter-host/library values across 325 promoter/library estimates and 42 hosts. Each y-value averages three logged background predictions before alignment; 1,312 scored values lack a measured reference and remain excluded. Colors identify selected donor promoters.
+(j) Enhancer activity versus MPRA, 145 enhancer/library estimates. (k) Host-specific basal strength versus MPRA, 3,419 promoter-host/library values across 325 promoter/library estimates and 42 hosts. Each y-value averages three logged background predictions before alignment; 1,312 scored values lack a measured reference and remain excluded. The shared key beneath k/l identifies selected donor promoters in k, l and n; LCR highlights in j are teal.
 
 (l) Basal-residualized responsiveness, 321 matched promoter/library estimates. Residuals retain the original regressions on an intercept and each assay's own log2 basal strength separately within each library, without standardization. (m) Basal strength versus responsiveness for 325 MPRA and 321 in-genome estimates. In-genome basals average equally across hosts within the parameter cohort. The reference line is a visual guide.
 

@@ -4,3 +4,8 @@ ag_permutation_midpoint	human	rna_seq	573	polyA plus RNA-seq	GM12878	.	UNRESOLVE
 ag_permutation_midpoint	human	rna_seq	577	polyA plus RNA-seq	HCT116	.	UNRESOLVED		Figure1d;S1c/d
 ag_permutation_midpoint	human	rna_seq	566	polyA plus RNA-seq	Jurkat, Clone E6-1	.	UNRESOLVED		Figure1d;S1c/d
 ag_permutation_midpoint	human	rna_seq	586	total RNA-seq	WTC11	.	UNRESOLVED		Figure1d;S1c/d
+ag2_permutation	human	rna_seq	EFO:0002067_polyA plus RNA-seq-encode-paired-ended	polyA plus RNA-seq	K562	.	Hosted study snapshot; named track		Figure1b/c;S5a/b
+ag2_permutation	human	rna_seq	EFO:0002784_polyA plus RNA-seq-encode-paired-ended	polyA plus RNA-seq	GM12878	.	Hosted study snapshot; named track		Figure1d;S1c/d
+ag2_permutation	human	rna_seq	EFO:0002824_polyA plus RNA-seq-encode-paired-ended	polyA plus RNA-seq	HCT116	.	Hosted study snapshot; named track		Figure1d;S1c/d
+ag2_permutation	human	rna_seq	CLO:0007045_polyA plus RNA-seq-encode-single-ended	polyA plus RNA-seq	Jurkat	.	Hosted study snapshot; named track		Figure1d;S1c/d
+ag2_permutation	human	rna_seq	EFO:0009747_total RNA-seq-encode-paired-ended	total RNA-seq	WTC11	.	Hosted study snapshot; named track		Figure1d;S1c/d

@@ -1,0 +1,11 @@
+all: computing 10000 paired draws for 9 predictors
+all: 36 comparisons passed; 353.2 seconds
+0_20kb: computing 10000 paired draws for 9 predictors
+0_20kb: 36 comparisons passed; 161.7 seconds
+20_100kb: computing 10000 paired draws for 9 predictors
+20_100kb: 36 comparisons passed; 196.43 seconds
+100kb_1mb: computing 10000 paired draws for 9 predictors
+100kb_1mb: 36 comparisons passed; 306.89 seconds
+heldout: reusing paired draws from /oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/figure_1_cerb/analysis/heldout_pvalues_20261029/paired_bootstrap.rds
+heldout: 21 comparisons passed; 0.31 seconds
+Finished in 1018.81 seconds

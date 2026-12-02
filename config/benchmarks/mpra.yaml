@@ -13,7 +13,7 @@ reporter:
   track: {head: rna_seq, track_index: 571}
   construct_condition: full_construct
   region: reporter_exon_union_with_barcode
-  construct_length_bp: 16384
+  model_sequence_length_bp: 16384
   epsilon: 1.0e-6                 # log2(raw exon sum + epsilon); no other pseudocount
   # Pair filters, applied in this order; the first matching reason is recorded.
   exclusions:

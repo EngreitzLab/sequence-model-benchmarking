@@ -1,5 +1,5 @@
 group_id	model_id	reference_id	auprc	reference_auprc	delta_auprc	ci_lower	ci_upper	p_raw	below_resolution	n_bootstrap	n_pairs	n_positive	weighted	correction	method
 all	ag_rna_gradient_dual	re2g_extended	0.908994759427393	0.91093370304251	-0.00193894361511693	-0.0629599802502619	0.0672321688633166	0.95	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links
 all	ag_permutation_midpoint	re2g_extended	0.877952293654094	0.91093370304251	-0.0329814093884158	-0.10462670922696	0.0473971889247541	0.505	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links
-all	ag_rna_gradient_dual	re2g_dnase	0.908994759427393	0.774187971395187	0.134806788032206	0.0151364272137805	0.252824533846904	0.04	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links
-all	ag_permutation_midpoint	re2g_dnase	0.877952293654094	0.774187971395187	0.103764322258907	-0.0250935327989254	0.246192242381428	0.12	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links
+all	ag_rna_gradient_dual	re2g_dnase	0.908994759427393	0.808410051819892	0.100584707607501	-0.00341475783273891	0.196280259481465	0.055	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links
+all	ag_permutation_midpoint	re2g_dnase	0.877952293654094	0.808410051819892	0.0695422418342021	-0.0225904084949562	0.185712874939039	0.14	False	200	323	50	False	none	Two-sided percentile-bootstrap interval inversion; paired links

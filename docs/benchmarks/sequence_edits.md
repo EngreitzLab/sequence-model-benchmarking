@@ -1,8 +1,9 @@
 # PPIF sequence-edit benchmarks
 
 This analysis compares sequence-model predictions for proximal PPIF
-perturbations with predictions for distal or minimal edits. Figure 1e/f pools
-RNA predictions across studies; 1g/h retain study-specific CCC summaries.
+perturbations with predictions for distal or minimal edits. Figure 1e-g pools
+THP-1 CAGE predictions across studies for Cerberus, AG1 and AG2; 1h/i retain
+study-specific CCC summaries for nine model/readout series.
 The comparison is confined to one gene in THP-1 cells. CD14 monocyte RNA is a
 proxy readout. Edits sharing a locus are not independent evidence of transfer
 to new genes or cell types.
@@ -22,7 +23,7 @@ are in `resources/manifest_fragments/sequence_edits.tsv`; hosting is
 | Task12 option_b and unified_thp1 member sums | `sequence_edits_predictions_v1/member_sums.tsv.gz` | Ref/alt masked sums per construct, checkpoint, orientation and readout; hg38 zero shift |
 | Frozen preparation/inference manifests and association records | `sequence_edits_predictions_v1` | Geometry, transforms, tracks, sequence hashes and eligibility |
 | Selected saved native profiles | `sequence_edits_profile_crops_v1` | Small native-bin crops with all checkpoint/orientation members for representative constructs |
-| Corrected 2026-11-10 edit-level analysis | Frozen `figures/figure_1/source_data/1e*-1h*` | Comparison references; never starting numerical inputs |
+| Corrected 2026-11-10 edit-level analysis | Frozen `figures/figure_1/source_data/1e*-1i*` | Comparison references; never starting numerical inputs |
 
 The two insertion alleles appearing in both promoter screens contribute once,
 using Table S3 insertion-screen effects. Nonsignificant edits remain included.
@@ -92,8 +93,8 @@ than receiving accidental extra weight.
 
 ## Cohorts and statistics
 
-Every included edit requires finite eligible predictions for all seven series
-(AG/Cerberus/Borzoi CAGE and RNA; Enformer CAGE). No significance filter is
+Every included edit requires finite eligible predictions for all nine series
+(AG1/AG2/Cerberus/Borzoi CAGE and RNA; Enformer CAGE). No significance filter is
 applied. The ZCCHC24 promoter edit is biologically excluded because its effect
 may be trans; it already lies outside shared model context.
 
@@ -107,7 +108,9 @@ Variant-EFFECTS distance uses reference-allele midpoint; SWAP-seq uses absolute
 source-annotated distance. Lin's CCC uses population moments. Pearson/Spearman,
 CCC and error/bias summaries use uncalibrated observed and predicted percent
 effects. Distance contrasts use 10,000 edit resamples within distance strata,
-R boot seed 42, and two-sided percentile-interval inversion. These intervals
+R boot seed 42, and two-sided percentile-interval inversion. The six pooled
+CAGE contrasts (three models, Pearson and CCC) receive Benjamini-Hochberg
+adjustment as one family. Raw P values retain the 1/10,000 resolution floor. These intervals
 condition on this locus and its edit library; they do not estimate uncertainty
 across genes. Density curves are computed upstream of rendering.
 
@@ -124,7 +127,7 @@ Tests include hand-valued CCC, percent-space hierarchy/weights, excluded
 replicates, native-bin edge fractions, indel alignment, inverse transforms,
 member averaging and corrupt-input failures. Staged-data tests reproduce
 construct weights exactly, every selected table/statistic within 1e-12,
-10,000-bootstrap distance results, and profile-crop sums within 1e-9 relative.
+10,000-bootstrap distance results when `SMB_FULL_BOOTSTRAP=1`, and profile-crop sums within 1e-9 relative.
 
 ## Opt-in preparation and inference
 
@@ -166,3 +169,25 @@ Frozen panel/table SHA-256 values are in
 `verify_inference_inputs.py` checks reconstructed inputs against saved
 sequence hashes; [script documentation](../../workflow/scripts/sequence_edits/README.md)
 describes the preparation and scoring commands.
+
+## AG2 and version agreement
+
+`ag2_prime_editing_v1` adds the native `ve_member_sums.parquet` and
+`swap_member_sums.parquet` plus each study's original manifest, completion,
+provenance and selected-track records. AG2 used hosted `ALL_FOLDS` with client
+2.0.0; the saved member field `checkpoint=0` indexes orientations' shared
+model selection and does not identify released weights. No immutable hosted
+weights hash is available. The existing AG1 artifacts remain inputs without
+rescoring. Package import copies AG2 records byte for byte.
+
+S5a/b use all predictors' shared eligible K562 intersection (6,182 links,
+418 positives), separately from Figure 1's zero-imputed cohort. S5c/d use the
+same 324 edits as Figure 1. `version_agreement.py` calculates Spearman for
+links and Pearson for edit effects on original scores. Log gradient axes and
+permutation symmetric-log axes (linear threshold 0.01) affect display only.
+
+```bash
+python workflow/scripts/release/stage_sequence_edits.py --package PACKAGE --only ag2_prime_editing_v1
+snakemake -s workflow/Snakefile -c1 version_agreement version_agreement_render
+SMB_FULL_BOOTSTRAP=1 python -m pytest tests/sequence_edits/test_release_reproduction.py -q
+```

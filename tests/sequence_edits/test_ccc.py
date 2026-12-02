@@ -1,5 +1,6 @@
 """Lin's CCC uses population moments; metrics drop non-finite pairs."""
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -56,12 +57,13 @@ def test_r_contrast_matches_python(tmp_path):
                              **seqedits.metrics(sub.observed_percent, sub[series])))
     stats = tmp_path / "stats.tsv"
     pd.DataFrame(rows).to_csv(stats, sep="\t", index=False)
-    env = {"OMP_NUM_THREADS": "1", "PATH": "/usr/bin:/bin"}
+    env = dict(os.environ, OMP_NUM_THREADS="1")
     if r_libs:
         env["R_LIBS_USER"] = r_libs
     result = subprocess.run([rscript, str(REPO / "workflow/scripts/sequence_edits/distance_contrasts.R"),
                              "--pooled", str(pooled), "--statistics", str(stats), "--out-dir", str(tmp_path / "out"),
-                             "--iterations", "50", "--seed", "42"], capture_output=True, text=True, env=env)
+                             "--iterations", "50", "--seed", "42",
+                             "--series", "ag_rna,cerberus_rna", "--panels", "1e,1f"], capture_output=True, text=True, env=env)
     if result.returncode != 0 and "boot" in result.stderr and "there is no package" in result.stderr:
         pytest.skip("R package boot not available")
     assert result.returncode == 0, result.stderr

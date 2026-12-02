@@ -5,10 +5,12 @@ underlying enhancer-promoter communication*. The repository compares sequence
 model predictions with experimental perturbations and tests molecular features
 of enhancer-promoter regulation.
 
-The paper workflow calculates statistics and generates Figures 1, 2 and S1-S4
+The paper workflow calculates statistics and generates Figures 1, 2 and S1-S5
 from experimental observations and saved model predictions. Model inference is
-a separate workflow. Full paper inputs are awaiting public release; the small
-CRISPRi example is included in this repository.
+a separate workflow. The data deposit has reserved DOI
+[10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764) and is still a
+draft. It contains AG1, AG2 and comparator predictions. The small CRISPRi
+example is included in this repository.
 
 ## Getting started
 
@@ -37,29 +39,29 @@ A fresh installation of the environment specification remains untested. See
 | Analysis | Panels | Comparison |
 |---|---|---|
 | [CRISPRi](docs/benchmarks/crispri.md) | 1a-d, S1a-h, 2b/c, S2a | Enhancer-gene prediction in K562 and held-out cell types; context and molecular-feature associations |
-| [Sequence edits](docs/benchmarks/sequence_edits.md) | 1e-h | PPIF expression effects of Variant-EFFECTS and SWAP-seq edits across distance and model/readout combinations |
+| [Sequence edits](docs/benchmarks/sequence_edits.md) | 1e-i, S5a-d | PPIF expression effects and AG1/AG2 agreement on separately defined shared cohorts |
 | [Ablations](docs/benchmarks/ablations.md) | 2d, S2b-g | Contributions of sequence regions, genomic features and composition to AlphaGenome scores |
-| [MPRA](docs/benchmarks/mpra.md) | 2e-i, S3a-q | Enhancer activity, basal promoter activity and promoter responsiveness in reporter and endogenous contexts |
-| [CTCF](docs/benchmarks/ctcf.md) | 2j-n, S4a/b | Expression and contact responses to cassette architecture at Car2 and human loci |
+| [MPRA](docs/benchmarks/mpra.md) | 2e-i, S3a-q, S5e-l | Enhancer activity, basal promoter activity and promoter responsiveness; AG2 reporter comparisons |
+| [CTCF](docs/benchmarks/ctcf.md) | 2j-n, S4a-c, S5m-q | Expression and contact responses to cassette architecture at Car2 and human loci |
 
-[Browse Figures 1, 2 and S1-S4](figures/README.md), download the
+[Browse Figures 1, 2 and S1-S5](figures/README.md), download the
 [supplementary tables](figures/supplementary/tables/README.md), or use the
 [panel map](docs/figure_map.tsv) to find each panel's calculation and renderer.
 The benchmark guides specify cohorts, estimators and scientific limitations.
 
 ## Reproduce the paper
 
-Once the [input artifacts](docs/data_sources.md) are available, configure their
-location as described in [installation](docs/installation.md#local-configuration)
-and run:
+The [reproduction guide](docs/reproduction.md) provides archive import commands.
+After importing it and configuring `data_dir`, the supported calculations are:
 
 ```bash
-python workflow/scripts/release/verify_manifest.py
-snakemake -s workflow/Snakefile -c1 paper_statistics
-snakemake -s workflow/Snakefile -c1 paper_figures
+snakemake -s workflow/Snakefile -c1 deposited_statistics
 ```
 
-These commands use saved predictions. [Input formats](docs/input_formats.md)
+The deposit intentionally excludes ablation predictions, ChIP profiles and
+simulation artifacts. With those additional inputs, `paper_statistics` and
+`paper_figures` reproduce the complete figure set. These targets use saved
+predictions. [Input formats](docs/input_formats.md)
 describes the tables and example files. [Scoring](docs/scoring.md) describes
 CRISPRi inference; the other benchmark guides describe their inference routes.
 GPU execution of the repository's inference adapters remains unvalidated.

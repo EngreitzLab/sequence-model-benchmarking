@@ -35,19 +35,29 @@ panels:
   svg: results/figures/figure_1/1e.svg
   x_mm: 0
   y_mm: 142
+  width_mm: 36
   letter: e
 - id: 1f
   svg: results/figures/figure_1/1f.svg
-  x_mm: 46
+  x_mm: 36
   y_mm: 142
+  width_mm: 36
   letter: f
 - id: 1g
   svg: results/figures/figure_1/1g.svg
-  x_mm: 92
+  x_mm: 72
   y_mm: 142
+  width_mm: 36
   letter: g
 - id: 1h
   svg: results/figures/figure_1/1h.svg
-  x_mm: 136
+  x_mm: 108
   y_mm: 142
+  width_mm: 36
   letter: h
+- id: 1i
+  svg: results/figures/figure_1/1i.svg
+  x_mm: 144
+  y_mm: 142
+  width_mm: 36
+  letter: i

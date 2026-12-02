@@ -51,7 +51,7 @@ def main(argv=None):
     new=read(a.ctcf/'car2/contact.tsv').rename(columns={'enrichment_ratio':'plot_value'});old=read(f/'figure_2/source_data/2l_reference.tsv')
     report['2l']=compare(new,old.loc[old.series.eq('AlphaGenome')],['architecture'],['plot_value'])
     inputs['2l_new']=a.ctcf/'car2/contact.tsv';inputs['2l_reference']=f/'figure_2/source_data/2l_reference.tsv'
-    new=read(a.ctcf/'human/contact_per_locus.tsv').rename(columns={'plot_value':'source_delta_log_enrichment','enrichment_ratio':'plot_value'});old=read(f/'supplementary/figure_s4/source_data/s4b_contact_reference.tsv')
+    new=read(a.ctcf/'human/contact_per_locus.tsv').rename(columns={'log_enrichment_change':'source_delta_log_enrichment'});old=read(f/'supplementary/figure_s4/source_data/s4b_contact_reference.tsv')
     report['s4b_contact']=compare(new,old,['background','locus_id','architecture'],['plot_value','source_delta_log_enrichment'])
     inputs['s4_contact_new']=a.ctcf/'human/contact_per_locus.tsv';inputs['s4_contact_reference']=f/'supplementary/figure_s4/source_data/s4b_contact_reference.tsv'
     output=a.out_dir/'reference_comparison.json';output.write_text(json.dumps({'passed':True,'comparisons':report},indent=2)+'\n')

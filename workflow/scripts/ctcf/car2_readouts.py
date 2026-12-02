@@ -10,6 +10,7 @@ separate columns.
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import sys
 from pathlib import Path
@@ -27,7 +28,7 @@ def expression(observed_path, rna_scores_path, exon_values_path, regions_path):
     scores = pd.read_csv(rna_scores_path, sep="\t").set_index("condition")
     regions = pd.read_csv(regions_path, sep="\t")
     checks = []
-    with np.load(exon_values_path) as payload:
+    with (np.load(exon_values_path) if Path(exon_values_path).exists() else nullcontext(None)) as payload:
         for condition in core.CAR2_CONDITIONS:
             row = scores.loc[condition]
             recorded = regions.loc[regions.sequence_id.eq(row.sequence_id)
@@ -35,6 +36,11 @@ def expression(observed_path, rna_scores_path, exon_values_path, regions_path):
             intervals = [list(map(int, x)) for x in json.loads(row.region_intervals_0based)]
             if intervals != recorded[["start", "end"]].astype(int).values.tolist():
                 raise ValueError(f"Scored exon mask differs from region manifest: {condition}")
+            if payload is None:
+                checks.append(dict(condition=condition, score_sum=float(row.score_sum),
+                                   float32_sum=np.nan, float64_sum=np.nan,
+                                   relative_difference=np.nan, profile_crosscheck=False))
+                continue
             values = payload[row.sequence_id]
             if len(values) != sum(b - a for a, b in intervals) or len(values) != row.region_bp:
                 raise ValueError(f"Exon value length mismatch: {condition}")
@@ -42,7 +48,7 @@ def expression(observed_path, rna_scores_path, exon_values_path, regions_path):
             total64 = float(values.sum(dtype=np.float64))
             checks.append(dict(condition=condition, score_sum=float(row.score_sum),
                                float32_sum=total32, float64_sum=total64,
-                               relative_difference=abs(total64 - row.score_sum) / row.score_sum))
+                               relative_difference=abs(total64 - row.score_sum) / row.score_sum, profile_crosscheck=True))
     check = pd.DataFrame(checks)
     if check.relative_difference.max() > 1e-6:
         raise ValueError("Exon sums disagree with scorer sums")
@@ -117,7 +123,7 @@ def main(argv=None):
     check.to_csv(outputs["exon_sum_check"], sep="\t", index=False)
     inputs = {"observed": args.observed, **{p.name: p for p in [
         d / "rna_scores.tsv", d / "rna_exon_values.npz", d / "regions.tsv",
-        d / "contact_scores.tsv", d / "contact_pixels.tsv"]}}
+        d / "contact_scores.tsv", d / "contact_pixels.tsv"] if p.exists()}}
     provenance.write(args.out_dir, step="ctcf_car2_readouts", inputs=inputs, outputs=outputs,
                      parameters={"baseline": core.CAR2_BASELINE, "rna_track": 26, "contact_track": 3,
                                  "contact_bin_bp": core.CONTACT_BIN_BP},

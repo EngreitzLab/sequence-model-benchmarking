@@ -115,7 +115,7 @@ def panel_j(p, d):
     ax.set_ylabel("AlphaGenome\nenhancer activity\n(aligned log$_2$ FC)", labelpad=2, linespacing=1.1)
     mp.identity(ax)
     mp.stats_text(ax, corr(d, "enhancer_activity"))
-    p.key([("$\\it{MYC}$ e1-e7", mp.COLORS["MYC"]), ("Beta-globin LCR", mp.COLORS["TATA"])], 41.2, x=27.7, ncol=1)
+    p.key([("$\\it{MYC}$ e1-e7", mp.COLORS["MYC"]), ("Beta-globin LCR", mp.SERIES["mpra_globin_enhancers"][1])], 41.2, x=27.7, ncol=1)
     p.key([("$\\it{MYC}$ negative control", "#C77DA6")], 45.2, x=27.7)
     mp.check_limits(ax, data.mpra_enhancer_log2, data.ag_enhancer_log2, "S3j")
 
@@ -248,7 +248,7 @@ def draw(fig, box, letter, d, assembled=False):
     elif letter in FORMULA_PANELS:
         assay, model = FORMULA_PANELS[letter]
         mp.formula_panel(p, assay, model, d["formulas"].loc[d["formulas"].assay.eq(assay)], d["formula_stats"],
-                         ylabel=not assembled or letter == "d")
+                         ylabel=not assembled or letter == "d", group_title=not assembled)
     else:
         globals()[f"panel_{letter}"](p, d)
 
@@ -273,6 +273,11 @@ def main():
     fig = plt.figure(figsize=(CANVAS[0] * mp.style.MM, CANVAS[1] * mp.style.MM))
     for letter, box in PLACEMENTS.items():
         draw(fig, box, letter, d, assembled=True)
+    for center,left,right,label in [(45,3,87,"MPRA"),(135,93,177,"AlphaGenome (MPRA)")]:
+        fig.text(center/CANVAS[0],1-53.8/CANVAS[1],label,ha="center",fontsize=6)
+        fig.add_artist(plt.Line2D([left/CANVAS[0],right/CANVAS[0]],
+                                 [1-55.7/CANVAS[1]]*2,transform=fig.transFigure,
+                                 color="black",linewidth=.3))
     mp.formula_key(fig, 0.5, 1 - 100.2 / CANVAS[1])
     mp.save(fig, out / "figure_s3")
     print(f"S3 rendered with {family} into {out}")

@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-29",
+  "previous_files": {
+    "software_version.csv": "77f62ae08df13ccb6f53a1d57a066bc86e938fc216aaed1baaeb83e8da4dde14",
+    "dataset_sources.csv": "46df92fafe85bbb8ff982896caffea55057f22b1d7efced830747f1dece9a788",
+    "S_LDSC_tracks.csv": "bfc915ac1b3fa71e54c8b441eb7a78a18325a23ef23d85cd5c1d881bb25c15ff",
+    "supplementary_tables.xlsx": "16ce7ce842bf4c4c50c2e28d1c5422b87052d0fa5d7b5f6703491935e3e30e5f"
+  },
+  "archive": "/oak/stanford/groups/engreitz/Users/skpritch/sp_analysis/sp_AlphaGenome/figures/supplementary/tables/provenance/before_update_20261029.zip",
+  "archive_sha256": "11bd16326af95145c82e7dda4a1924de49060692383e34304e3e8e2c50ac89d8",
+  "current_workbooks": [
+    "Table_S1_software.xlsx",
+    "Table_S2_data_sources.xlsx",
+    "Table_S3_Atlas_tracks.xlsx"
+  ],
+  "source_files_changed": false
+}

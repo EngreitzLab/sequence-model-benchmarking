@@ -24,7 +24,7 @@ def isolated_workflow(tmp_path):
         shutil.copytree(REPO / directory, root / directory,
                         ignore=shutil.ignore_patterns("__pycache__"))
     for name in ["workflow/Snakefile", "workflow/rules/crispri.smk",
-                 "config/config.yaml", "config/benchmarks/crispri.yaml"]:
+                 "config/config.yaml", "config/benchmarks/crispri.yaml", "config/benchmarks/crispri_example.yaml"]:
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / name, target)
@@ -66,7 +66,7 @@ def test_workflow_uses_alternative_benchmark_config(isolated_workflow):
     root, run = isolated_workflow
     run()
     original = observations(root)
-    alternate = yaml.safe_load((root / "config/benchmarks/crispri.yaml").read_text())
+    alternate = yaml.safe_load((root / "config/benchmarks/crispri_example.yaml").read_text())
     alternate["predictors"]["ag_rna_gradient_dual"]["orientation"] = -1
     alternate_path = root / "config/reversed gradient.yaml"
     alternate_path.write_text(yaml.safe_dump(alternate))

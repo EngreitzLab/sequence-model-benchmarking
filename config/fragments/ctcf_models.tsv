@@ -1,2 +1,3 @@
 model_id	implementation	revision	checkpoints	context_bp	output_resolution_bp	environment	notes
 alphagenome_ctcf	alphagenome-pytorch	Inspected port HEAD0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1; historical run revision UNRESOLVED	all-folds SHA256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595	1048576	1 RNA;128 ChIP;2048 contact	workflow/envs/inference.yaml	Historical Car2 weights path is recorded by size/mtime; human frozen run records checkpoint SHA. Contact exp assumes natural log.
+alphagenome2_ctcf	AlphaGenome API	2.0.0; task15 r2 20261119	ALL_FOLDS	1048576	1 RNA;2048 contact	Recorded task15 alphagenome2 environment	Contact linear O/E; Car2 ES-E14 is imputed and differs from AG1 mESC

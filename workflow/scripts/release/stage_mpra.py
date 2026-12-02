@@ -238,14 +238,16 @@ class Stager:
                    "construct_within_model_window", "head", "track_index", "region_name",
                    "region_intervals_construct_0based", "region_bp", "region_basis", "score_sum"]
         scores = pd.read_parquet(self.src("reporter_scores"), columns=columns, filters=[
-            ("head", "=", track["head"]), ("track_index", "=", track["track_index"])])
+            ("head", "=", track["head"]), ("track_index", "=", track["track_index"]),
+            ("construct_condition", "=", "full_construct"),
+            ("region_name", "=", "reporter_exon_union_with_barcode")])
         assert not scores.duplicated(["pair_uid", "construct_condition", "region_name"]).any()
         assert scores.pair_uid.nunique() == 17067 and np.isfinite(scores.score_sum).all()
         scores.to_parquet(self.out(art, "rna_track571_scores.parquet"), index=False)
         self.record(art, "rna_track571_scores.parquet",
                     "AlphaGenome K562 polyA+ RNA-seq track 571 sums per pair, construct condition "
                     "and reporter region, before log transform and alignment",
-                    ["reporter_scores"], "rows with head rna_seq and track_index 571; selected columns")
+                    ["reporter_scores"], "17067 full_construct reporter_exon_union_with_barcode sums, head rna_seq track 571")
         self.copy(art, "reporter_track_report", "track_report.tsv",
                   "Track metadata for the scored reporter tracks")
 

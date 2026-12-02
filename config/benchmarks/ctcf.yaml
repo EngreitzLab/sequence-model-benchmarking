@@ -45,10 +45,10 @@ human:
     pixel_rule: "every bin overlapped by either interval: [start // 2048, ceil(end / 2048))"
     log_base: natural_log_inferred
     log_base_verified: false
-    reinterpretation_affected_panels: [2l, S4b]
-    readout_2n: "mean log enrichment minus matched no-cassette mean (model units)"
-    readout_s4b: "exp of that difference (natural log inferred)"
-    summary: "arithmetic mean of per-locus differences; SEM = sample SD / sqrt(10)"
+    reinterpretation_affected_panels: [2l, 2n, S4b]
+    readout_2n: "mean(exp(condition pixels)) / mean(exp(matched baseline pixels)); float64"
+    readout_s4b: "same arithmetic linear-enrichment ratio as 2n"
+    summary: "arithmetic mean of per-locus ratios; SEM = sample SD / sqrt(10)"
   figure_2_background: Native
 
 simulation:
@@ -69,7 +69,16 @@ display:
   s4b_xlim: [-0.03, 35]
   figure_2m_xlim: [-0.03, 1.8424769527778448]
   figure_2m_ticks: [0.0, 0.5, 1.0, 1.5]
-  figure_2n_xlim: [-1.05, 1.4963782614469527]
-  figure_2n_ticks: [-0.8, 0.0, 0.8]
+  figure_2n_xlim: [-0.03, 3.2]
+  figure_2n_ticks: [0, 1, 2, 3]
   car2_chip_xlim_kb: [-50, 200]
   car2_chip_ylim: [-1000, 4000]
+
+# AG2 model metadata and native-contact scale. RNA tracks, masks, bins and
+# matched controls use the car2/human definitions above.
+alphagenome2:
+  model: ag2
+  model_version: ALL_FOLDS
+  contact_scale: linear_OE
+  car2_contact_condition: es_e14
+  human_contact_conditions: [hct116, k562]

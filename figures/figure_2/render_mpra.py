@@ -26,11 +26,7 @@ AXES = (13.4, 7.2, 18.6, 22)  # left, top, width, height in mm
 
 # Leader-line labels from the current 2f/2g/2h panel configurations.
 LABELS = {
-    "2f": [dict(label="5'HS4", sequence_id="chr11:5309362-5309626-enhancer", position_axes=(0.69, 0.56)),
-           dict(label="MYC-e4", gene_symbol="MYC", sequence_id="chr8:129060711-129060975-enhancer", position_axes=(0.67, 0.3)),
-           dict(label="5'HS5", sequence_id="chr11:5312584-5312848-enhancer", position_axes=(0.46, 0.405)),
-           dict(label="MYC-neg ctrl", gene_symbol="MYC", sequence_id="chr8:129189014-129189278-enhancer", position_axes=(0.35, 0.15)),
-           dict(label="noTFBS", sequence_id="noTFBS", position_axes=(0.06, 0.045))],
+    "2f": [],
     "2g": [dict(label="MYC", gene_symbol="MYC", sequence_id="chr8:128748255-128748519-promoter", position_axes=(0.025, 0.55)),
            dict(label="RPS9", gene_symbol="RPS9", sequence_id="chr19:54704497-54704761-promoter", position_axes=(0.95, 0.96), ha="right"),
            dict(label="BAX", gene_symbol="BAX", sequence_id="chr19:49457907-49458171-promoter", position_axes=(0.68, 0.65)),
@@ -54,6 +50,8 @@ def stats_box(ax, row, n):
 
 def parameter_panel(name, obs, stats, parameter, title, xlabel, ylabel, series, lims, ticks, out):
     data = obs.loc[obs.eligible & obs.parameter.eq(parameter)].copy()
+    if name == "2f":
+        data.loc[~data.series_id.isin(["mpra_globin_enhancers", "mpra_negative_enhancers"]), "series_id"] = "mpra_background"
     if name == "2g":  # highlight only the labeled 203Ex78P promoters
         keep = data.library.eq("203Ex78P") & data.sequence_id.isin([a["sequence_id"] for a in LABELS[name]])
         data.loc[~keep, "series_id"] = "mpra_background"
@@ -88,7 +86,7 @@ def residual_panel(res, stats, out):
         g = res.loc[res.highlight.eq(gene)]
         ax.scatter(g.mpra_residual, g.ag_residual, s=18, c=mp.COLORS[gene], alpha=0.94, edgecolors="none", zorder=4)
     ax.set(xlim=(-2.8, 2.8), ylim=(-2.8, 2.8), xticks=[-2, 0, 2], yticks=[-2, 0, 2])
-    ax.set_title("Residualized\nresponsiveness", fontsize=6, pad=6)
+    ax.set_title("Promoter\nresponsiveness", fontsize=6, pad=6)
     ax.set_xlabel("MPRA responsiveness\n(basal-residualized)", labelpad=2)
     ax.set_ylabel("AlphaGenome responsiveness\n(basal-residualized)", labelpad=1, linespacing=1.1)
     stats_box(ax, stats.loc[stats.library.eq("pooled")].iloc[0], len(res))
@@ -137,7 +135,7 @@ def main():
     obs, stats = read("reporter_parameters/observations.tsv"), read("reporter_parameters/statistics.tsv")
     parameter_panel("2f", obs, stats, "enhancer_activity", "Enhancer activity", "MPRA enhancer\nactivity (log$_2$ FC)",
                     "AlphaGenome\nenhancer activity\n($\\log_2$ FC)",
-                    ["mpra_myc_enhancers", "mpra_globin_enhancers", "mpra_myc_negative", "mpra_negative_enhancers"],
+                    ["mpra_globin_enhancers", "mpra_negative_enhancers"],
                     ((-1, 4), (-1, 4)), ([0, 1, 2, 3, 4], [0, 1, 2, 3, 4]), out)
     parameter_panel("2g", obs, stats, "basal_strength", "Basal promoter\nstrength", "MPRA basal promoter\nstrength (log$_2$)",
                     "AlphaGenome\nbasal promoter strength\n($\\log_2$)", ["mpra_myc", "mpra_rps9", "mpra_bax", "mpra_hbg2"],

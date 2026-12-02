@@ -5,6 +5,7 @@ FIGURE_ANALYSES = {
     "figure_1": {"crispri", "sequence_edits"},
     "figure_2": {"crispri", "ablations", "mpra", "ctcf"},
     "figure_s2": {"crispri", "ablations"},
+    "figure_s5": {"crispri", "sequence_edits", "mpra", "ctcf"},
 }
 ASSEMBLED_FIGURES = [name for name, areas in FIGURE_ANALYSES.items()
                      if areas <= ENABLED_ANALYSES]
@@ -26,7 +27,7 @@ def layout_inputs(wildcards):
 
 rule assemble_figure:
     wildcard_constraints:
-        figure="figure_1|figure_2|figure_s2",
+        figure="figure_1|figure_2|figure_s2|figure_s5",
     input:
         panels=layout_inputs,
         layout=lambda w: str(layout_file(w.figure)),

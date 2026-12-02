@@ -12,11 +12,13 @@ jobs:
       run:
         shell: bash -el {0}
     steps:
-      - uses: actions/checkout@v4
-      - uses: mamba-org/setup-micromamba@v2
+      - uses: actions/checkout@v5
+      - uses: mamba-org/setup-micromamba@v3
         with:
           environment-file: workflow/envs/analysis.yaml
           cache-environment: true
+          generate-run-shell: false
+          log-level: info
       - name: Unit tests
         run: python -m pytest -q
       - name: Registry consistency

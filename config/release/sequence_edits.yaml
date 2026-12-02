@@ -61,3 +61,9 @@ profile_crops:
 
 # Selected analysis record used for comparison (not a staging input).
 comparison_record: sp_analysis/sp_AlphaGenome/figures/figure_1/analysis/task12_swap_correction_20261110
+
+# Publication package paths used by stage_sequence_edits.py --package.
+ag2_package:
+  predictions: predictions/ag2_prime_editing
+  provenance: inference_setup/alphagenome2/prime_editing
+  artifact: ag2_prime_editing_v1

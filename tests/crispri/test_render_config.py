@@ -15,12 +15,12 @@ import yaml
 from matplotlib.colors import to_hex, to_rgb
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO / "config/benchmarks/crispri.yaml"
+DEFAULT_CONFIG = REPO / "config/benchmarks/crispri_example.yaml"
 CASES = [
     ("figures/figure_1/render_crispri.py", "1b2", ["--panels", "1b2"], "Config override sentinel"),
     ("figures/figure_2/render_crispri.py", "2b", ["--panels", "2b"], "#123abc"),
     ("figures/supplementary/figure_s1/render.py", "s1_key", ["--panels", "s1_key", "--no-assembly"], "Config override sentinel"),
-    ("figures/supplementary/figure_s2/render_crispri.py", "s2a", [], to_hex(np.array(to_rgb("#123abc")) * .65 + .35)),
+    ("figures/supplementary/figure_s2/render_crispri.py", "s2a", [], "#123abc"),
 ]
 
 
@@ -43,10 +43,12 @@ def render_inputs(tmp_path):
     source = REPO / "figures/supplementary/figure_s2/source_data"
     stats = pd.read_csv(source / "s2a_statistics.tsv", sep="\t").replace({"model": {"rE2G": "comparator"}})
     stats.to_csv(feature / "cliffs_delta_statistics.tsv", sep="\t", index=False)
+    shutil.copyfile(source / "s2a_crispri_cliffs_delta.tsv", feature / "crispri_cliffs_delta.tsv")
     shutil.copyfile(source / "s2a_intervals.tsv", feature / "cliffs_delta_intervals.tsv")
     pd.DataFrame(columns=["feature", "p_value", "p_upper_display_bound"]).to_csv(feature / "pvalues.tsv", sep="\t", index=False)
     cfg["display"]["labels"]["ag_rna_gradient_dual"] = "Config override sentinel"
     cfg["display"]["agreement_colors"] = ["#123abc"] * 3
+    cfg["display"]["colors"]["ag_permutation_midpoint"] = "#123abc"
     cfg["display"]["feature_family_colors"] = {key: "#123abc" for key in cfg["display"]["feature_family_colors"]}
     alternate = tmp_path / "benchmark with spaces.yaml"
     alternate.write_text(yaml.safe_dump(cfg, sort_keys=False))

@@ -122,8 +122,8 @@ def build_cohort(name, spec, features_path, obs, comparators, lococv, checks):
         keep = joined[f"status__{spec['comparator']}"].eq("eligible").to_numpy() & np.isfinite(comp)
         flag = lib.boolean(joined["table__source_eligible__rE2G-DNase"]).to_numpy()
         checks[f"{name}_comparator_eligibility_equals_source_flag"] = bool(np.array_equal(keep, flag))
-        native = joined["table__native__rE2G-DNase"].to_numpy(dtype=float)
-        checks[f"{name}_comparator_max_abs_diff_vs_native"] = float(np.max(np.abs(native[keep] - comp[keep])))
+        if not checks[f"{name}_comparator_eligibility_equals_source_flag"]:
+            raise ValueError(f"{name}: comparator eligibility differs from the feature cohort")
     else:
         ref = lococv.rename(columns={"#chr": "chrom", "start": "chromStart", "end": "chromEnd"})
         ref["measuredGeneEnsemblId"] = lib.strip_version(ref.TargetGeneEnsemblID)
@@ -185,7 +185,15 @@ def run(name, spec, cfg, data, iterations, seed, outdir):
             per_model.append(args)
             rows.append(dict(display_order=order, feature=feature, model=model, **row, feature_derivation=derivation))
         prepared.append(per_model)
+    observed_rows = []
+    for order, feature in enumerate(spec["features"], start=1):
+        x, derivation = derive(pd.to_numeric(data[feature], errors="coerce").to_numpy(dtype=float),
+                               cfg["derivations"].get(feature))
+        observed_rows.append(dict(display_order=order, feature=feature, model="CRISPRi",
+                                  **cliffs_delta(x, regulated), feature_derivation=derivation))
     stats = pd.DataFrame(rows)
+    observed_stats = pd.DataFrame(observed_rows)
+
     rng = np.random.default_rng(seed)
     samples = np.empty((iterations, len(spec["features"]), 2))
     probability = np.full(len(genes), 1 / len(genes))
@@ -218,6 +226,7 @@ def run(name, spec, cfg, data, iterations, seed, outdir):
     files = {}
     for fname, frame in [("classification_statistics.tsv", pd.DataFrame(classification)),
                          ("cliffs_delta_statistics.tsv", stats),
+                         ("crispri_cliffs_delta.tsv", observed_stats),
                          ("cliffs_delta_intervals.tsv", pd.DataFrame(intervals)),
                          ("pvalues.tsv", pd.DataFrame(pvalues)),
                          ("observations.tsv.gz", data)]:

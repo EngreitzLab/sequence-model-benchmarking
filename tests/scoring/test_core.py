@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import random
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import pandas as pd
 import pytest
 
 from scoring.annotation import Element, Gene, exon_bin_weights, exon_mask, load_genes, merge_intervals
+from scoring.cerberus.prepare import build_track_config
 from scoring.geometry import (
     choose_context_window,
     element_in_real_sequence,
@@ -26,6 +28,19 @@ from scoring.tracks import TrackInfo, permutation_gene_tracks, strand_matched
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "scoring"
 EXPECTED = Path(__file__).resolve().parents[1] / "expected" / "scoring"
+
+
+def test_wtc11_cerberus_permutation_track_selection():
+    reference = Path(__file__).resolve().parents[2] / "resources/reference/scoring"
+    tracks = pd.read_csv(reference / "cerberus_candidate_tracks.tsv", sep="\t", index_col=0)
+    experiments = json.loads((reference / "cerberus_experiments.json").read_text())
+    cells, _, _, _ = build_track_config(tracks, experiments)
+    wtc11 = cells["WTC11"]
+    proxy = next(group for group in wtc11["gradient_groups"] if group["strand_sum_proxy"])
+    assert [experiment["experiment"] for experiment in proxy["experiments"]] == ["ENCSR450EXF", "ENCSR673UKZ"]
+    assert wtc11["permutation_groups"][0]["experiments"] == [
+        {"experiment": "ENCSR450EXF", "members": [{".": [3878, 3879]}]}
+    ]
 
 
 def gene(start=100_000, end=120_000, exons=((100_000, 101_000), (119_000, 120_000)), strand="+"):

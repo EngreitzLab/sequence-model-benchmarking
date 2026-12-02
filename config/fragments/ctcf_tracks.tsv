@@ -1,7 +1,13 @@
 model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
-alphagenome_ctcf	human	rna_seq	119	polyA plus RNA-seq	K562	+	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4b
-alphagenome_ctcf	human	rna_seq	390	polyA plus RNA-seq	K562	-	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4b
+alphagenome_ctcf	human	rna_seq	119	polyA plus RNA-seq	K562	+	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4c
+alphagenome_ctcf	human	rna_seq	390	polyA plus RNA-seq	K562	-	UNRESOLVED (track metadata identifies assay/biosample)		Figure2m;S4c
 alphagenome_ctcf	human	contact_maps	2	in situ Hi-C	HCT116	.	4DNFIFLDVASC	K562	Figure2n;S4b
 alphagenome_ctcf	mouse	rna_seq	26	polyA plus RNA-seq	ES-Bruce4	+	UNRESOLVED (track metadata identifies assay/biosample)		Figure2k
 alphagenome_ctcf	mouse	contact_maps	3	in situ Hi-C	mouse embryonic stem cell	.	4DNFIC21MG3U		Figure2l
 alphagenome_ctcf	mouse	chip_tf	96	TF ChIP-seq	E14TG2a.4	.	UNRESOLVED (track metadata identifies assay/biosample)		S4a
+alphagenome2_ctcf	mouse	rna_seq	26	polyA plus RNA-seq	ES-Bruce4	+	EFO:0005483_polyA plus RNA-seq-encode-single-ended		S5m
+alphagenome2_ctcf	mouse	contact_maps	2 (response-local)	intact Hi-C (imputed)	ES-E14	.	EFO:0007075_intact_hic-encode	AG1 mESC comparison confounds track and model	S5n
+alphagenome2_ctcf	human	rna_seq	119	polyA plus RNA-seq	K562	+	EFO:0002067_polyA plus RNA-seq-encode-paired-ended		S5o
+alphagenome2_ctcf	human	rna_seq	390	polyA plus RNA-seq	K562	-	EFO:0002067_polyA plus RNA-seq-encode-paired-ended		S5o
+alphagenome2_ctcf	human	contact_maps	0 (response-local)	intact Hi-C	HCT116	.	EFO:0002824_intact_hic-encode	K562	S5p
+alphagenome2_ctcf	human	contact_maps	5 (response-local)	intact Hi-C	K562	.	EFO:0002067_intact_hic-encode		S5q

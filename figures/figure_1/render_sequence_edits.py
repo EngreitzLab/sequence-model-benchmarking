@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Render Figure 1e-h (sequence-edit benchmark) from analysis outputs.
+"""Render Figure 1e-i (sequence-edit benchmark) from analysis outputs.
 
-1e/1f: pooled Variant-EFFECTS and SWAP-seq RNA-seq scatters (AlphaGenome,
-Cerberus) with marginal Gaussian densities; 1g/1h: study-specific CCC for
-seven model/readout series. Reads ``results/sequence_edits/{edit_effects,
-statistics,marginal_densities}`` and writes
-``results/figures/figure_1/{1e,1f,1g,1h}.{svg,png}``. No numerical analysis
-is done here beyond selecting precomputed values.
+1e-g: pooled Cerberus/AG1/AG2 THP-1 CAGE scatters with marginal densities.
+1h/i: study-specific CCC for nine model/readout series. Numerical inputs
+come from results/sequence_edits.
 
 Panel sizes follow the published row (180 x 57.125 mm): each panel SVG is a
 column of that row, so the figure assembler can place them side by side.
@@ -39,19 +36,18 @@ DISTANCE_COLORS = {"Proximal": "#efc18a", "Distal": "#7c9ebe"}
 DISTANCE_LABELS = {"Proximal": "<=10 kb", "Distal": ">10 kb"}
 MARKERS = {"ve": "^", "swap": "o"}
 STUDY_LABELS = {"ve": "Variant-EFFECTS", "swap": "SWAP-seq"}
-MODEL_LABELS = {"ag": "AlphaGenome", "cerberus": "Cerberus", "borzoi": "Borzoi", "enformer": "Enformer"}
-SERIES = ["ag_cage", "ag_rna", "cerberus_cage", "cerberus_rna", "borzoi_cage", "borzoi_rna", "enformer_cage"]
+MODEL_LABELS = {"ag": "AlphaGenome 1", "ag2": "AlphaGenome 2", "cerberus": "Cerberus", "borzoi": "Borzoi", "enformer": "Enformer"}
+SERIES = ["ag2_cage", "ag2_rna", "ag_cage", "ag_rna", "cerberus_cage", "cerberus_rna", "borzoi_cage", "borzoi_rna", "enformer_cage"]
 SCATTER_ALPHA, DENSITY_ALPHA, DENSITY_LW = 0.6, 0.5, 0.8
 DENSITY_THICKNESS_MM, DENSITY_GAP_MM = 2.8, 0.5
 BAR_LIMITS = (-0.2, 1.05)
-# Panel width and axes rectangle (left, bottom, width, height) in mm.
-# Placed side by side at x = 0, 46, 92, 136 mm the axes sit at 11, 57, 113
-# and 157 mm, close to the published row (13, 57, 112, 157 mm).
+# Panel width and axes rectangle in mm.
 LAYOUT = {
     "1e": (46.0, (11.0, 20.125, 28.0, 28.0)),
     "1f": (46.0, (11.0, 20.125, 28.0, 28.0)),
-    "1g": (44.0, (21.0, 21.125, 22.0, 27.0)),
-    "1h": (44.0, (21.0, 21.125, 22.0, 27.0)),
+    "1g": (46.0, (11.0, 20.125, 28.0, 28.0)),
+    "1i": (49.0, (26.0, 21.125, 22.0, 27.0)),
+    "1h": (49.0, (26.0, 21.125, 22.0, 27.0)),
 }
 
 
@@ -91,7 +87,7 @@ def draw_marginals(ax, model, densities, settings):
         color = DISTANCE_COLORS[group]
         base = settings["baseline_offsets"][group]
         obs = densities[densities.series.eq("observed_percent") & densities.distance_group.eq(group)]
-        pred = densities[densities.series.eq(model + "_rna") & densities.distance_group.eq(group)]
+        pred = densities[densities.series.eq(model + "_cage") & densities.distance_group.eq(group)]
         top.fill_between(obs.x, base, base + obs.density, color=color, alpha=DENSITY_ALPHA, linewidth=0)
         top.plot(obs.x, base + obs.density, color=color, linewidth=DENSITY_LW, clip_on=False)
         right.fill_betweenx(pred.x, base, base + pred.density, color=color, alpha=DENSITY_ALPHA, linewidth=0)
@@ -113,23 +109,23 @@ def scatter_panel(panel, model, data, stats, densities, settings):
     ax.axhline(0, color="#CCCCCC", linewidth=0.3, zorder=0)
     ax.axvline(0, color="#CCCCCC", linewidth=0.3, zorder=0)
     ax.set_xlabel("Observed change (%)", labelpad=2)
-    ax.set_ylabel("Predicted RNA-seq change (%)", labelpad=2)
+    ax.set_ylabel("Predicted CAGE change (%)", labelpad=2)
     ax.set_xticks([-100, -50, 0, 50])
     ax.set_yticks([-100, -50, 0, 50])
     ax.tick_params(pad=1)
     for study in ["ve", "swap"]:
         for group in ["Distal", "Proximal"]:
             subset = data[data.study.eq(study) & data.distance_group.eq(group)]
-            ax.scatter(subset.observed_percent, subset[model + "_rna"], s=9, marker=MARKERS[study],
+            ax.scatter(subset.observed_percent, subset[model + "_cage"], s=9, marker=MARKERS[study],
                        facecolor=DISTANCE_COLORS[group], edgecolor="black", linewidths=0.3,
                        alpha=SCATTER_ALPHA, zorder=2 if study == "ve" else 3)
     pad = 5 + (DENSITY_THICKNESS_MM + DENSITY_GAP_MM) * 72 / 25.4
-    ax.set_title(f"{MODEL_LABELS[model]} RNA-seq", pad=pad)
+    ax.set_title(f"{MODEL_LABELS[model]} CAGE", pad=pad)
     draw_marginals(ax, model, densities, settings)
     ax.text(0.04, 0.96, f"n={len(data)}", transform=ax.transAxes, va="top", fontsize=style.KEY_PT)
     handles, labels = [], []
     for group in GROUPS:
-        row = stats_row(stats, "pooled", group, model + "_rna")
+        row = stats_row(stats, "pooled", group, model + "_cage")
         handles += [Line2D([], [], marker="o", linestyle="none", color="black",
                            markerfacecolor=DISTANCE_COLORS[group], markeredgewidth=0.3, markersize=3),
                     Line2D([], [], linestyle="none"), Line2D([], [], linestyle="none")]
@@ -180,7 +176,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--results", required=True, help="results/sequence_edits")
     parser.add_argument("--out-dir", required=True, help="results/figures/figure_1")
-    parser.add_argument("--panels", nargs="*", default=["1e", "1f", "1g", "1h"])
+    parser.add_argument("--panels", nargs="*", default=["1e", "1f", "1g", "1h", "1i"])
     args = parser.parse_args()
     results, out = Path(args.results), Path(args.out_dir)
     family = style.apply()
@@ -193,10 +189,11 @@ def main() -> None:
     if settings["n_edits"] != len(data):
         raise ValueError("Density settings do not match the pooled edit table")
     makers = {
-        "1e": lambda: scatter_panel("1e", "ag", data, stats, densities, settings),
-        "1f": lambda: scatter_panel("1f", "cerberus", data, stats, densities, settings),
-        "1g": lambda: bar_panel("1g", "ve", stats),
-        "1h": lambda: bar_panel("1h", "swap", stats),
+        "1e": lambda: scatter_panel("1e", "cerberus", data, stats, densities, settings),
+        "1f": lambda: scatter_panel("1f", "ag", data, stats, densities, settings),
+        "1g": lambda: scatter_panel("1g", "ag2", data, stats, densities, settings),
+        "1h": lambda: bar_panel("1h", "ve", stats),
+        "1i": lambda: bar_panel("1i", "swap", stats),
     }
     written = {}
     for panel in args.panels:

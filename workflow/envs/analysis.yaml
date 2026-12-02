@@ -1,9 +1,9 @@
 # CPU environment for statistics and figures from released predictions.
 #
-# Versions match the environment in which the analyses were verified
-# (Python packages from conda-forge/bioconda; R packages from CRAN in a user
-# library). This file has not yet been solved as a fresh environment; see
-# docs/installation.md for the tested configuration and its status.
+# Python and R package versions match the verified analysis environment.
+# Local analyses used R 4.6.1 with CRAN packages in a user library; conda
+# builds of the pinned R packages require R 4.5. Fresh installation and
+# analysis equivalence with R 4.5 remain untested; see docs/installation.md.
 name: smb-analysis
 channels:
   - conda-forge
@@ -23,7 +23,7 @@ dependencies:
   - pytest=9.0.2
   - snakemake-minimal=9.27.0
   - cairosvg=2.9.1
-  - r-base=4.6.1
+  - r-base=4.5.3
   # R packages verified at these CRAN versions:
   - r-rocr=1.0_12
   - r-yardstick=1.4.0

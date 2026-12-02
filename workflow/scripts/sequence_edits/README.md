@@ -1,6 +1,6 @@
 # PPIF sequence-edit scripts
 
-These scripts generate Figure 1e-h from Variant-EFFECTS and SWAP-seq PPIF
+These scripts generate Figure 1e-i from Variant-EFFECTS and SWAP-seq PPIF
 perturbations. Definitions, tracks and aggregation are in
 [the benchmark](../../../docs/benchmarks/sequence_edits.md) and
 [sequence_edits.yaml](../../../config/benchmarks/sequence_edits.yaml).
@@ -40,7 +40,7 @@ python workflow/scripts/sequence_edits/reduce_profiles.py --help
 `verify_reduction.py` checks native-bin integration, strand restoration, inverse
 transforms and indel alignment against released member sums. Tests also check
 hand-valued weights/CCC, all 109 observed SWAP endpoints, frozen tables and
-10,000-bootstrap distance contrasts.
+10,000-bootstrap distance contrasts when `SMB_FULL_BOOTSTRAP=1`.
 
 ## Opt-in inference and limits
 
@@ -57,3 +57,25 @@ in `config/local.yaml` as described in the benchmark. GPU parity is untested;
 CPU mock tests establish runner/reduction contracts, not network predictions.
 Matching sequence/source hashes does not prove an unrecorded historical runtime
 version. PPIF-only results and the CD14 RNA proxy limit generalization claims.
+
+## AG2 and version agreement
+
+`ag2_prime_editing_v1` adds the native `ve_member_sums.parquet` and
+`swap_member_sums.parquet` plus each study's original manifest, completion,
+provenance and selected-track records. AG2 used hosted `ALL_FOLDS` with client
+2.0.0; the saved member field `checkpoint=0` indexes orientations' shared
+model selection and does not identify released weights. No immutable hosted
+weights hash is available. The existing AG1 artifacts remain inputs without
+rescoring. Package import copies AG2 records byte for byte.
+
+S5a/b use all predictors' shared eligible K562 intersection (6,182 links,
+418 positives), separately from Figure 1's zero-imputed cohort. S5c/d use the
+same 324 edits as Figure 1. `version_agreement.py` calculates Spearman for
+links and Pearson for edit effects on original scores. Log gradient axes and
+permutation symmetric-log axes (linear threshold 0.01) affect display only.
+
+```bash
+python workflow/scripts/release/stage_sequence_edits.py --package PACKAGE --only ag2_prime_editing_v1
+snakemake -s workflow/Snakefile -c1 version_agreement version_agreement_render
+SMB_FULL_BOOTSTRAP=1 python -m pytest tests/sequence_edits/test_release_reproduction.py -q
+```

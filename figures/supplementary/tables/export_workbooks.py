@@ -91,6 +91,7 @@ def check(path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check without writing")
+    parser.add_argument("--tables", nargs="+", help="Export or check only the specified table IDs")
     args = parser.parse_args()
     with zipfile.ZipFile(HERE / "Table_S1_software.xlsx") as archive:
         template = {name: archive.read(name) for name in (
@@ -99,7 +100,11 @@ def main():
         )}
     manifest_path = HERE / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    if args.tables and set(args.tables) - {table["table"] for table in manifest["tables"]}:
+        parser.error("Unknown table ID")
     for table in manifest["tables"]:
+        if args.tables and table["table"] not in args.tables:
+            continue
         tsv = HERE / next(f["file"] for f in table["files"] if f["file"].endswith(".tsv"))
         with tsv.open(newline="") as handle:
             rows = list(csv.reader(handle, delimiter="\t"))

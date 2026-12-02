@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the sequence-edit (Figure 1e-h) release artifacts.
+"""Stage the sequence-edit (Figure 1e-i) release artifacts.
 
 Author-side only. Reads the source map ``config/release/sequence_edits.yaml``
 (paths relative to ``research_root``) and writes
@@ -45,6 +45,7 @@ REPO = config.REPO_ROOT
 OBS = "sequence_edits_observations_v1"
 PRED = "sequence_edits_predictions_v1"
 CROPS = "sequence_edits_profile_crops_v1"
+AG2 = "ag2_prime_editing_v1"
 DATASETS = ["ve_ag", "ve_cerberus", "ve_borzoi", "ve_enformer",
             "swap_ag", "swap_cerberus", "swap_borzoi", "swap_enformer"]
 MANIFEST_COLUMNS = ["artifact_id", "version", "file", "kind", "sha256", "bytes",
@@ -267,6 +268,27 @@ def stage_predictions(spec: dict, root: Path, out: Path, notes: dict) -> dict[st
     return sources
 
 
+def stage_ag2_package(package: Path, out: Path, notes: dict) -> dict[str, list[str]]:
+    """Copy native member sums and hosted API records without changing identities."""
+    package = package.resolve()
+    sources = {}
+    for study in ("ve", "swap"):
+        filename = f"{study}_member_sums.parquet"
+        source = package / "predictions/ag2_prime_editing" / filename
+        frame = pd.read_parquet(source)
+        if list(frame.columns) != MEMBER_COLUMNS or not frame.model.eq("ag2").all():
+            raise ValueError(f"Unexpected AG2 member schema: {source}")
+        (out / filename).write_bytes(source.read_bytes())
+        sources[filename] = [str(source)]
+        notes[filename] = "Native per-orientation sums; checkpoint=0 is a positional member index, not a weights identifier"
+        for suffix in ("complete.json", "manifest.json", "provenance.json", "selected_tracks.tsv"):
+            filename = f"{study}_{suffix}"
+            source = package / "inference_setup/alphagenome2/prime_editing" / filename
+            (out / filename).write_bytes(source.read_bytes())
+            sources[filename] = [str(source)]
+    return sources
+
+
 # ---------------------------------------------------------------- profile crops
 
 def mask_intervals(annotation: dict, cage: list[int]) -> list[tuple[int, int]]:
@@ -358,6 +380,7 @@ def stage_profile_crops(spec: dict, root: Path, out: Path, notes: dict) -> dict[
 
 
 DESCRIPTIONS = {
+    AG2: ("prediction", "AG2 hosted ALL_FOLDS per-orientation masked sums and original API request/completion/track provenance"),
     OBS: ("observation", "PPIF sequence-edit observations: Variant-EFFECTS Table S3 rows, IGVF records and alleles; "
           "SWAP-seq edit effects, barcode-by-replicate measurements, model table and 464 construct definitions"),
     PRED: ("prediction", "Per-member (checkpoint x orientation, zero shift) reference/alternate masked sums for "
@@ -370,19 +393,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source-map", default=str(REPO / "config/release/sequence_edits.yaml"))
     parser.add_argument("--fragment", default=str(REPO / "resources/manifest_fragments/sequence_edits.tsv"))
+    parser.add_argument("--data-dir", type=Path, help="Artifact output directory override")
+    parser.add_argument("--package", type=Path, help="Unpacked publication package; stage AG2 sums and original API metadata")
     parser.add_argument("--profile-crops", action="store_true", help="Also stage the profile-crop artifact")
     parser.add_argument("--only", nargs="*", help="Restage only these artifact IDs")
     args = parser.parse_args()
 
     cfg = config.load()
-    root = Path(cfg["research_root"])
-    data_dir = Path(cfg["data_dir"])
+    root = Path(cfg.get("research_root", REPO))
+    data_dir = args.data_dir or Path(cfg["data_dir"])
     spec = yaml.safe_load(Path(args.source_map).read_text())
     fragment = Path(args.fragment)
     previous = (pd.read_csv(fragment, sep="\t", dtype=str, keep_default_na=False)
                 if fragment.exists() else pd.DataFrame(columns=MANIFEST_COLUMNS))
     stages = {OBS: lambda out, notes: stage_observations(spec["observations"], root, out, notes),
               PRED: lambda out, notes: stage_predictions(spec, root, out, notes)}
+    if args.package:
+        stages[AG2] = lambda out, notes: stage_ag2_package(args.package, out, notes)
     if args.profile_crops or (data_dir / CROPS).exists():
         stages[CROPS] = lambda out, notes: stage_profile_crops(spec, root, out, notes)
     rows, records = [], {}
@@ -408,9 +435,11 @@ def main() -> None:
                              sha256=provenance.sha256(path), bytes=path.stat().st_size,
                              description=description, staging_source=";".join(srcs),
                              release_location="UNRESOLVED"))
+    rows.extend(previous.loc[~previous.artifact_id.isin(stages)].to_dict("records"))
     fragment.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows, columns=MANIFEST_COLUMNS).to_csv(fragment, sep="\t", index=False)
-    record_dir = Path(cfg["results_dir"]) / "sequence_edits" / "staging"
+    record_dir = (data_dir / ".import/sequence_edits_staging" if args.data_dir
+                  else Path(cfg["results_dir"]) / "sequence_edits" / "staging")
     record_dir.mkdir(parents=True, exist_ok=True)
     (record_dir / "staging_record.json").write_text(json.dumps(records, indent=2) + "\n")
     outputs = {f"{r['artifact_id']}/{r['file']}": data_dir / r["artifact_id"] / r["file"] for r in rows}

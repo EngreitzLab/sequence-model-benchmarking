@@ -4,7 +4,8 @@ Paper reproduction reads versioned artifact directories at
 `<data_dir>/<artifact_id>/<file>`. [The manifest](../resources/manifest.tsv)
 lists every file, its size and SHA-256. TSV files have a header; `.tsv.gz`
 files are gzip-compressed. Parquet files retain typed columns. JSON/YAML files
-record settings and sequence geometry.
+record settings and sequence geometry. [Reproduction](reproduction.md) describes
+importing the draft December 1 package and the inputs excluded from that deposit.
 
 The [CRISPRi example](../resources/example/crispri/README.md) is runnable.
 [Table previews](../resources/example/table_previews/README.md) show the first
@@ -19,8 +20,9 @@ annotations can remain in each file.
   assembly are explicit. Construct-relative coordinates are labeled separately.
 - Identifiers are strings. Keep case and punctuation, including versioned gene
   IDs; the documented gene joins strip versions where required.
-- Missing predictions remain missing. A finite zero is a valid prediction.
-  Eligibility uses status fields and the analysis configuration.
+- Source missingness and eligibility remain explicit. A finite zero is a valid
+  prediction. Full-cohort CRISPRi evaluation assigns zero to ineligible scores
+  while retaining separate eligibility and imputation flags.
 - Join on the documented identifiers. Duplicate keys, incomplete model members
   and absent matched backgrounds must not acquire extra weight through a join.
 
@@ -50,7 +52,7 @@ CRISPRi tables accepts true/false strings and numeric 1/0.
 | [AlphaGenome gradient example](../resources/example/crispri/alphagenome_crispri_k562_scores_v1/rna_gradient_dual_window_1mb.tsv.gz) | `normalized_score` (float), `is_within_context` (boolean), `score_window` (`left`, `right`, `both` or `center`) |
 | [AlphaGenome permutation example](../resources/example/crispri/alphagenome_crispri_k562_scores_v1/permutation_midpoint_10perm.tsv.gz) | `mean_lfc`, `score_oriented` (floats); `n_permutations`, `track_index`, `permute_width`, `seed` (integers); `center_strategy`, `shuffle_mode`, `failure_reason` (strings); `is_within_context` |
 | [Cerberus gradient](../resources/example/crispri/cerberus_crispri_scores_v1/rna_gradient.tsv.gz) and [permutation](../resources/example/crispri/cerberus_crispri_scores_v1/permutation.tsv.gz) | `cohort`, `cell`, `gene_id`, `chrom`, `start`, `end`, `name`; `normalized_score` for gradients or `mean_lfc` for permutation; `n_checkpoints`, `is_within_context`, `failure_reason`; permutation also has `n_permutations` |
-| [Comparator matrix](../resources/example/crispri/crispri_comparator_scores_v1/k562_comparators.tsv.gz) | Pair identifiers, `Regulated`, `ValidConnection`, plus `score_oriented__<predictor>` (float) and `eligible__<predictor>` (boolean), as selected in the benchmark config |
+| [Comparator matrix](../resources/example/crispri/crispri_comparator_scores_v1/k562_comparators.tsv.gz) | Pair identifiers, `Regulated`, `ValidConnection`, plus `score_oriented__<predictor>` (float) and `eligible__<predictor>` (boolean), as selected in the benchmark config. ENCODE-rE2G uses unweighted means over matched elements. ABC uses sums. |
 | [ABC candidate elements](../resources/example/crispri/crispri_comparator_scores_v1/k562_abc_dnase_candidates.tsv.gz) | `#chr`, `start`, `end`, `TargetGeneEnsemblID`, `CellType`, `ABC.Score.Feature`; overlapping candidates are summed per tested element and gene |
 
 Higher oriented scores imply stronger regulation. Permutation scores use
@@ -61,6 +63,22 @@ Held-out AlphaGenome permutation files retain `track_indices` and
 track is extracted according to the cell type. See the
 [CRISPRi guide](benchmarks/crispri.md) and
 [benchmark configuration](../config/benchmarks/crispri.yaml) for complete settings.
+
+`alphagenome2_crispri_scores_v1` contains `k562_rna_gradient.tsv.gz`,
+`k562_permutation.tsv.gz`, `heldout_rna_gradient.tsv.gz` and
+`heldout_permutation.tsv.gz`. These preserve saved AG2 scores and scorer status;
+the importer concatenates the four held-out cell types. K562 AG2 joins use
+`chr, start, end` and version-stripped `TargetGeneEnsemblID`. Held-out joins
+use element coordinates, `CellType` and `measuredGeneSymbol`.
+Gradient inputs provide `normalized_score`; permutation inputs provide
+`mean_lfc, n_permutations, is_within_context, failure_reason`.
+
+The main cohorts contain all 10,356 valid K562 links (471 positives) for eleven
+predictors and all 2,460 held-out links (72 positives) for nine predictors.
+Generated observations retain `score__<predictor>`, `status__<predictor>`,
+`eligible__<predictor>` and `imputed__<predictor>`. Keep a genuine computed zero
+distinct from an imputed zero. Feature analyses and S5 agreement use their own
+cohorts, defined in the benchmark configuration.
 
 ## Sequence-edit predictions
 
@@ -84,6 +102,12 @@ by [model configuration](../config/benchmarks/sequence_edits.yaml).
 Reference and alternate signals are averaged separately before percent effects
 are calculated. SWAP-seq then aggregates effects using the experimental
 barcode/design/replicate hierarchy.
+
+`ag2_prime_editing_v1/{ve,swap}_member_sums.parquet` uses the same member schema,
+with `model = ag2` and two orientations per readout. `checkpoint = 0` is a
+positional member identifier, not a released checkpoint or immutable weights
+hash. Companion request, completion, track and provenance records identify the
+hosted `ALL_FOLDS` study snapshot. The selected nine readouts share 324 edits.
 
 The [SWAP-seq measurement preview](../resources/example/table_previews/swap_barcode_measurements.tsv)
 retains source column names, including `Deletion Pair Name (per barcode)`,
@@ -117,6 +141,26 @@ track 571, `construct_condition = full_construct` and
 `region_name = reporter_exon_union_with_barcode`, as specified in
 [the MPRA configuration](../config/benchmarks/mpra.yaml).
 
+The deposited AG1 table selects these 17,067 full-construct exon sums; it does
+not contain all original control conditions and regions. Its historical staging
+record predates that selection; the current artifact manifest identifies the
+selected file checksum.
+
+`mpra_reporter_alphagenome2_v1/reporter_exon_sums.parquet` contains the same
+17,067 pair IDs and selected reporter region. Additional fields include
+`model, model_version, column, ag2_track_name, imputation_mode, sequence_sha256`.
+AG2 `track_index = 571` is the retained AG1-equivalent field. For this request,
+`selected_tracks.tsv` maps request-local `rna_seq__0` to API response column 8
+and the observed unstranded K562 polyA+ paired-end RNA track. These local
+columns are not universal AG2 track indices.
+
+[The AG2 MPRA configuration](../config/benchmarks/mpra_ag2.yaml) validates this
+mapping and `model_sequence_length_bp = 16384`; this is the model window, not
+the variable reporter-construct length. Calibration uses 10,405 eligible pairs,
+expression uses all 17,067 pairs and each reconstruction uses 5,592 pairs.
+The calibration and parameter fits are in sample. Both MPRA configurations use
+`model_sequence_length_bp`; AG2 configuration contains reporter definitions only.
+
 In-genome prediction files use matched backgrounds:
 
 | File and preview | Joining fields and values |
@@ -149,9 +193,33 @@ permutation counts. Those are distinct dimensions of the experiment.
 | [contact_pixels.tsv](../resources/example/table_previews/ctcf_contact_pixels.tsv) | `sequence_id` (string), `row_bin`, `col_bin` (integers), `value` (float in model log-enrichment units); bins are 2,048 bp |
 | [human_replicate_readouts.tsv](../resources/example/table_previews/ctcf_simulation_readouts.tsv) | `geometry_id`, `baseline_geometry_id`, `locus_id`, `architecture`, `replicate`, `seed`; integer `n_measured_steps`, `n_ordinary_bridged_steps`, `n_rosette_bridged_steps` retain simulation counts |
 
-RNA tracks follow the target gene strand. Contact pixels and exon values
-require their accompanying region/mask tables; final fold changes alone do
-not reproduce those reductions. Simulation counts are pooled across five
+RNA tracks follow the target gene strand. Contact pixels and RNA sums
+require their accompanying region/mask tables. One-base exon-value NPZ files
+are optional cross-checks and are excluded from the deposit; ordinary RNA
+readouts use the released scorer sums. Final fold changes alone do not
+reproduce these reductions. Simulation counts are pooled across five
 trajectories before normalization to the corresponding baseline.
-[CTCF methods](benchmarks/ctcf.md) distinguish RNA ratios, contact-enrichment
-changes and simulated bridged time.
+Human AG1 contact uses float64
+`mean(exp(condition pixels))/mean(exp(baseline pixels))` within locus and
+background; Figure 2n summarizes those ratios across
+loci. Car2 retains geometric ratios. Log changes and geometric ratios remain
+human diagnostic fields.
+
+`ctcf_alphagenome2_v1` contains:
+
+| File | Contract |
+|---|---|
+| `car2_rna_exon_sums.parquet` | Eight observed ES-Bruce4 RNA sums, Car2 exon union, AG1-equivalent track 26 |
+| `human_rna_exon_sums.parquet` | Eighty native human RNA sums, `promoter_exon_union`, strand-matched K562 tracks 119/390 |
+| `contact_pixels.parquet` | 334 selected pixels; `run, condition, sequence_id, row_bin, column_bin, bin_width_bp, value, scale`; `scale = linear_OE`, bin width 2,048 bp |
+| `{car2,ten_loci}_{sequence,region}_manifest.parquet` | Sequence hashes and edited-coordinate regions used to verify RNA identities and complete enhancer-by-promoter pixel selections |
+| `{car2,ten_loci}_{build,complete,run}.json` and `{car2,ten_loci}_selected_tracks.tsv` | Preparation, model and track provenance |
+
+AG2 pixels are already linear observed/expected values. Human contact uses
+arithmetic means directly; Car2 uses geometric means through `log(pixel)`.
+Car2 contact is imputed ES-E14, distinct from AG1 mESC. HCT116 and K562 human
+contact response-local keys are `contact_maps__0` and `contact_maps__5`; Car2
+ES-E14 uses `contact_maps__2`. The CTCF configuration controls model/version,
+RNA tracks, baselines and contact bins/conditions; `ctcf_ag2_readouts` records
+that configuration in provenance. See [CTCF methods](benchmarks/ctcf.md) for
+track differences and simulation limits.

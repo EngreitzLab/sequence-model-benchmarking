@@ -1,0 +1,8 @@
+# Reserved draft DOI, confirmed by the author on 2026-12-01.
+status: draft
+doi: 10.5281/zenodo.24738764
+record_id: 24738764
+archive: AG_benchmarking_data_v1.tar.gz
+archive_sha256: 711939cdb68827fa2aacb1ea783ff62f3ee600bc0556980924a8aea8629af562
+package_directory: AG_benchmarking_data_v1
+manifest_sha256: 8f2bec5605733b58852278d523a42bdac18e2d0875211102ab42a7b8f9278f51

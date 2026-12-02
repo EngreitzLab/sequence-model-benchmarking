@@ -125,6 +125,7 @@ CERB_OUT = SCORE / "cerberus/inference"
 
 rule scoring_prepare_cerberus:
     input:
+        code=[SCRIPTS / "scoring/cerberus_prepare.py", SCRIPTS / "scoring/cerberus/prepare.py"],
         pairs=[scoring_pairs(c) for c in CERB_COHORTS],
         fasta=scoring_reference("hg38_fasta"),
         annotation=scoring_reference("gencode_v46_annotation"),

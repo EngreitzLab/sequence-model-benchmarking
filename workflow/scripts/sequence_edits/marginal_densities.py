@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marginal Gaussian densities and shared axis limits for panels 1e and 1f.
+"""Marginal Gaussian densities and shared axis limits for panels 1e-g.
 
 Bandwidth: Scott's rule on all pooled observed effects,
 sd(observed, ddof=1) * n^(-1/5), shared by every curve. Each curve has unit

@@ -154,7 +154,9 @@ alphagenome_rerun:
 
 cerberus:
   prepared_dir: sp_analysis/data/task14_cerberus_crispri/prepared/r1
-  run_root: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026
+  run_roots:
+    gradient: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r1_20261026
+    permutation: sp_analysis/sp_AlphaGenome/results/task14_cerberus_crispri/r2_20261119
   candidate_tracks: sp_analysis/data/task14_cerberus_crispri/metadata/candidate_tracks.tsv
   experiment_dir: sp_analysis/data/task14_cerberus_crispri/metadata
   cohorts:

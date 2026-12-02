@@ -9,12 +9,14 @@ figures on a CPU. Inference uses separate environments listed in the
 Install Git and conda before starting. Local analysis runs used Linux on
 Stanford Sherlock. macOS and Windows have not been tested. The
 [environment specification](../workflow/envs/analysis.yaml) records Python 3.12,
-Snakemake, the scientific Python packages, CairoSVG, R 4.6.1 and the R packages
-used by the CRISPRi metrics.
+Snakemake, the scientific Python packages, CairoSVG, R 4.5.3 and the R packages
+used by the CRISPRi metrics. Historical local validation used R 4.6.1 with
+separately installed CRAN packages; the pinned conda builds require R 4.5.
 
-The specification is based on the existing analysis environment; a fresh conda
-solve and installation have not been tested. Installation time is not yet
-measured. No GPU is needed for the example or the paper calculations.
+The specification passed a Linux dependency solve on 2026-12-01. Fresh
+installation, hosted CI and numerical equivalence under R 4.5.3 remain
+untested; see the [CI diagnosis](reviews/ci_20261201.md). Installation time is
+not yet measured. No GPU is needed for the example or the paper calculations.
 
 ## Install and run the example
 

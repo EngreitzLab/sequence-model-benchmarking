@@ -1,0 +1,9 @@
+feature	cliffs_delta	n_positive	n_negative	feature_derivation
+distanceToTSS.Feature	-0.8057967977668933	434	8621	abs(raw distance in bp)
+contactFrequency.Feature	0.8103815728071577	434	8621	raw feature value
+ubiquitousExpressedGene.Feature	-0.3302211350806118	434	8621	raw feature value
+normalizedDNase_prom.Feature	-0.29261309726490403	434	8621	raw feature value
+numTSSEnhGene.Feature	-0.8168073138307113	434	8621	raw feature value
+numCandidateEnhGene.Feature	-0.7720152857907254	434	8621	raw feature value
+sumNearbyEnhancers.Feature	0.05591479812717526	434	8621	raw feature value
+ABC.Score.Feature	0.8848594445991649	434	8621	raw feature value

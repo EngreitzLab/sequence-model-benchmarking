@@ -4,7 +4,7 @@
 All ten comparisons among the five configured predictors use the same cohort
 (K562 `shared_seven`: ValidConnection and eligible scores for all seven
 benchmarking predictors; 9,053 links). They are not pairwise intersections
-and not the nine-predictor Figure 1 cohort. Correlations use the oriented
+and not the 11-predictor Figure 1 cohort. Correlations use the oriented
 scores of all cohort links (positives and negatives) with average ranks for
 ties. Upper triangle only (model_x precedes model_y in the configured order).
 """

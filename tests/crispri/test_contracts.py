@@ -85,3 +85,34 @@ def test_example_check_rejects_nonfinite(tmp_path):
     pd.DataFrame(columns).to_csv(actual, sep="\t", index=False)
     with pytest.raises(SystemExit, match="nonfinite"):
         compare("counts", actual, expected)
+
+
+def test_full_cohort_imputes_each_predictor_and_preserves_computed_zero():
+    obs = pd.DataFrame({"name": ["a", "b", "c"], "Regulated": [True, False, True],
+                        "ValidConnection": [True, True, False],
+                        "score__a": [0., np.nan, 9.], "status__a": ["eligible", "source_row_missing", "eligible"],
+                        "score__b": [np.nan, -.2, 8.], "status__b": ["out_of_context", "eligible", "eligible"]})
+    spec = {"predictors": ["a", "b"], "missing_predictions": "zero"}
+    mask = lib.cohort_mask(obs, spec)
+    assert mask.tolist() == [True, True, False]
+    inputs = lib.metric_frame(obs.loc[mask], spec)
+    assert inputs.a.tolist() == [0., 0.]
+    assert inputs.b.tolist() == [0., -.2]
+    assert obs.status__a.iloc[0] == "eligible"
+    assert obs.status__a.iloc[1] == "source_row_missing"
+    assert not lib.cohort_mask(obs, {"predictors": ["a", "b"]}).any()
+
+
+def test_open_ended_distal_bin_includes_distant_links():
+    groups = lib.distance_groups(pd.Series([99999, 100000, 1000000, 2500000]),
+                                 {"100kb_plus": [100000, None]})
+    assert groups["100kb_plus"].tolist() == [False, True, True, True]
+
+
+def test_publication_bh_families_have_eight_distinct_contrasts():
+    from pathlib import Path
+    cfg = lib.load_yaml(Path(__file__).resolve().parents[2] / "config/benchmarks/crispri.yaml")
+    assert cfg["auprc"]["correction"] == "BH"
+    for family in ["k562_all", "k562_100kb_plus", "heldout_all"]:
+        comparisons = cfg["auprc"]["comparisons"][family]
+        assert len(comparisons) == len(set(map(tuple, comparisons))) == 8

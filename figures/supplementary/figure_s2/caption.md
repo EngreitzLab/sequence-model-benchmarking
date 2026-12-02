@@ -1,6 +1,6 @@
 ## Fig. S2. Feature associations and sequence ablations
 
-**(a)** Cliff's delta between model-positive and model-negative calls for AlphaGenome and ENCODE-rE2G*<sup>Extended</sup>* at matched recall. Asterisks indicate between-model differences whose 95% gene-bootstrap intervals exclude zero, without multiplicity adjustment.
+**(a)** Cliff's delta between model-positive and model-negative calls for AlphaGenome permutation (dark red) and ENCODE-rE2G*<sup>Extended</sup>* (dark green) at matched recall. The bottom bar for each feature compares 439 CRISPRi-positive links with 8,651 CRISPRi-negative links on the same cohort. Asterisks indicate between-model differences whose 95% gene-bootstrap intervals exclude zero, without multiplicity adjustment.
 
 **(b)** Mean decreases in predicted reference RNA after regional ablation, comparing 387 CRISPRi-positive pairs (x axis) with 9,125 CRISPRi-negative pairs (y axis). Each labeled point is one of the five regions in Fig. 2d. Pairwise linear percent decreases are averaged over three reference shuffles, then across pairs within each class. Horizontal and vertical error bars show marginal 95% percentile intervals from 10,000 paired target-gene bootstrap resamples, using the same gene draws across classes and regions. Reference shuffles and predictions are held fixed. The dashed line indicates equal effects in both classes.
 

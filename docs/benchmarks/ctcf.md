@@ -2,8 +2,8 @@
 
 CTCF placement separates predicted occupancy/contact from downstream RNA
 responses. Figure 2j-n compares Car2 perturbations and ten additional K562
-loci; selected S4a shows Car2 CTCF profiles and S4b shows the human loci.
-The chosen S4 is the research `supplementary/S_4/draft_s4.svg` composition.
+loci. S4a shows Car2 CTCF profiles, S4b shows human contact and S4c shows human RNA.
+The standard source is `supplementary/S_4/figure_s4.svg`.
 
 | Panel | Analysis output | Quantity |
 |---|---|---|
@@ -11,9 +11,10 @@ The chosen S4 is the research `supplementary/S_4/draft_s4.svg` composition.
 | 2k | `results/ctcf/car2/expression.tsv`, `simulation/car2_selected.tsv` | Observed reporter, predicted native RNA and simulated Q, each normalized to its own CE1-deleted no-cassette baseline |
 | 2l | `results/ctcf/car2/contact.tsv`, `simulation/car2_selected.tsv` | Predicted contact-enrichment FC versus simulated bridged-time B FC |
 | 2m | `results/ctcf/human/rna_summary.tsv` | Native-background RNA FC, mean +/- SEM across ten loci |
-| 2n | `results/ctcf/human/contact_summary.tsv` | Native-background contact log-enrichment difference, mean +/- SEM across ten loci |
+| 2n | `results/ctcf/human/contact_summary.tsv` | Native-background arithmetic linear-enrichment ratio, mean +/- SEM across ten loci |
 | S4a | `results/ctcf/car2_chip/` | Car2 ChIP track 96 signed difference relative to deltaCE1 |
-| S4b | `results/ctcf/human/*_per_locus.tsv`, `simulation/human_selected.tsv` | Native/scrubbed per-locus contact FC and RNA FC beside simulation |
+| S4b | `results/ctcf/human/contact_per_locus.tsv`, `simulation/human_selected.tsv` | Native/scrubbed per-locus contact FC beside simulation |
+| S4c | `results/ctcf/human/rna_per_locus.tsv`, `simulation/human_selected.tsv` | Native/scrubbed per-locus RNA FC beside simulation |
 
 ## Inputs and conventions
 
@@ -36,12 +37,14 @@ TSS is within 500 bp of the nominated TSS. The generic inference output can
 contain both human tracks; downstream selection must keep the gene strand.
 
 RNA ratios are formed within each locus/background before averaging. No
-pseudocount is used. Contact averages all overlapped 2,048 bp pixels in the
-enhancer-by-promoter block, preserving float32 mean accumulation. Human track
-2 is HCT116 used as a K562 proxy; Car2 uses mouse track 3. Fig2n displays the
-condition-minus-control mean in model log-enrichment units. Fig2l/S4b display
-its exponential, retaining the source's natural-log inference. This FC is
-distinct from the simulation's normalized fraction of bridged time.
+pseudocount is used. Human AG1 contact averages `exp(pixel)` in float64 over
+all overlapped 2,048 bp enhancer-by-promoter pixels, then divides by the
+matched baseline mean. Figure 2n and S4b use this arithmetic ratio. Human
+track 2 is HCT116 used as a K562 proxy. Car2 retains the geometric ratio
+`exp(mean(log pixels) - mean(baseline log pixels))` on mouse track 3.
+The natural-log convention is inferred from the recorded AG1 preprocessing.
+Log differences and geometric ratios remain diagnostic columns for human
+outputs. Contact ratios and simulation bridged-time ratios are distinct quantities.
 
 Car2 ChIP profiles are mapped to the common P_E_I58 allele through the edits
 and interpolated at common bin centers. Where inserted sequence is absent,
@@ -104,6 +107,22 @@ reporter tags. Experimental bars are digitized. Human contact uses a proxy
 cell type; contact FC assumes a log base. Cassette insertion changes genomic
 distance and the model's distance normalization. Simulation Q and B have no
 calibrated conversion to RNA or spatial contact probability. Mouse ChIP
-profiles do not establish occupancy at the human loci. The selected S4
+profiles do not establish occupancy at the human loci. The S4
 reference exports and source selection are in the
 [supplementary index](../../figures/supplementary/README.md).
+
+## AlphaGenome 2
+
+`ctcf_ag2_readouts` rebuilds S5m-q from `ctcf_alphagenome2_v1`: eight Car2 RNA
+sums, 80 native human RNA sums and 334 selected contact pixels. AG2 contact
+pixels are already linear O/E. Human ratios use arithmetic means directly;
+Car2 uses `exp(mean(log(condition pixels))-mean(log(baseline pixels)))`.
+Human RNA is strand matched over the same promoter-associated exon masks.
+Preparation manifests retain sequence hashes and track/model records.
+
+AG2 Car2 contact is imputed ES-E14; AG1 uses mESC. Differences confound model
+and track changes. HCT116 also changes assay/library from AG1 4DN in situ Hi-C
+to AG2 ENCODE intact Hi-C. Cassette insertions change genomic separation and the
+model's distance expectation. S5 overlays require separately supplied Car2
+simulation artifacts; the deposited package supports AG2 numerical outputs
+without simulation or model inference.
