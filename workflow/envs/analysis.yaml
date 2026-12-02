@@ -2,8 +2,9 @@
 #
 # Python and R package versions match the verified analysis environment.
 # Local analyses used R 4.6.1 with CRAN packages in a user library; conda
-# builds of the pinned R packages require R 4.5. Fresh installation and
-# analysis equivalence with R 4.5 remain untested; see docs/installation.md.
+# builds of the pinned R packages require R 4.5. Fresh Linux installation,
+# unit checks and the example pass CI; full paper equivalence under R 4.5
+# remains untested. See docs/installation.md.
 name: smb-analysis
 channels:
   - conda-forge

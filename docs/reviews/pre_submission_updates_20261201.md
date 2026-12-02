@@ -43,6 +43,7 @@ manuscript remained unchanged.
 | Complete local targets | `paper_statistics paper_figures`: 44 scheduled steps, 3 min 51 s; unchanged analyses reused existing outputs |
 | Data-dependent and unit checks | 198 passed, 1 optional regeneration test skipped; 4 workflow regression tests passed separately |
 | Clean configuration checks | 148 passed, 55 data-dependent checks skipped with `SMB_LOCAL_CONFIG=/dev/null` |
+| Hosted CI | Fresh installation, 143 tests, registry checks and five-step example pass; 56 checks skipped for unavailable inputs or local software |
 | Supplementary table check | S4/S5 agree with independently recomputed inputs and 10,000-draw results within `1e-12`; all workbooks match TSVs |
 | CRISPRi numerical comparison | Eight fresh 10,000-bootstrap groups and three BH families match current point estimates, intervals and P values exactly |
 | Precise-edit comparison | All 60,000 distance-contrast draws agree within `9.99e-15`; six tests and BH values agree within `1e-12` |
@@ -85,8 +86,8 @@ ENCODE-rE2G and CRISPR_comparison repository conventions. Source TSV/SVG bytes
 retain significant empty fields and original whitespace.
 
 The draft deposit intentionally omits ablation predictions, ChIP profiles and
-simulation artifacts needed for complete figures. Public downloading and fresh
-environment installation remain untested. AG2 hosted weights have no immutable
+simulation artifacts needed for complete figures. Public downloading remains
+untested while the record is a draft. AG2 hosted weights have no immutable
 checkpoint hash; contact comparisons also change output tracks/assays. MPRA
 fits are in sample. Historical S2f shuffle predictions remain frozen, including
 their documented replay limitation. Manuscript-only discrepancies remain in

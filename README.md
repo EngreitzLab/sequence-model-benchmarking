@@ -30,7 +30,8 @@ It uses included data and needs no model weights or GPU. The recorded example
 run took about 16 seconds on one CPU core, excluding installation.
 
 The analyses have run in an existing Linux environment on Stanford Sherlock.
-A fresh installation of the environment specification remains untested. See
+A fresh Linux installation, unit checks and the example passed
+[GitHub Actions](https://github.com/EngreitzLab/sequence-model-benchmarking/actions/runs/46831174512). See
 [installation](docs/installation.md) for configuration and requirements, and
 [reproduction](docs/reproduction.md) for expected outputs and paper commands.
 

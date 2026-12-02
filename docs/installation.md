@@ -13,10 +13,13 @@ Snakemake, the scientific Python packages, CairoSVG, R 4.5.3 and the R packages
 used by the CRISPRi metrics. Historical local validation used R 4.6.1 with
 separately installed CRAN packages; the pinned conda builds require R 4.5.
 
-The specification passed a Linux dependency solve on 2026-12-01. Fresh
-installation, hosted CI and numerical equivalence under R 4.5.3 remain
-untested; see the [CI diagnosis](reviews/ci_20261201.md). Installation time is
-not yet measured. No GPU is needed for the example or the paper calculations.
+The specification passed a fresh Linux installation in
+[GitHub Actions](https://github.com/EngreitzLab/sequence-model-benchmarking/actions/runs/46831174512)
+on 2026-12-01 (Pacific time). The hosted run passed 143 tests, skipped 56 checks
+requiring unavailable inputs or local software, and completed the small
+example. Complete paper calculations under R 4.5.3 remain untested; see the
+[CI diagnosis](reviews/ci_20261201.md). No GPU is needed for the example or
+the paper calculations.
 
 ## Install and run the example
 
