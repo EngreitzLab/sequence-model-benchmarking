@@ -1,0 +1,284 @@
+{
+ "note": "Dry-run record of every manuscript AG1/Cerberus scoring job, rendered at commit 197f597 by tests/scoring/test_manuscript_invariance.py with placeholder inputs. <ROOT> is the placeholder tree, <REPO> the checkout; PYTHON and INFERENCE_PYTHON are configured interpreters.",
+ "jobs": [
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/centered_K562/scores.tsv",
+   "wildcards": "route=centered_K562",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/centered_K562/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_128kb/scores.tsv",
+   "wildcards": "route=dual_128kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --context 131072 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_128kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_256kb/scores.tsv",
+   "wildcards": "route=dual_256kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --context 262144 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_256kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_512kb/scores.tsv",
+   "wildcards": "route=dual_512kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --context 524288 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/dual_512kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_GM12878/scores.tsv",
+   "wildcards": "route=heldout_GM12878",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002784 --cell-type GM12878 --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_GM12878/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_HCT116/scores.tsv",
+   "wildcards": "route=heldout_HCT116",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002824 --cell-type HCT116 --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --dual-window --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_HCT116/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_Jurkat/scores.tsv",
+   "wildcards": "route=heldout_Jurkat",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie CLO:0007045 --cell-type Jurkat --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_Jurkat/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_WTC11/scores.tsv",
+   "wildcards": "route=heldout_WTC11",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0009747 --cell-type WTC11 --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --dual-window --nan-out-of-context --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/heldout_WTC11/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_gradient",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/gradient/primary_K562/scores.tsv",
+   "wildcards": "route=primary_K562",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_gradient.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --context 1048576 --dual-window-padding 5000 --gradient-checkpointing --dual-window --output '<ROOT>/results/predictions/scoring/alphagenome/gradient/primary_K562/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/element_K562/scores.tsv",
+   "wildcards": "route=element_K562",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center element --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/element_K562/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_128kb/scores.tsv",
+   "wildcards": "route=fixed_128kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center midpoint --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --fixed-context 131072 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_128kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_1mb/scores.tsv",
+   "wildcards": "route=fixed_1mb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center midpoint --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --fixed-context 1048576 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_1mb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_256kb/scores.tsv",
+   "wildcards": "route=fixed_256kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center midpoint --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --fixed-context 262144 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_256kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_512kb/scores.tsv",
+   "wildcards": "route=fixed_512kb",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center midpoint --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --fixed-context 524288 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/fixed_512kb/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_GM12878/scores.tsv",
+   "wildcards": "route=heldout_GM12878",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002784 --cell-type GM12878 --center midpoint --track-indices 132,133,403,404,573 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_GM12878/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_HCT116/scores.tsv",
+   "wildcards": "route=heldout_HCT116",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002824 --cell-type HCT116 --center midpoint --track-indices 136,407,577 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_HCT116/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_Jurkat/scores.tsv",
+   "wildcards": "route=heldout_Jurkat",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie CLO:0007045 --cell-type Jurkat --center midpoint --track-indices 566 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_Jurkat/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_WTC11/scores.tsv",
+   "wildcards": "route=heldout_WTC11",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0009747 --cell-type WTC11 --center midpoint --track-indices 160,431,586 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/heldout_WTC11/scores.tsv'"
+  },
+  {
+   "rule": "inference_alphagenome_permutation",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <ROOT>/reference/track_metadata_human.parquet, <ROOT>/checkpoints/model_all_folds.safetensors, <REPO>/config/scoring/runs.yaml",
+   "output": "<ROOT>/results/predictions/scoring/alphagenome/permutation/primary_K562/scores.tsv",
+   "wildcards": "route=primary_K562",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/alphagenome_permutation.py --pairs '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --metadata '<ROOT>/reference/track_metadata_human.parquet' --checkpoint '<ROOT>/checkpoints/model_all_folds.safetensors' --checkpoint-sha256 8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595 --ontology-curie EFO:0002067 --cell-type K562 --center midpoint --track-indices 571 --n-permutations 10 --permute-width 2000 --seed 42 --permute-batch-size 2 --output '<ROOT>/results/predictions/scoring/alphagenome/permutation/primary_K562/scores.tsv'"
+  },
+  {
+   "rule": "inference_cerberus_pilot",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode pilot --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_GM12878/gradient/scores.tsv",
+   "wildcards": "cohort=heldout_GM12878, method=gradient",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode gradient --cohort heldout_GM12878 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_GM12878/permutation/scores.tsv",
+   "wildcards": "cohort=heldout_GM12878, method=permutation",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode permutation --cohort heldout_GM12878 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_HCT116/gradient/scores.tsv",
+   "wildcards": "cohort=heldout_HCT116, method=gradient",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode gradient --cohort heldout_HCT116 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_HCT116/permutation/scores.tsv",
+   "wildcards": "cohort=heldout_HCT116, method=permutation",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode permutation --cohort heldout_HCT116 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_Jurkat/gradient/scores.tsv",
+   "wildcards": "cohort=heldout_Jurkat, method=gradient",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode gradient --cohort heldout_Jurkat --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_Jurkat/permutation/scores.tsv",
+   "wildcards": "cohort=heldout_Jurkat, method=permutation",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode permutation --cohort heldout_Jurkat --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_WTC11/gradient/scores.tsv",
+   "wildcards": "cohort=heldout_WTC11, method=gradient",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode gradient --cohort heldout_WTC11 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/heldout_WTC11/permutation/scores.tsv",
+   "wildcards": "cohort=heldout_WTC11, method=permutation",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode permutation --cohort heldout_WTC11 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/primary_K562/gradient/scores.tsv",
+   "wildcards": "cohort=primary_K562, method=gradient",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode gradient --cohort primary_K562 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_cerberus_scores",
+   "input": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json, <ROOT>/results/predictions/scoring/cerberus/inference/jobs/pilot/complete.json",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/inference/production/primary_K562/permutation/scores.tsv",
+   "wildcards": "cohort=primary_K562, method=permutation",
+   "resources": "gpu=1, runtime=240, mem_mb=65536, mem=65.54 GB, mem_mib=62500",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 INFERENCE_PYTHON <REPO>/workflow/scripts/scoring/cerberus_score.py --config '<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json' --mode permutation --cohort primary_K562 --output '<ROOT>/results/predictions/scoring/cerberus/inference'"
+  },
+  {
+   "rule": "inference_scoring_primary",
+   "input": "<ROOT>/results/predictions/scoring/alphagenome/permutation/primary_K562/scores.tsv, <ROOT>/results/predictions/scoring/alphagenome/gradient/primary_K562/scores.tsv",
+   "resources": "",
+   "shell": "None"
+  },
+  {
+   "rule": "scoring_prepare_cerberus",
+   "input": "<REPO>/workflow/scripts/scoring/cerberus_prepare.py, <REPO>/workflow/scripts/scoring/cerberus/prepare.py, <ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv, <ROOT>/reference/hg38.fa, <ROOT>/reference/gencode.v46.annotation.parquet, <REPO>/resources/reference/scoring/cerberus_candidate_tracks.tsv, <REPO>/resources/reference/scoring/cerberus_experiments.json, <REPO>/resources/reference/scoring/cerberus_params.json, <ROOT>/checkpoints/cerberus/f0c0/model_best.pth, <ROOT>/checkpoints/cerberus/f1c0/model_best.pth, <ROOT>/checkpoints/cerberus/f2c0/model_best.pth, <ROOT>/checkpoints/cerberus/f3c0/model_best.pth, <ROOT>/checkpoints/cerberus/f4c0/model_best.pth, <ROOT>/checkpoints/cerberus/f5c0/model_best.pth, <ROOT>/checkpoints/cerberus/f6c0/model_best.pth, <ROOT>/checkpoints/cerberus/f7c0/model_best.pth, <ROOT>/baskerville/seqnn.py, <ROOT>/baskerville/dataset.py, <ROOT>/baskerville/blocks.py, <ROOT>/baskerville/layers.py",
+   "output": "<ROOT>/results/predictions/scoring/cerberus/prepared/run_config.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/scoring/cerberus_prepare.py --cohort 'primary_K562=<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --cohort 'heldout_GM12878=<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv' --cohort 'heldout_HCT116=<ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv' --cohort 'heldout_Jurkat=<ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv' --cohort 'heldout_WTC11=<ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv' --fasta '<ROOT>/reference/hg38.fa' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --candidate-tracks <REPO>/resources/reference/scoring/cerberus_candidate_tracks.tsv --experiments <REPO>/resources/reference/scoring/cerberus_experiments.json --params <REPO>/resources/reference/scoring/cerberus_params.json --checkpoint '<ROOT>/checkpoints/cerberus/f0c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f0c0/model_best.pth=172e162ca2660887f107e183f4eaf38b537f813402627488fae0c53829519014' --checkpoint '<ROOT>/checkpoints/cerberus/f1c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f1c0/model_best.pth=26b043ec6eb8c77dffa5d193c9675ac2935ecb87cd264a19c8330ff7c25f85b3' --checkpoint '<ROOT>/checkpoints/cerberus/f2c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f2c0/model_best.pth=bfabf9d1ee570cb0cca58473996a9db94bd42435e3e5428efa7bb3eb8b4adf43' --checkpoint '<ROOT>/checkpoints/cerberus/f3c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f3c0/model_best.pth=a304f84d93505ed4b967e3b779adab3d639b29c4cc0d6981414d010658d3637b' --checkpoint '<ROOT>/checkpoints/cerberus/f4c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f4c0/model_best.pth=dc41749c09d7be547f3ab0a957d97a0781e43d22408adfa308afd59148ece7b8' --checkpoint '<ROOT>/checkpoints/cerberus/f5c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f5c0/model_best.pth=99690c29d675af23a992661969aac18fa1edcd6710cda42d8e3cea43b80c40dd' --checkpoint '<ROOT>/checkpoints/cerberus/f6c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f6c0/model_best.pth=79ead4130b98b01d6ebd7b486d47d36a27b0227cd7a8ffab2b82dc7bb57f6e1a' --checkpoint '<ROOT>/checkpoints/cerberus/f7c0/model_best.pth' --checkpoint-sha256 '<ROOT>/checkpoints/cerberus/f7c0/model_best.pth=dd89562d5fc65a3c3a8ee444c1ea81aacd44c78ea36a2ddcf03630bdb8c990c4' --baskerville-src '<ROOT>/baskerville' --output-dir '<ROOT>/results/predictions/scoring/cerberus/prepared'"
+  },
+  {
+   "rule": "scoring_prepare_heldout_pairs",
+   "input": "<ROOT>/data/crispri_heldout_benchmark_v1/heldout_crispri_benchmark.tsv.gz",
+   "output": "<ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/scoring/prepare_crispri_pairs.py --benchmark '<ROOT>/data/crispri_heldout_benchmark_v1/heldout_crispri_benchmark.tsv.gz' --split-cell-type --output <ROOT>/results/predictions/scoring/inputs/heldout"
+  },
+  {
+   "rule": "scoring_prepare_inputs",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_GM12878.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_HCT116.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_Jurkat.tsv, <ROOT>/results/predictions/scoring/inputs/heldout_WTC11.tsv, <ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv",
+   "resources": "",
+   "shell": "None"
+  },
+  {
+   "rule": "scoring_prepare_primary_pairs",
+   "input": "<ROOT>/data/crispri_k562_benchmark_v1/k562_crispri_benchmark.tsv.gz",
+   "output": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/scoring/prepare_crispri_pairs.py --benchmark '<ROOT>/data/crispri_k562_benchmark_v1/k562_crispri_benchmark.tsv.gz' --output '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv'"
+  },
+  {
+   "rule": "scoring_prepare_reachable_pairs",
+   "input": "<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv, <ROOT>/reference/gencode.v46.annotation.parquet",
+   "output": "<ROOT>/results/predictions/scoring/inputs/prefilter/K562_pairs_input_reachable_512kb.tsv",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/scoring/prepare_crispri_pairs.py --prefilter-from '<ROOT>/results/predictions/scoring/inputs/primary_K562.tsv' --annotation '<ROOT>/reference/gencode.v46.annotation.parquet' --output-dir <ROOT>/results/predictions/scoring/inputs/prefilter"
+  }
+ ]
+}

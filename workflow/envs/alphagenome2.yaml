@@ -1,0 +1,22 @@
+# AlphaGenome 2 hosted-API client: the call stage of the AG2 cohort scorers and
+# the conditioning preparation (anndata and the client's from_anndata check).
+# Direct packages of the environment that ran the research Task 15 and Task 16
+# AG2 calls (Python 3.12, alphagenome 2.0.0); transitive pins and plotting
+# packages of that environment are omitted. Fresh solve untested.
+# Plans and score reductions run in analysis.yaml and do not need this client.
+name: smb-alphagenome2
+channels: [conda-forge, nodefaults]
+dependencies:
+  - python=3.12
+  - numpy=2.4.3
+  - pandas=2.3.3
+  - scipy=1.17.1
+  - pyarrow=23.0.1
+  - pyyaml=6.0.3
+  - pip
+  - pip:
+      - alphagenome==2.0.0
+      - anndata==0.12.10
+      - grpcio==1.84.0
+      - protobuf==7.36.2
+      - h5py==3.14.0

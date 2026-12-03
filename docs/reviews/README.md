@@ -22,6 +22,7 @@ instructions. For current usage, see [reproduction](../reproduction.md),
 - [Pre-submission scientific review](pre_submission_scientific_review.md)
 - [Pre-submission portability review](pre_submission_portability_review.md)
 - [Pre-submission implementation and verification](pre_submission_updates_20261201.md)
+- [GPU parity of the AG1 and Cerberus adapters](gpu_parity_20261202.md)
 
 The underlying reports retain their execution history. Scientific limitations
 that still affect reproduction are also stated in the current benchmark guides.

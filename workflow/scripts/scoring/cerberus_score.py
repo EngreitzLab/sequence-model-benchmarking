@@ -6,7 +6,10 @@ Port of the frozen Task 14 scorer (``code/score_task14_cerberus.py``, sha256
 and ``finish`` and the SQLite unit store are unchanged; sequence extraction
 and exon weights call the shared ``scoring.sequence``/``scoring.annotation``
 functions, which return identical values. Configuration comes from
-``cerberus_prepare.py``. Runs inside the Cerberus runtime (Baskerville
+``cerberus_prepare.py``. Gradient categories are looked up through the
+cohort's configured ``cell`` (for the manuscript cohorts the same key as the
+frozen scorer's ``cohort.split("_", 1)[1]``), so user cohorts with any name
+use the same code. Runs inside the Cerberus runtime (Baskerville
 ``7d4973e``, torch 2.11.0+cu128); see ``workflow/envs/cerberus.md``.
 
 Definitions (paper M3):
@@ -185,7 +188,7 @@ def run_gradient(
             weights = exon_weights(gene["exons"], start)
             if not np.any(weights):
                 raise ValueError("Empty exon target")
-            groups = config["cells"][cohort.split("_", 1)[1]]["gradient_groups"]
+            groups = config["cells"][config["cohorts"][cohort]["cell"]]["gradient_groups"]
             matrix = group_matrix(groups, config["track_indices"], gene["strand"])
             contribution, member_sums, checks = ensemble.gradient(
                 sequence, weights, matrix, check=pilot and save_count == 0

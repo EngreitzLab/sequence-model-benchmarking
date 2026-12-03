@@ -1,0 +1,38 @@
+{
+  "step": "scoring.build_cerberus_track_table",
+  "fetched_utc": "2026-12-02T16:08:57+00:00",
+  "source": {
+    "targets": "targets_human.txt",
+    "targets_sha256": "5b6ca012517de02733b1a948fbe1a9f47e9961842ca62c1177b452cdff80fd1f",
+    "targets_url": "https://raw.githubusercontent.com/calico/baskerville/7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61/releases/cerberus/targets_human.txt",
+    "baskerville_commit": "7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61",
+    "metadata": "https://www.encodeproject.org REST API (/files/<accession>, /experiments/<accession>)"
+  },
+  "selection": "assay == 'rna' and identifier starts with 'ENCFF' (group encode-rna)",
+  "output": {
+    "file": "cerberus_rna_tracks.tsv",
+    "sha256": "2e7d020a4f09fdde7784262034a9b7537a559dbc20a2a7929825036155ff7de3",
+    "bytes": 390391,
+    "rows": 1446,
+    "descriptions": 667,
+    "experiments": 862,
+    "files": 862
+  },
+  "counts": {
+    "file_status": {
+      "released": 848,
+      "revoked": 14
+    },
+    "assay_title": {
+      "total RNA-seq": 865,
+      "polyA plus RNA-seq": 581
+    },
+    "perturbed_experiments": 140
+  },
+  "code_sha256": {
+    "workflow/scripts/scoring/build_cerberus_track_table.py": "64394fc65228d392ba5d15df9dea32f6c05a07492fbcff815153e39339ce0d31",
+    "workflow/scripts/scoring/cerberus/prepare.py": "cc8effe5541070e91a7ee10e02182075d3b729e6992eea2b91da5d621bd0ab34"
+  },
+  "python": "3.12.13",
+  "pandas": "2.3.3"
+}

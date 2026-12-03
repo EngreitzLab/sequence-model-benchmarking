@@ -10,6 +10,15 @@ The existing `requires_data` skip applies when the configured release root
 is absent, so CI can run without downloaded releases. Optional inference
 design sources retain explicit source-availability skips.
 
+Some scoring and sequence-edit parity tests read local data and skip when it
+is absent: the research workspace under `research_root` in `config/local.yaml`
+(`tests/scoring/test_ag2_parity.py`, the full reduction in
+`tests/sequence_edits/test_ag2_sequence_edits.py`), the hg38 FASTA, and the
+released sequence-edit artifacts with local references
+(`tests/sequence_edits/test_edit_cohort_equivalence.py`). Task 16 data are
+unpublished and never copied into the repository; those checks run only
+where the research workspace is mounted.
+
 Full MPRA sequence-hash reports and the 15-condition ablation preparation
 audit are additional CPU audits, outside the paper-statistics target.
 They skip only when their entire directory is absent under the configured

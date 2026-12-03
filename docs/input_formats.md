@@ -80,6 +80,59 @@ Generated observations retain `score__<predictor>`, `status__<predictor>`,
 distinct from an imputed zero. Feature analyses and S5 agreement use their own
 cohorts, defined in the benchmark configuration.
 
+## User cohort pairs
+
+`prepare_crispri_pairs.py --generic` converts a user table for the
+[new-data scoring route](scoring_new_data.md). One row is one element-gene
+pair in one cell type. Two formats are accepted:
+
+| Format | Required fields | Gene identifier |
+|---|---|---|
+| EPCrisprBenchmark | `chrom` (string), `chromStart`, `chromEnd` (integers, GRCh38), `name` (element identifier) | `measuredGeneEnsemblId`, or else `measuredGeneSymbol` resolved to a unique GENCODE v46 gene |
+| Scorer | `element_chr`, `element_start`, `element_end`, `element_id` | `gene_id` (Ensembl) |
+
+A table with all scorer fields is used as given; partial scorer fields are
+an error. Labels (`Regulated`, `Significant`, `EffectSize`, ...) are optional,
+so genome-wide candidate pairs are valid. Every input column and the row
+order are kept. The output adds or normalizes the scorer fields; `gene_id`
+is version-stripped. Preparation stops on missing values, non-integer
+coordinates, `end < start`, duplicate `element_chr, element_start,
+element_end, gene_id` keys, unresolved or ambiguous symbols, a `CellType`
+column that differs from the cohort label, or a table in which no gene is
+in GENCODE v46. Zero-length elements are kept. Genes absent from GENCODE v46
+are counted and later omitted by the scorers.
+
+## User sequence edits
+
+`prepare_edits.py` checks a user edit table for the
+[new-edit scoring route](scoring_new_edits.md). One row is one edit of the
+hg38 reference, read as text (empty cells stay empty strings).
+
+| Field | Required | Meaning |
+|---|---|---|
+| `edit_id` | Yes | Unique, non-empty, no tabs or newlines |
+| `chrom`, `start`, `end` | Yes | hg38 reference interval, 0-based half-open; `start == end` inserts before `start` |
+| `ref` | Yes | The reference bases of the interval, uppercase; must equal the FASTA; empty for an insertion |
+| `alt` | Yes | The replacement, uppercase `A`, `C`, `G`, `T` or `N`; empty for a deletion; any length, so indels and cassette swaps are one row |
+| `measuredGeneEnsemblId` or `measuredGeneSymbol` | One of them | Target gene. Ensembl IDs are version-stripped; symbols must name exactly one GENCODE v46 gene, as for [user cohort pairs](#user-cohort-pairs) |
+| `edit_site` | No | 0-based coordinate on which `anchor: edit` centres the inputs; default `start` |
+
+Other columns pass through to every output. Preparation stops on a missing
+field, a duplicate `edit_id`, non-integer coordinates, an interval outside the
+chromosome, a `ref` that differs from the FASTA, an empty `ref` and `alt`,
+lower-case or non-nucleotide bases, unresolved or ambiguous symbols, or a
+table in which no gene is in GENCODE v46. A gene absent from GENCODE v46 keeps
+its row with `failure_reason = missing_annotation`. Columns named like the
+added fields (`gene_id`, `gene_symbol`, `gene_chrom`, `gene_strand`,
+`gene_start`, `gene_end`, `gene_tss`, `exon_bp`, `anchor_position`,
+`failure_reason`) are errors.
+
+Length changes follow the manuscript: the input keeps its left boundary and
+native sequence is extended or trimmed at the right. An edit whose
+replacement and native flank do not fit the input is out of wrapper: it is
+ineligible and keeps reference-only diagnostics. Every assembly first
+rebuilds the reference from an identity edit and stops if it differs.
+
 ## Sequence-edit predictions
 
 `sequence_edits_predictions_v1/member_sums.tsv.gz` has one row per

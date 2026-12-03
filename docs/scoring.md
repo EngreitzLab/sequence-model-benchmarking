@@ -1,11 +1,20 @@
 # CRISPRi sequence-model scoring
 
 The repository owns CRISPRi input construction, AlphaGenome permutation and
-RNA-gradient scorers, and the eight-checkpoint Cerberus scorer. Downstream
+RNA-gradient scorers, the eight-checkpoint Cerberus scorer and the AlphaGenome 2
+hosted-API permutation and RNA-gradient scorers. Downstream
 paper targets consume released scores and never invoke these GPU routes.
 `config/scoring/runs.yaml` pins the historical AlphaGenome routes, including
 context sweeps and heldout raw-track definitions. `config/scoring/local.example.yaml`
 shows external reference/model settings; source research code is unnecessary.
+New enhancer-gene tables run the same AG1 and Cerberus scorers as user
+cohorts with their own pairs, ontology and Cerberus biosample, and the AG2
+hosted-API scorers with their own condition or conditioning cells and API keys
+([scoring new data](scoring_new_data.md)). Cohort rules
+write under `results/predictions/scoring/cohorts/`, and
+`tests/scoring/test_manuscript_invariance.py` checks that the manuscript
+commands are unchanged. The same cohort file can hold `edit_cohorts` for
+sequence edits at any locus ([scoring new sequence edits](scoring_new_edits.md)).
 
 ## Score contracts
 
@@ -15,6 +24,8 @@ shows external reference/model settings; source research code is unnecessary.
 | AG RNA-gradient | Mean natural log exon sum across strand-matched RNA tracks; absolute channel-summed input times gradient; normalized Gaussian weighting (2,400 bp, sigma 300), divided by whole-window mean+1e-10 |
 | Cerberus permutation | 786,432 bp input; inverse sum-sqrt transform per RNA track; 32 bp exon-overlap weights; average checkpoints/categories before LFC; ten frozen shuffles shared by all eight checkpoints |
 | Cerberus RNA-gradient | Differentiate mean natural log of eight-checkpoint mean category sums; combine signed checkpoint gradients before absolute channel sum; Gaussian and window normalization as AG |
+| AG2 permutation | AG1 geometry, seed stream and shuffles; 262,144 bp windows become 524,288 bp; `predict_sequence` RNA arms sum one named track over the exon union, `predict_variant` single-cell arms take the target gene's gene-strand channel mean; AG1 LFC and orientation |
+| AG2 RNA-gradient | Server-centred 1,048,576 bp TSS window, server-chosen tracks and objective `log(mean_t S_t + 1e-6)`, mean-centred gradient x input; absolute channel sum, Gaussian and window normalization and context rule as AG |
 
 RNA tracks, geometry and chromosome-edge padding are explicit in
 `workflow/scripts/scoring/{tracks,annotation,geometry,sequence}.py`.
@@ -39,6 +50,19 @@ ENCSR450EXF. WTC11 gradients retain both ENCSR450EXF and ENCSR673UKZ.
 RNA inverse transform is `((y+1)^2-1)/scale`,
 with scale 0.3. Checkpoint files f0c0-f7c0, parameters, download URLs/checksums
 and inspected Baskerville source hashes are recorded in `resources/reference/scoring/`.
+These manuscript categories are preset data (`cerberus/prepare.py`
+`MANUSCRIPT_CELLS`) and equal the general category rule for the five
+descriptions, apart from the WTC11 permutation restriction. User cohorts
+apply that rule to `cerberus_rna_tracks.tsv`, the ENCODE RNA-seq tracks of
+the human head built by `build_cerberus_track_table.py` (provenance in
+`cerberus_rna_tracks.provenance.json`).
+
+The AG2 requests, arms and post-call steps are specified in
+[scoring new data](scoring_new_data.md#alphagenome-2). The deposited AG2 scores
+(`alphagenome2_crispri_scores_v1`) are frozen research Task 15 outputs; their
+settings are the `alphagenome2` presets of `config/scoring/runs.yaml`, which a
+user cohort can repeat with its own API key. No AG2 call is part of a
+manuscript route.
 
 ## Execution routes
 
@@ -52,10 +76,16 @@ snakemake -s workflow/Snakefile -c1 scoring_prepare_cerberus
 snakemake -s workflow/Snakefile -n inference_cerberus_pilot
 ```
 
+Cerberus GPU rules run `software.cerberus_command` when set, otherwise
+`software.inference_python`; the validated Cerberus runtime (torch
+2.11.0+cu128 in an Apptainer image) is recorded in
+[workflow/envs/cerberus.md](../workflow/envs/cerberus.md).
 Use a scheduler profile or allocation suitable for each GPU route. Rule
 resources describe 64 GB host memory and four hours; full 1 Mb AG gradients
-require the historically validated H200 class. GPU execution of these
-adapters remains untested. The environment specifications record existing
+require the historically validated H200 class. On H200 subsets, these
+adapters reproduced the released scores within float32/bf16 rounding
+([GPU parity](reviews/gpu_parity_20261202.md)); H100 and the user cohort
+routes are untested. The environment specifications record existing
 versions; fresh installation has not been tested.
 
 AG resumes bind input, checkpoint and scorer code hashes. The FASTA uses its
@@ -81,8 +111,8 @@ CPU stub models check reductions against independent analytic calculations.
 `verify_saved_outputs.py` additionally reconstructs historical pair inputs,
 windows, eligibility, category selection and frozen shuffles. Its source map
 requires the research workspace and is never used by paper or inference
-rules. GPU equivalence of the adapters remains untested; CPU geometry checks
-cannot establish numerical network parity. Historical comparison reports
+rules. CPU geometry checks cannot establish numerical network parity; the
+GPU subset comparison is in [GPU parity](reviews/gpu_parity_20261202.md). Historical comparison reports
 are indexed under [release maintenance](maintenance.md).
 
 ## Regeneration boundaries

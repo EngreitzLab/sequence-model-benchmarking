@@ -55,6 +55,8 @@ retain explicit `NOT_IN_DEPOSIT` locations in the manifest; complete-paper
 commands require them separately.
 
 AG2 records identify the hosted client, model selection and production metadata.
+The AG2 CRISPRi request settings are the `alphagenome2.presets` of
+`config/scoring/runs.yaml`; [scoring new data](scoring_new_data.md) lists each call.
 An immutable server checkpoint checksum was not supplied. AG2 Car2 uses imputed
 ES-E14 contact, while AG1 uses mESC; HCT116 also differs in assay/library between
 versions. These comparisons do not isolate model-version effects on a matched

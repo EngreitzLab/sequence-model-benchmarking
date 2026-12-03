@@ -16,7 +16,9 @@ dependencies:
   - setuptools=84.0.0
 # AlphaGenome Python source: genomicsxai/alphagenome-pytorch
 # revision 0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1.
-# Cerberus Python source: calico/baskerville
-# revision 7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61.
 # Select a PyTorch/CUDA distribution compatible with the target GPU/driver.
-# The inspected stack was torch 2.5.1+cu124; CUDA solving is intentionally unresolved.
+# The inspected AlphaGenome stack was torch 2.5.1+cu124; CUDA solving is
+# intentionally unresolved.
+# Cerberus (calico/baskerville 7d4973ea33d9ecd39a4c3c7b8afd747bd5e6dd61) ran in a
+# separate runtime, torch 2.11.0+cu128 inside an Apptainer image, not in this
+# environment: see cerberus.md and software.cerberus_command.

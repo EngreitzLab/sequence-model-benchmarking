@@ -14,6 +14,15 @@
     # Fixed-context permutation input (pairs reachable at <= 524,288 bp)
     python workflow/scripts/scoring/prepare_crispri_pairs.py --prefilter-from K562_pairs_input.tsv \
         --annotation gencode.v46.annotation.parquet --output-dir prefilter/
+
+    # Generic mode for user cohorts: any EPCrisprBenchmark-format table (labels
+    # optional; gene symbols resolved when measuredGeneEnsemblId is absent) or a
+    # table already in scorer format. Writes provenance.json beside the output.
+    python workflow/scripts/scoring/prepare_crispri_pairs.py --generic \
+        --benchmark my_pairs.tsv.gz --annotation gencode.v46.annotation.parquet \
+        --expect-cell-type K562 --output cohorts/my_cohort/inputs/pairs.tsv
+
+The manuscript modes (first three examples) are unchanged by ``--generic``.
 """
 
 from __future__ import annotations
@@ -26,8 +35,15 @@ sys.path[0] = str(Path(__file__).resolve().parents[1])
 
 import pandas as pd  # noqa: E402
 
+from common import provenance  # noqa: E402
 from scoring.annotation import load_genes  # noqa: E402
-from scoring.pairs import prefilter_reachable, prepare_pairs, split_by_cell_type  # noqa: E402
+from scoring.pairs import (  # noqa: E402
+    PairsError,
+    prefilter_reachable,
+    prepare_generic_pairs,
+    prepare_pairs,
+    split_by_cell_type,
+)
 
 
 def main(argv=None):
@@ -39,7 +55,36 @@ def main(argv=None):
     p.add_argument("--annotation", type=Path)
     p.add_argument("--max-tier", type=int, default=524288)
     p.add_argument("--output-dir", type=Path)
+    p.add_argument("--generic", action="store_true",
+                   help="User-cohort table (EPCrisprBenchmark or scorer format), validated strictly")
+    p.add_argument("--expect-cell-type", default=None,
+                   help="With --generic: required value of an existing CellType column")
     args = p.parse_args(argv)
+
+    if args.generic:
+        if args.prefilter_from or args.split_cell_type:
+            p.error("--generic cannot be combined with --prefilter-from or --split-cell-type")
+        if not (args.benchmark and args.output):
+            p.error("--generic needs --benchmark and --output")
+        table = pd.read_csv(args.benchmark, sep="\t")
+        try:
+            pairs, report = prepare_generic_pairs(table, args.annotation, args.expect_cell_type)
+        except PairsError as error:
+            raise SystemExit(f"{args.benchmark.name}: {error}") from None
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        pairs.to_csv(args.output, sep="\t", index=False)
+        print(f"{args.output}: {len(pairs)} rows; {report}")
+        provenance.write(
+            args.output.parent,
+            step="scoring.prepare_crispri_pairs.generic",
+            inputs={"pairs": args.benchmark,
+                    **({"annotation": args.annotation} if args.annotation else {})},
+            outputs={"pairs": args.output},
+            parameters={"expect_cell_type": args.expect_cell_type, **report},
+            code=[Path(__file__), *(Path(__file__).parent / n for n in ("pairs.py", "annotation.py"))],
+            packages=("pandas",),
+        )
+        return
 
     if args.prefilter_from:
         if not (args.annotation and args.output_dir):

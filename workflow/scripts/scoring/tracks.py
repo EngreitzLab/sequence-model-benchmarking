@@ -81,3 +81,39 @@ def permutation_gene_tracks(info: dict[int, TrackInfo], gene_strand: str) -> lis
     if gene_strand not in ("+", "-"):
         raise ValueError(f"Gene strand must be '+' or '-', got {gene_strand!r}")
     return [i for i in sorted(info) if info[i].strand in (".", gene_strand)]
+
+
+class TrackSelectionError(ValueError):
+    """The manuscript track rule does not determine tracks for an ontology."""
+
+
+def permutation_rule(tracks: list[TrackInfo]) -> tuple[list[int], str]:
+    """Manuscript permutation tracks within one ontology: ``(indices, rule)``.
+
+    The ontology's single unstranded RNA-seq track is used for every gene
+    (``single_unstranded``; K562 571, GM12878 573, HCT116 577, Jurkat 566,
+    WTC11 586). Without an unstranded track, all stranded tracks are passed
+    and each gene uses its strand-matched subset (``gene_strand``). Several
+    unstranded tracks, or stranded tracks covering only one strand, leave the
+    choice to the user.
+    """
+    unstranded = [t.index for t in tracks if t.strand == "."]
+    if len(unstranded) == 1:
+        return unstranded, "single_unstranded"
+    if len(unstranded) > 1:
+        raise TrackSelectionError(
+            f"Several unstranded RNA-seq tracks {unstranded}; set the permutation tracks explicitly")
+    stranded = [t for t in tracks if t.strand in ("+", "-")]
+    missing = [s for s in ("+", "-") if not any(t.strand == s for t in stranded)]
+    if missing:
+        raise TrackSelectionError(
+            f"No unstranded track and no stranded track for {missing}-strand genes; "
+            "set the permutation tracks explicitly")
+    return sorted(t.index for t in stranded), "gene_strand"
+
+
+def gradient_strands_served(tracks: list[TrackInfo]) -> None:
+    """Raise unless the gradient's strand-matched set is non-empty for both strands."""
+    for gene_strand in ("+", "-"):
+        if not strand_matched(tracks, gene_strand):
+            raise TrackSelectionError(f"No RNA-seq track serves {gene_strand}-strand genes")

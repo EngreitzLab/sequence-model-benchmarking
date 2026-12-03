@@ -31,3 +31,15 @@ gradient:
   heldout_HCT116: {cohort: heldout_HCT116, cell: HCT116, context: 1048576, dual: true, nan_out_of_context: false}
   heldout_Jurkat: {cohort: heldout_Jurkat, cell: Jurkat, context: 1048576, dual: true, nan_out_of_context: true}
   heldout_WTC11: {cohort: heldout_WTC11, cell: WTC11, context: 1048576, dual: true, nan_out_of_context: true}
+# AlphaGenome 2 (hosted API, client alphagenome 2.0.0, ModelVersion.ALL_FOLDS).
+# Settings of the deposited alphagenome2_crispri_scores_v1 tables (research
+# Task 15: gradient r1 2026-11-18, permutation r3 2026-11-20). They are not
+# rule routes: a user cohort with `ag2: {preset: <name>}` and the named
+# scorer input as its pairs repeats them (docs/scoring_new_data.md).
+alphagenome2:
+  presets:
+    primary_K562: {pairs: primary_K562, cell_type: K562, arms: [proxy_rna], condition: 'EFO:0002067', proxy_rna_track: {protocol: polyA plus RNA-seq-encode-paired-ended, strand: '.'}}
+    heldout_GM12878: {pairs: heldout_GM12878, cell_type: GM12878, arms: [proxy_rna], condition: 'EFO:0002784', proxy_rna_track: {protocol: polyA plus RNA-seq-encode-paired-ended, strand: '.'}}
+    heldout_HCT116: {pairs: heldout_HCT116, cell_type: HCT116, arms: [proxy_rna], condition: 'EFO:0002824', proxy_rna_track: {protocol: polyA plus RNA-seq-encode-paired-ended, strand: '.'}}
+    heldout_Jurkat: {pairs: heldout_Jurkat, cell_type: Jurkat, arms: [proxy_rna], condition: 'CLO:0007045', proxy_rna_track: {protocol: polyA plus RNA-seq-encode-single-ended, strand: '.'}}
+    heldout_WTC11: {pairs: heldout_WTC11, cell_type: WTC11, arms: [proxy_rna], condition: 'EFO:0009747', proxy_rna_track: {protocol: total RNA-seq-encode-paired-ended, strand: '.'}}

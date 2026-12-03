@@ -1,0 +1,6 @@
+# Sequence-edit fixtures
+
+| File | Contents and source |
+|---|---|
+| `swap_measurements.tsv`, `swap_construct_predictions.tsv` | Hand-made SWAP-seq weighting inputs; expected values in `tests/expected/sequence_edits/README.md` |
+| `ag2_task15_profile_crops.npz`, `ag2_task15_constructs.json` | Research Task 15 AG2 profiles (`sp_AlphaGenome/results/task15_alphagenome2/r1_20261118/task12/{ve,swap}_ag2/profiles/`, read only) for two constructs: the Variant-EFFECTS promoter insertion `chr10:81107165:G>GAAGTAGGC` (8 bp inserted inside the THP-1 CAGE window) and the SWAP-seq construct `chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417` (161 bp replaced by the 71 bp cassette across the PPIF TSS and exon 1). For each reference and alternate input, orientation and condition label the npz keeps only the native positions the reduction reads (the mask, its aligned alternate image and the insertion pool) and only the read column; `test_ag2_sequence_edits.py` rebuilds full arrays with zeros elsewhere. The JSON holds the released allele rows and associations, the reduced request tracks, the deposited `<study>_selected_tracks.tsv` rows and the deposited `ag2_prime_editing_v1` member sums of the two constructs (8 rows, exact floats) |

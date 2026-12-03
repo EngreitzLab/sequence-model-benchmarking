@@ -7,6 +7,8 @@ study-specific CCC summaries for nine model/readout series.
 The comparison is confined to one gene in THP-1 cells. CD14 monocyte RNA is a
 proxy readout. Edits sharing a locus are not independent evidence of transfer
 to new genes or cell types.
+[Scoring new sequence edits](../scoring_new_edits.md) applies the AG1,
+Cerberus and AG2 methods to edits at other loci with the RNA readout.
 
 ## Sources and release contracts
 
@@ -153,7 +155,7 @@ comparisons). Native-profile resume/reduction tests use a clearly identified
 CPU mock backend; they do not validate model predictions. Resume signatures
 hash checkpoint contents (all SavedModel files for Enformer), params and
 backend code. Reduction requires the bound manifest SHA and writes a SHA256
-audit for every consumed profile. GPU inference with these adapters remains untested. Cerberus, Borzoi and
+audit for every consumed profile. The AG1 and Cerberus adapters reproduced the released member sums on GPU for three constructs per study ([GPU parity](../reviews/gpu_parity_20261202.md)); Borzoi and Enformer remain untested on GPU. Cerberus, Borzoi and
 Enformer require their compatible model libraries and checkpoints; source
 implementation revisions not recorded in saved metadata remain unresolved.
 
@@ -179,6 +181,15 @@ provenance and selected-track records. AG2 used hosted `ALL_FOLDS` with client
 model selection and does not identify released weights. No immutable hosted
 weights hash is available. The existing AG1 artifacts remain inputs without
 rescoring. Package import copies AG2 records byte for byte.
+
+`inference_sequence_edits_ag2_{prepare,calls,reduce}` repeat this run through
+the hosted API with your own key: AG2 manifests on the AG1 inputs with the
+deposited request tracks, one `ag2_profiles.py` job per condition label
+(`thp1`, `cd14`) and the Task 15 reduction to `member_sums.parquet`. Reducing
+all 2,892 saved research profiles with this code reproduces both deposited
+member-sum tables bitwise. These rules never feed publication targets.
+Sequence edits at other loci use the RNA readout only:
+[scoring new sequence edits](../scoring_new_edits.md).
 
 S5a/b use all predictors' shared eligible K562 intersection (6,182 links,
 418 positives), separately from Figure 1's zero-imputed cohort. S5c/d use the

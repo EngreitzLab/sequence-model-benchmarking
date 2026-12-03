@@ -65,7 +65,12 @@ simulation artifacts. With those additional inputs, `paper_statistics` and
 predictions. [Input formats](docs/input_formats.md)
 describes the tables and example files. [Scoring](docs/scoring.md) describes
 CRISPRi inference; the other benchmark guides describe their inference routes.
-GPU execution of the repository's inference adapters remains unvalidated.
+To score a new enhancer-gene dataset with the manuscript methods, see
+[scoring new data](docs/scoring_new_data.md); for sequence edits at any locus,
+see [scoring new sequence edits](docs/scoring_new_edits.md).
+GPU parity of the AG1 and Cerberus CRISPRi scoring and sequence-edit adapters
+was checked on subsets ([review](docs/reviews/gpu_parity_20261202.md)); the
+other inference adapters remain unvalidated on GPU.
 
 ## Repository organization
 

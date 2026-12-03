@@ -1,0 +1,543 @@
+{
+ "ve": {
+  "allele_id": "chr10:81107165:G>GAAGTAGGC",
+  "allele_file": "variant_effects_alleles.tsv",
+  "allele_row": {
+   "allele_id": "chr10:81107165:G>GAAGTAGGC",
+   "edit_id": "chr10:81107165:G>GAAGTAGGC",
+   "kind": "promoter",
+   "hg19_start": "81107165",
+   "hg19_ref": "G",
+   "hg19_alt": "GAAGTAGGC",
+   "hg38_start": "79347410",
+   "hg38_ref": "",
+   "hg38_alt": "AAGTAGGC",
+   "anchor_hg19": "81107165",
+   "anchor_hg38": "79347409"
+  },
+  "association": {
+   "allele_id": "chr10:81107165:G>GAAGTAGGC",
+   "edit_id": "chr10:81107165:G>GAAGTAGGC",
+   "reference_start": 78823121,
+   "reference_sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb",
+   "alternate_sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0",
+   "edit_in_effective_context": true,
+   "edit_in_wrapper_input": true,
+   "tss_deleted": false,
+   "observed": true
+  },
+  "conditions": {
+   "thp1": {
+    "condition": "EFO:0001253",
+    "heads": [
+     "CAGE"
+    ],
+    "tracks": {
+     "CAGE": [
+      "EFO:0001253_hCAGE-fantom|+",
+      "EFO:0001253_hCAGE-fantom|-"
+     ]
+    }
+   },
+   "cd14": {
+    "condition": "UBERON:0000178_CL:0001054",
+    "heads": [
+     "RNA_SEQ"
+    ],
+    "tracks": {
+     "RNA_SEQ": [
+      "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|+",
+      "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|-"
+     ]
+    }
+   }
+  },
+  "sequences": [
+   {
+    "sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb"
+   },
+   {
+    "sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0"
+   }
+  ],
+  "readouts": {
+   "cage": {
+    "label": "thp1",
+    "head": "cage",
+    "tracks": [
+     "EFO:0001253_hCAGE-fantom|+",
+     "EFO:0001253_hCAGE-fantom|-"
+    ]
+   },
+   "rna": {
+    "label": "cd14",
+    "head": "rna_seq",
+    "tracks": [
+     "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|+"
+    ]
+   }
+  },
+  "selected_tracks": [
+   {
+    "condition_label": "thp1",
+    "condition": "EFO:0001253",
+    "head": "cage",
+    "column": "0",
+    "name": "EFO:0001253_hCAGE-fantom",
+    "strand": "+",
+    "ag1_equivalent": "148",
+    "assay": "hCAGE",
+    "data_source": "fantom",
+    "endedness": "",
+    "imputation_mode": "observed",
+    "biosample_name": "THP-1",
+    "data_pipeline": "fantom"
+   },
+   {
+    "condition_label": "thp1",
+    "condition": "EFO:0001253",
+    "head": "cage",
+    "column": "1",
+    "name": "EFO:0001253_hCAGE-fantom",
+    "strand": "-",
+    "ag1_equivalent": "421",
+    "assay": "hCAGE",
+    "data_source": "fantom",
+    "endedness": "",
+    "imputation_mode": "observed",
+    "biosample_name": "THP-1",
+    "data_pipeline": "fantom"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "0",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": ".",
+    "ag1_equivalent": "560",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "1",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": "+",
+    "ag1_equivalent": "41",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "2",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": "-",
+    "ag1_equivalent": "312",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "3",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-gtex-paired-ended",
+    "strand": ".",
+    "ag1_equivalent": "",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "recount3",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "recount3"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "dnase",
+    "column": "0",
+    "name": "UBERON:0000178_CL:0001054_DNase-seq-encode-paired-ended",
+    "strand": ".",
+    "ag1_equivalent": "43",
+    "assay": "DNase-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "dnase",
+    "column": "1",
+    "name": "UBERON:0000178_CL:0001054_DNase-seq-encode-single-ended",
+    "strand": ".",
+    "ag1_equivalent": "",
+    "assay": "DNase-seq",
+    "data_source": "encode",
+    "endedness": "single",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   }
+  ],
+  "expected_member_sums": [
+   {
+    "study": "ve",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81107165:G>GAAGTAGGC",
+    "edit_id": "chr10:81107165:G>GAAGTAGGC",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "forward",
+    "readout": "cage",
+    "reference_sum": 879.051550617236,
+    "alternate_sum": 800.143082192697,
+    "reference_mask_bp": 768,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": false,
+    "reference_sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb",
+    "alternate_sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0"
+   },
+   {
+    "study": "ve",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81107165:G>GAAGTAGGC",
+    "edit_id": "chr10:81107165:G>GAAGTAGGC",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "forward",
+    "readout": "rna",
+    "reference_sum": 4098.3235135553405,
+    "alternate_sum": 4197.595475997776,
+    "reference_mask_bp": 2671,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": false,
+    "reference_sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb",
+    "alternate_sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0"
+   },
+   {
+    "study": "ve",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81107165:G>GAAGTAGGC",
+    "edit_id": "chr10:81107165:G>GAAGTAGGC",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "reverse_complement",
+    "readout": "cage",
+    "reference_sum": 887.8751423422418,
+    "alternate_sum": 825.2856093295504,
+    "reference_mask_bp": 768,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": false,
+    "reference_sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb",
+    "alternate_sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0"
+   },
+   {
+    "study": "ve",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81107165:G>GAAGTAGGC",
+    "edit_id": "chr10:81107165:G>GAAGTAGGC",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "reverse_complement",
+    "readout": "rna",
+    "reference_sum": 4432.988102985546,
+    "alternate_sum": 4448.560226479545,
+    "reference_mask_bp": 2671,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": false,
+    "reference_sequence_id": "e25fc2a5e83d7c2f09174e3da61c1c1def747deb9941beefe5c2fd7196303ffb",
+    "alternate_sequence_id": "894c629d963589c0cb1698836217ecadd915c22b6e8d3021c77024186d694ca0"
+   }
+  ]
+ },
+ "swap": {
+  "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+  "allele_file": "swap_seq_constructs.tsv",
+  "allele_row": {
+   "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+   "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+   "observed": "True",
+   "hg19_start": "81107196",
+   "hg19_ref": "TAAAGGCTGCGGCGCGCGGCTGCGCGGGACTCGGCCTTCTGGGCGCGCGCGACGTCAGTTTGAGTTCTGTGTTCTCCCCGCCCGTGTCCCGCCCGACCCGCGCCCGCGATGCTGGCGCTGCGCTGCGGCTCCCGCTGGCTCGGCCTGCTCTCCGTCCCGCG",
+   "hg38_start": "79347440",
+   "hg38_ref": "TAAAGGCTGCGGCGCGCGGCTGCGCGGGACTCGGCCTTCTGGGCGCGCGCGACGTCAGTTTGAGTTCTGTGTTCTCCCCGCCCGTGTCCCGCCCGACCCGCGCCCGCGATGCTGGCGCTGCGCTGCGGCTCCCGCTGGCTCGGCCTGCTCTCCGTCCCGCG",
+   "cassette": "AGGCTTAAGCATGGCTAGCAAAGAGTTTAACAACCACCGCGGTCTCAGTGGTGCCGCTTCGAGCAGACATG",
+   "source_cut_left": "81107197",
+   "source_cut_right": "81107358",
+   "hg19_deletion_start": "81107196",
+   "hg19_deletion_end": "81107357",
+   "hg38_deletion_start": "79347440",
+   "hg38_deletion_end": "79347601",
+   "anchor_hg19": "81107224",
+   "anchor_hg38": "79347468"
+  },
+  "association": {
+   "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+   "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+   "reference_start": 78823180,
+   "reference_sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909",
+   "alternate_sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411",
+   "edit_in_effective_context": true,
+   "edit_in_wrapper_input": true,
+   "tss_deleted": true,
+   "observed": true
+  },
+  "conditions": {
+   "thp1": {
+    "condition": "EFO:0001253",
+    "heads": [
+     "CAGE"
+    ],
+    "tracks": {
+     "CAGE": [
+      "EFO:0001253_hCAGE-fantom|+",
+      "EFO:0001253_hCAGE-fantom|-"
+     ]
+    }
+   },
+   "cd14": {
+    "condition": "UBERON:0000178_CL:0001054",
+    "heads": [
+     "RNA_SEQ"
+    ],
+    "tracks": {
+     "RNA_SEQ": [
+      "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|+",
+      "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|-"
+     ]
+    }
+   }
+  },
+  "sequences": [
+   {
+    "sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909"
+   },
+   {
+    "sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411"
+   }
+  ],
+  "readouts": {
+   "cage": {
+    "label": "thp1",
+    "head": "cage",
+    "tracks": [
+     "EFO:0001253_hCAGE-fantom|+",
+     "EFO:0001253_hCAGE-fantom|-"
+    ]
+   },
+   "rna": {
+    "label": "cd14",
+    "head": "rna_seq",
+    "tracks": [
+     "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended|+"
+    ]
+   }
+  },
+  "selected_tracks": [
+   {
+    "condition_label": "thp1",
+    "condition": "EFO:0001253",
+    "head": "cage",
+    "column": "0",
+    "name": "EFO:0001253_hCAGE-fantom",
+    "strand": "+",
+    "ag1_equivalent": "148",
+    "assay": "hCAGE",
+    "data_source": "fantom",
+    "endedness": "",
+    "imputation_mode": "observed",
+    "biosample_name": "THP-1",
+    "data_pipeline": "fantom"
+   },
+   {
+    "condition_label": "thp1",
+    "condition": "EFO:0001253",
+    "head": "cage",
+    "column": "1",
+    "name": "EFO:0001253_hCAGE-fantom",
+    "strand": "-",
+    "ag1_equivalent": "421",
+    "assay": "hCAGE",
+    "data_source": "fantom",
+    "endedness": "",
+    "imputation_mode": "observed",
+    "biosample_name": "THP-1",
+    "data_pipeline": "fantom"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "0",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": ".",
+    "ag1_equivalent": "560",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "1",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": "+",
+    "ag1_equivalent": "41",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "2",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-encode-paired-ended",
+    "strand": "-",
+    "ag1_equivalent": "312",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "encode",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "encode"
+   },
+   {
+    "condition_label": "cd14",
+    "condition": "UBERON:0000178_CL:0001054",
+    "head": "rna_seq",
+    "column": "3",
+    "name": "UBERON:0000178_CL:0001054_polyA plus RNA-seq-gtex-paired-ended",
+    "strand": ".",
+    "ag1_equivalent": "",
+    "assay": "polyA plus RNA-seq",
+    "data_source": "recount3",
+    "endedness": "paired",
+    "imputation_mode": "observed",
+    "biosample_name": "blood CD14-positive monocyte",
+    "data_pipeline": "recount3"
+   }
+  ],
+  "expected_member_sums": [
+   {
+    "study": "swap",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+    "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "forward",
+    "readout": "cage",
+    "reference_sum": 829.955488026375,
+    "alternate_sum": 325.5843594706603,
+    "reference_mask_bp": 768,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": true,
+    "reference_sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909",
+    "alternate_sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411"
+   },
+   {
+    "study": "swap",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+    "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "forward",
+    "readout": "rna",
+    "reference_sum": 3700.32002852764,
+    "alternate_sum": 3210.6560086235404,
+    "reference_mask_bp": 2671,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": true,
+    "reference_sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909",
+    "alternate_sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411"
+   },
+   {
+    "study": "swap",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+    "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "reverse_complement",
+    "readout": "cage",
+    "reference_sum": 847.3137549791991,
+    "alternate_sum": 342.689407249356,
+    "reference_mask_bp": 768,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": true,
+    "reference_sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909",
+    "alternate_sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411"
+   },
+   {
+    "study": "swap",
+    "model": "ag2",
+    "genome": "hg38",
+    "allele_id": "chr10:81106774-81107400_PPIF_promoter_105_Barcode-1_417",
+    "edit_id": "chr10:81106774-81107400_PPIF_promoter_105",
+    "shift": 0,
+    "checkpoint": 0,
+    "orientation": "reverse_complement",
+    "readout": "rna",
+    "reference_sum": 3882.3757851775736,
+    "alternate_sum": 3350.927054606378,
+    "reference_mask_bp": 2671,
+    "reference_tss": 79347468,
+    "eligible": true,
+    "observed_construct": true,
+    "tss_deleted": true,
+    "reference_sequence_id": "45541e95969f7c593d1f1dabc568fb94aa9589a7f90362f5491a16102502e909",
+    "alternate_sequence_id": "d05d91ba76e4107cef1d86938c65bf03f43694d2deade7fc45677876b665c411"
+   }
+  ]
+ }
+}

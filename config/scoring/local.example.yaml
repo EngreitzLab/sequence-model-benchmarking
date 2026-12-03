@@ -11,3 +11,15 @@ checkpoints:
 software:
   inference_python: /path/to/validated/inference/env/bin/python
   baskerville_src: /path/to/baskerville/src/baskerville
+  # Optional Cerberus GPU command prefix (workflow/envs/cerberus.md), e.g. an
+  # Apptainer exec of the validated runtime's Python. Unset: inference_python.
+  # cerberus_command: apptainer exec --nv --bind /data /path/to/image.sif /path/to/venv/bin/python
+  # AlphaGenome 2 client environment (workflow/envs/alphagenome2.yaml).
+  alphagenome2_python: /path/to/alphagenome2/env/bin/python
+# Your own AlphaGenome 2 API keys, one key per file; keep the files private.
+# Alternatively set SMB_ALPHAGENOME2_API_KEYS (comma-separated keys).
+# alphagenome2:
+#   api_key_files: [/path/to/your_ag2_key]
+# Optional user cohorts (docs/scoring_new_data.md); the named file must exist.
+# scoring:
+#   cohorts: config/scoring/cohorts.yaml

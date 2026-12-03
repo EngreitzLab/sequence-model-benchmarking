@@ -53,10 +53,25 @@ Enformer profiles with checkpoint-content binding and identity controls;
 
 Optional rules start `inference_sequence_edits_` and never feed publication
 targets. Configure references and per-model checkpoints, params and interpreters
-in `config/local.yaml` as described in the benchmark. GPU parity is untested;
-CPU mock tests establish runner/reduction contracts, not network predictions.
+in `config/local.yaml` as described in the benchmark. The AG1 and Cerberus
+profile routes reproduced the released member sums on GPU for six constructs
+([GPU parity](../../../docs/reviews/gpu_parity_20261202.md)); Borzoi and
+Enformer are untested on GPU. CPU mock tests establish runner/reduction
+contracts, not network predictions.
 Matching sequence/source hashes does not prove an unrecorded historical runtime
 version. PPIF-only results and the CD14 RNA proxy limit generalization claims.
+
+## User edit sets
+
+`prepare_edits.py` checks a user edit table against the FASTA and resolves
+target genes, TSS and exon unions. `prepare_inference.py --edits`,
+`score_profiles.py`, `ag2_profiles.py` and `reduce_profiles.py --edits` then run
+the manuscript assembly, profiles and reduction with the RNA readout over each
+edit's GENCODE v46 exon union. `edit_cohorts.py` validates the `edit_cohorts`
+section of the user cohort file and holds the track rules listed by
+`select_tracks.py --edit-tracks`. Opt-in rules contain `edit_cohort`
+(`prepare_edit_cohorts`, `inference_edit_cohorts`); see
+[scoring new sequence edits](../../../docs/scoring_new_edits.md).
 
 ## AG2 and version agreement
 
@@ -67,6 +82,11 @@ provenance and selected-track records. AG2 used hosted `ALL_FOLDS` with client
 model selection and does not identify released weights. No immutable hosted
 weights hash is available. The existing AG1 artifacts remain inputs without
 rescoring. Package import copies AG2 records byte for byte.
+
+`ag2_profiles.py` is the AG2 call stage (research Task 15 driver on
+`scoring/alphagenome2`); `prepare_inference.py --dataset <study>_ag2` and
+`reduce_profiles.py --selected-tracks` give the opt-in manuscript preset
+`inference_sequence_edits_ag2_*`, which reproduces the deposited member sums.
 
 S5a/b use all predictors' shared eligible K562 intersection (6,182 links,
 418 positives), separately from Figure 1's zero-imputed cohort. S5c/d use the

@@ -12,8 +12,21 @@
         --baskerville-src baskerville-cerberus/src/baskerville \
         --output-dir results/predictions/cerberus_prepared
 
-Cohort names are ``primary_K562`` or ``heldout_<CellType>``; the cell type
-selects the track categories.
+Manuscript mode: cohort names are ``primary_K562`` or ``heldout_<CellType>``;
+the cell type selects the manuscript categories (``prepare.build_track_config``).
+
+User cohort mode (one cohort, ``workflow/rules/scoring.smk``)::
+
+    python workflow/scripts/scoring/cerberus_prepare.py \
+        --cohort my_screen=results/.../inputs/pairs.tsv \
+        --cell-config results/.../cerberus/cell.json \
+        --track-table resources/reference/scoring/cerberus_rna_tracks.tsv \
+        --fasta ... --annotation ... --params ... --checkpoint ... (x8) \
+        --baskerville-src ... --output-dir results/.../cerberus/prepared
+
+``cell.json`` is written by ``select_tracks.py --model cerberus``; its
+categories are stored under the cohort's ``cell`` key. The pilot has
+``prepare.PILOT_SIZE`` pairs. Every other setting is the manuscript's.
 """
 
 from __future__ import annotations
@@ -29,7 +42,10 @@ import pandas as pd  # noqa: E402
 
 from scoring.annotation import load_genes  # noqa: E402
 from scoring.cerberus.prepare import (  # noqa: E402
+    PILOT_SIZE,
     build_track_config,
+    load_track_table,
+    pilot_size,
     prepare_cohort,
     select_pilot,
 )
@@ -49,9 +65,13 @@ def main(argv=None):
     p.add_argument("--cohort", action="append", required=True, metavar="NAME=PAIRS_TSV")
     p.add_argument("--fasta", type=Path, required=True)
     p.add_argument("--annotation", type=Path, required=True)
-    p.add_argument("--candidate-tracks", type=Path, required=True)
-    p.add_argument("--experiments", type=Path, required=True,
+    p.add_argument("--candidate-tracks", type=Path, help="Manuscript candidate track table")
+    p.add_argument("--experiments", type=Path,
                    help="JSON {accession: record} or a directory of ENCSR*.json records")
+    p.add_argument("--cell-config", type=Path,
+                   help="User cohort categories from select_tracks.py --model cerberus")
+    p.add_argument("--track-table", type=Path,
+                   help="Shipped ENCODE RNA track table (user cohort mode)")
     p.add_argument("--params", type=Path, required=True)
     p.add_argument("--checkpoint", type=Path, action="append", required=True)
     p.add_argument("--checkpoint-sha256", action="append", default=[],
@@ -64,11 +84,32 @@ def main(argv=None):
     if len(args.checkpoint) != 8 or len(set(args.checkpoint)) != 8:
         p.error("The released Cerberus scoring contract requires eight distinct checkpoints")
 
+    user = args.cell_config is not None
+    if user and (args.candidate_tracks or args.experiments or not args.track_table
+                 or len(args.cohort) != 1):
+        p.error("--cell-config needs --track-table and exactly one --cohort, "
+                "without --candidate-tracks/--experiments")
+    if not user and not (args.candidate_tracks and args.experiments):
+        p.error("Give --candidate-tracks and --experiments, or --cell-config and --track-table")
+
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)
-    candidates = pd.read_csv(args.candidate_tracks, sep="\t", index_col=0)
-    cells, track_indices, scales, chosen = build_track_config(
-        candidates, load_experiments(args.experiments))
+    if user:
+        cell_config = json.loads(args.cell_config.read_text())
+        table = load_track_table(args.track_table)
+        track_indices = cell_config["track_indices"]
+        chosen = table.loc[track_indices]
+        if not chosen.sum_stat.eq("sum_sqrt").all():
+            raise ValueError("Unexpected selected RNA transform")
+        scales = chosen.scale.astype(float).tolist()
+        if scales != cell_config["scales"]:
+            raise ValueError("Cell configuration scales differ from the track table")
+        cells = {cell_config["cell"]: {k: cell_config[k]
+                                       for k in ("gradient_groups", "permutation_groups")}}
+    else:
+        candidates = pd.read_csv(args.candidate_tracks, sep="\t", index_col=0)
+        cells, track_indices, scales, chosen = build_track_config(
+            candidates, load_experiments(args.experiments))
     chosen.to_csv(out / "selected_tracks.tsv", sep="\t", index_label="track_index")
 
     cohorts = dict(item.split("=", 1) for item in args.cohort)
@@ -84,12 +125,13 @@ def main(argv=None):
     with IndexedFasta(args.fasta) as fasta:
         sizes = fasta.chrom_sizes()
         for name, frame in frames.items():
-            rows, mutants = prepare_cohort(name, frame, genes, fasta)
+            cell = cell_config["cell"] if user else name.split("_", 1)[1]
+            rows, mutants = prepare_cohort(name, frame, genes, fasta, cell=cell)
             atomic_json(out / f"{name}.json", rows)
             atomic_jsonl_gz(out / f"{name}_mutants.jsonl.gz", mutants)
-            pilot = select_pilot(rows, genes_json, 32 if name == "primary_K562" else 8)
+            pilot = select_pilot(rows, genes_json, PILOT_SIZE if user else pilot_size(name))
             atomic_json(out / f"{name}_pilot.json", pilot)
-            specs[name] = dict(cell=name.split("_", 1)[1], input=str(cohorts[name]),
+            specs[name] = dict(cell=cell, input=str(cohorts[name]),
                                pairs=str(out / f"{name}.json"),
                                pilot_pairs=str(out / f"{name}_pilot.json"),
                                mutants=str(out / f"{name}_mutants.jsonl.gz"),
@@ -102,6 +144,7 @@ def main(argv=None):
 
     expected = dict(item.split("=", 1) for item in args.checkpoint_sha256)
     sources = [args.annotation, Path(str(args.fasta) + ".fai"), args.params,
+               *([args.track_table, args.cell_config] if user else []),
                *map(Path, cohorts.values()), out / "genes.json", out / "selected_tracks.tsv",
                *[out / f"{n}{s}" for n in cohorts for s in (".json", "_mutants.jsonl.gz", "_pilot.json")]]
     config = dict(

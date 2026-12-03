@@ -1,0 +1,253 @@
+{
+ "note": "Dry-run record of every manuscript sequence-edit job (inference_sequence_edits_* for the eight study/model datasets and the sequence_edits_* publication jobs), rendered on 2026-12-02 before user edit sets existed, by tests/sequence_edits/test_manuscript_invariance.py with placeholder inputs. <ROOT> is the placeholder tree, <REPO> the checkout; PYTHON, RSCRIPT and SE_PYTHON_<MODEL> are configured interpreters.",
+ "jobs": [
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/swap_ag/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_ag/associations.json",
+   "wildcards": "study=swap, model=ag",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset swap_ag --out-dir '<ROOT>/results/inference/sequence_edits/prepared/swap_ag' --checkpoint '<ROOT>/checkpoints/ag_all_folds.safetensors'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/associations.json",
+   "wildcards": "study=swap, model=borzoi",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset swap_borzoi --out-dir '<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi' --checkpoint '<ROOT>/checkpoints/borzoi_0.h5' --checkpoint '<ROOT>/checkpoints/borzoi_1.h5' --params '<ROOT>/checkpoints/borzoi_params.json'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/associations.json",
+   "wildcards": "study=swap, model=cerberus",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset swap_cerberus --out-dir '<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus' --checkpoint '<ROOT>/checkpoints/cerberus_0.pth' --checkpoint '<ROOT>/checkpoints/cerberus_1.pth' --params '<ROOT>/checkpoints/cerberus_params.json'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_enformer/associations.json",
+   "wildcards": "study=swap, model=enformer",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset swap_enformer --out-dir '<ROOT>/results/inference/sequence_edits/prepared/swap_enformer' --checkpoint '<ROOT>/checkpoints/enformer_saved_model'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/ve_ag/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_ag/associations.json",
+   "wildcards": "study=ve, model=ag",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset ve_ag --out-dir '<ROOT>/results/inference/sequence_edits/prepared/ve_ag' --checkpoint '<ROOT>/checkpoints/ag_all_folds.safetensors'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/associations.json",
+   "wildcards": "study=ve, model=borzoi",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset ve_borzoi --out-dir '<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi' --checkpoint '<ROOT>/checkpoints/borzoi_0.h5' --checkpoint '<ROOT>/checkpoints/borzoi_1.h5' --params '<ROOT>/checkpoints/borzoi_params.json'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/associations.json",
+   "wildcards": "study=ve, model=cerberus",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset ve_cerberus --out-dir '<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus' --checkpoint '<ROOT>/checkpoints/cerberus_0.pth' --checkpoint '<ROOT>/checkpoints/cerberus_1.pth' --params '<ROOT>/checkpoints/cerberus_params.json'"
+  },
+  {
+   "rule": "inference_sequence_edits_prepare",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/reference/hg38.fa, resources/reference/sequence_edits_ppif_annotation.json",
+   "output": "<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_enformer/associations.json",
+   "wildcards": "study=ve, model=enformer",
+   "resources": "",
+   "shell": "PYTHON <REPO>/workflow/scripts/sequence_edits/prepare_inference.py --observations '<ROOT>/data/sequence_edits_observations_v1' --runs '<ROOT>/data/sequence_edits_predictions_v1/inference_runs.json' --annotation resources/reference/sequence_edits_ppif_annotation.json --fasta '<ROOT>/reference/hg38.fa' --dataset ve_enformer --out-dir '<ROOT>/results/inference/sequence_edits/prepared/ve_enformer' --checkpoint '<ROOT>/checkpoints/enformer_saved_model'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_ag/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/swap_ag/complete.json",
+   "wildcards": "study=swap, model=ag",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_AG <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_ag/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/swap_ag'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/swap_borzoi/complete.json",
+   "wildcards": "study=swap, model=borzoi",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_BORZOI <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/swap_borzoi'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/swap_cerberus/complete.json",
+   "wildcards": "study=swap, model=cerberus",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_CERBERUS <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/swap_cerberus'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/swap_enformer/complete.json",
+   "wildcards": "study=swap, model=enformer",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_ENFORMER <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/swap_enformer'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_ag/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/ve_ag/complete.json",
+   "wildcards": "study=ve, model=ag",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_AG <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_ag/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/ve_ag'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/ve_borzoi/complete.json",
+   "wildcards": "study=ve, model=borzoi",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_BORZOI <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/ve_borzoi'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/ve_cerberus/complete.json",
+   "wildcards": "study=ve, model=cerberus",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_CERBERUS <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/ve_cerberus'"
+  },
+  {
+   "rule": "inference_sequence_edits_profiles",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/manifest.json",
+   "output": "<ROOT>/results/inference/sequence_edits/profiles/ve_enformer/complete.json",
+   "wildcards": "study=ve, model=enformer",
+   "resources": "gpu=1",
+   "shell": "OMP_NUM_THREADS=1 SE_PYTHON_ENFORMER <REPO>/workflow/scripts/sequence_edits/score_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/manifest.json' --output '<ROOT>/results/inference/sequence_edits/profiles/ve_enformer'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_ag/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_ag/associations.json, <ROOT>/results/inference/sequence_edits/profiles/swap_ag/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/swap_ag/member_sums.tsv.gz",
+   "wildcards": "study=swap, model=ag",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_ag/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/swap_ag/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/swap_ag' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/swap_ag'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/associations.json, <ROOT>/results/inference/sequence_edits/profiles/swap_borzoi/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/swap_borzoi/member_sums.tsv.gz",
+   "wildcards": "study=swap, model=borzoi",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/swap_borzoi/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/swap_borzoi' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/swap_borzoi'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/associations.json, <ROOT>/results/inference/sequence_edits/profiles/swap_cerberus/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/swap_cerberus/member_sums.tsv.gz",
+   "wildcards": "study=swap, model=cerberus",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/swap_cerberus/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/swap_cerberus' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/swap_cerberus'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/swap_enformer/associations.json, <ROOT>/results/inference/sequence_edits/profiles/swap_enformer/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/swap_enformer/member_sums.tsv.gz",
+   "wildcards": "study=swap, model=enformer",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/swap_enformer/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/swap_enformer' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/swap_enformer'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_ag/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_ag/associations.json, <ROOT>/results/inference/sequence_edits/profiles/ve_ag/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/ve_ag/member_sums.tsv.gz",
+   "wildcards": "study=ve, model=ag",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_ag/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/ve_ag/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/ve_ag' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/ve_ag'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/associations.json, <ROOT>/results/inference/sequence_edits/profiles/ve_borzoi/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/ve_borzoi/member_sums.tsv.gz",
+   "wildcards": "study=ve, model=borzoi",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/ve_borzoi/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/ve_borzoi' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/ve_borzoi'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/associations.json, <ROOT>/results/inference/sequence_edits/profiles/ve_cerberus/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/ve_cerberus/member_sums.tsv.gz",
+   "wildcards": "study=ve, model=cerberus",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/ve_cerberus/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/ve_cerberus' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/ve_cerberus'"
+  },
+  {
+   "rule": "inference_sequence_edits_reduce",
+   "input": "<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/manifest.json, <ROOT>/results/inference/sequence_edits/prepared/ve_enformer/associations.json, <ROOT>/results/inference/sequence_edits/profiles/ve_enformer/complete.json, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/inference/sequence_edits/reduced/ve_enformer/member_sums.tsv.gz",
+   "wildcards": "study=ve, model=enformer",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/reduce_profiles.py --manifest '<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/manifest.json' --associations '<ROOT>/results/inference/sequence_edits/prepared/ve_enformer/associations.json' --profiles '<ROOT>/results/inference/sequence_edits/profiles/ve_enformer' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/inference/sequence_edits/reduced/ve_enformer'"
+  },
+  {
+   "rule": "sequence_edits_construct_effects",
+   "input": "<ROOT>/data/sequence_edits_predictions_v1/member_sums.tsv.gz, <ROOT>/data/ag2_prime_editing_v1/ve_member_sums.parquet, <ROOT>/data/ag2_prime_editing_v1/swap_member_sums.parquet, <REPO>/config/benchmarks/sequence_edits.yaml, <REPO>/workflow/scripts/sequence_edits/construct_effects.py, <REPO>/workflow/scripts/sequence_edits/seqedits.py",
+   "output": "<ROOT>/results/sequence_edits/construct_effects/construct_effects.tsv, <ROOT>/results/sequence_edits/construct_effects/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/construct_effects.py --member-sums '<ROOT>/data/sequence_edits_predictions_v1/member_sums.tsv.gz' '<ROOT>/data/ag2_prime_editing_v1/ve_member_sums.parquet' '<ROOT>/data/ag2_prime_editing_v1/swap_member_sums.parquet' --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/construct_effects' --data-dir '<ROOT>/data'"
+  },
+  {
+   "rule": "sequence_edits_distance_contrasts",
+   "input": "<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv, <ROOT>/results/sequence_edits/statistics/statistics.tsv, <REPO>/workflow/scripts/sequence_edits/distance_contrasts.R, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/sequence_edits/distance_contrasts/pvalues.tsv, <ROOT>/results/sequence_edits/distance_contrasts/delta_draws.tsv, <ROOT>/results/sequence_edits/distance_contrasts/versions.tsv, <ROOT>/results/sequence_edits/distance_contrasts/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 RSCRIPT <REPO>/workflow/scripts/sequence_edits/distance_contrasts.R --pooled '<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv' --statistics '<ROOT>/results/sequence_edits/statistics/statistics.tsv' --out-dir '<ROOT>/results/sequence_edits/distance_contrasts' --iterations 10000 --seed 42 --series cerberus_cage,ag_cage,ag2_cage --panels 1e,1f,1g && PYTHON <REPO>/workflow/scripts/sequence_edits/record_provenance.py --out-dir '<ROOT>/results/sequence_edits/distance_contrasts' --step sequence_edits_distance_contrasts --input pooled='<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv' --input statistics='<ROOT>/results/sequence_edits/statistics/statistics.tsv' --input config=<REPO>/config/benchmarks/sequence_edits.yaml --output pvalues='<ROOT>/results/sequence_edits/distance_contrasts/pvalues.tsv' --output delta_draws='<ROOT>/results/sequence_edits/distance_contrasts/delta_draws.tsv' --output versions='<ROOT>/results/sequence_edits/distance_contrasts/versions.tsv' --code <REPO>/workflow/scripts/sequence_edits/distance_contrasts.R --param iterations=10000 --param seed=42 --param series=cerberus_cage,ag_cage,ag2_cage --param correction=BH --param strata=distance_group --param unit=edit"
+  },
+  {
+   "rule": "sequence_edits_edit_effects",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/variant_effects_table_s3.tsv, <ROOT>/data/sequence_edits_observations_v1/variant_effects_igvf_measurements.tsv, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_edit_effects.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_barcode_measurements.tsv.gz, <ROOT>/data/sequence_edits_observations_v1/swap_seq_model_table.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, <ROOT>/results/sequence_edits/construct_effects/construct_effects.tsv, <ROOT>/results/sequence_edits/swap_weights/construct_weights.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml, <REPO>/workflow/scripts/sequence_edits/edit_effects.py, <REPO>/workflow/scripts/sequence_edits/seqedits.py",
+   "output": "<ROOT>/results/sequence_edits/edit_effects/variant_effects_edits.tsv, <ROOT>/results/sequence_edits/edit_effects/swap_seq_edits.tsv, <ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv, <ROOT>/results/sequence_edits/edit_effects/edit_scores.tsv, <ROOT>/results/sequence_edits/edit_effects/excluded_construct_predictions.tsv, <ROOT>/results/sequence_edits/edit_effects/construct_mask_overlap.tsv, <ROOT>/results/sequence_edits/edit_effects/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/edit_effects.py --observations '<ROOT>/data/sequence_edits_observations_v1' --construct-effects '<ROOT>/results/sequence_edits/construct_effects/construct_effects.tsv' --construct-weights '<ROOT>/results/sequence_edits/swap_weights/construct_weights.tsv' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/edit_effects' --data-dir '<ROOT>/data'"
+  },
+  {
+   "rule": "sequence_edits_marginal_densities",
+   "input": "<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv, <REPO>/config/benchmarks/sequence_edits.yaml, <REPO>/workflow/scripts/sequence_edits/marginal_densities.py, <REPO>/workflow/scripts/sequence_edits/seqedits.py",
+   "output": "<ROOT>/results/sequence_edits/marginal_densities/density_curves.tsv, <ROOT>/results/sequence_edits/marginal_densities/density_settings.json, <ROOT>/results/sequence_edits/marginal_densities/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/marginal_densities.py --pooled '<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv' --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/marginal_densities'"
+  },
+  {
+   "rule": "sequence_edits_render",
+   "input": "<ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv, <ROOT>/results/sequence_edits/statistics/statistics.tsv, <ROOT>/results/sequence_edits/marginal_densities/density_curves.tsv, <ROOT>/results/sequence_edits/marginal_densities/density_settings.json, <REPO>/figures/figure_1/render_sequence_edits.py, <REPO>/figures/_shared/style.py",
+   "output": "<ROOT>/results/figures/figure_1/1e.svg, <ROOT>/results/figures/figure_1/1e.png, <ROOT>/results/figures/figure_1/1f.svg, <ROOT>/results/figures/figure_1/1f.png, <ROOT>/results/figures/figure_1/1g.svg, <ROOT>/results/figures/figure_1/1g.png, <ROOT>/results/figures/figure_1/1h.svg, <ROOT>/results/figures/figure_1/1h.png, <ROOT>/results/figures/figure_1/1i.svg, <ROOT>/results/figures/figure_1/1i.png, <ROOT>/results/figures/figure_1/sequence_edits_render.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/figures/figure_1/render_sequence_edits.py --results '<ROOT>/results/sequence_edits' --out-dir '<ROOT>/results/figures/figure_1'"
+  },
+  {
+   "rule": "sequence_edits_statistics",
+   "input": "<ROOT>/results/sequence_edits/edit_effects/variant_effects_edits.tsv, <ROOT>/results/sequence_edits/edit_effects/swap_seq_edits.tsv, <ROOT>/results/sequence_edits/edit_effects/pooled_edits.tsv, <REPO>/config/benchmarks/sequence_edits.yaml, <REPO>/workflow/scripts/sequence_edits/agreement_statistics.py, <REPO>/workflow/scripts/sequence_edits/seqedits.py",
+   "output": "<ROOT>/results/sequence_edits/statistics/statistics.tsv, <ROOT>/results/sequence_edits/statistics/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/agreement_statistics.py --edit-dir '<ROOT>/results/sequence_edits/edit_effects' --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/statistics'"
+  },
+  {
+   "rule": "sequence_edits_swap_weights",
+   "input": "<ROOT>/data/sequence_edits_observations_v1/swap_seq_barcode_measurements.tsv.gz, <ROOT>/data/sequence_edits_observations_v1/swap_seq_edit_effects.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_model_table.tsv, <REPO>/config/benchmarks/sequence_edits.yaml, <REPO>/workflow/scripts/sequence_edits/swap_weights.py, <REPO>/workflow/scripts/sequence_edits/seqedits.py",
+   "output": "<ROOT>/results/sequence_edits/swap_weights/construct_weights.tsv, <ROOT>/results/sequence_edits/swap_weights/measurement_weights.tsv, <ROOT>/results/sequence_edits/swap_weights/endpoint_verification.tsv, <ROOT>/results/sequence_edits/swap_weights/provenance.json",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/swap_weights.py --measurements '<ROOT>/data/sequence_edits_observations_v1/swap_seq_barcode_measurements.tsv.gz' --edit-effects '<ROOT>/data/sequence_edits_observations_v1/swap_seq_edit_effects.tsv' --model-table '<ROOT>/data/sequence_edits_observations_v1/swap_seq_model_table.tsv' --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/swap_weights' --data-dir '<ROOT>/data'"
+  },
+  {
+   "rule": "sequence_edits_verify_reduction",
+   "input": "<ROOT>/data/sequence_edits_profile_crops_v1/profile_crops.npz, <ROOT>/data/sequence_edits_profile_crops_v1/profile_crops_index.tsv, <ROOT>/data/sequence_edits_predictions_v1/member_sums.tsv.gz, <ROOT>/data/sequence_edits_predictions_v1/inference_runs.json, <ROOT>/data/sequence_edits_predictions_v1/associations.tsv.gz, <ROOT>/data/sequence_edits_observations_v1/variant_effects_alleles.tsv, <ROOT>/data/sequence_edits_observations_v1/swap_seq_constructs.tsv, resources/reference/sequence_edits_ppif_annotation.json, <REPO>/config/benchmarks/sequence_edits.yaml",
+   "output": "<ROOT>/results/sequence_edits/reduction_check/reduction_check.tsv",
+   "resources": "",
+   "shell": "OMP_NUM_THREADS=1 PYTHON <REPO>/workflow/scripts/sequence_edits/verify_reduction.py --crops '<ROOT>/data/sequence_edits_profile_crops_v1' --predictions '<ROOT>/data/sequence_edits_predictions_v1' --observations '<ROOT>/data/sequence_edits_observations_v1' --annotation resources/reference/sequence_edits_ppif_annotation.json --config <REPO>/config/benchmarks/sequence_edits.yaml --out-dir '<ROOT>/results/sequence_edits/reduction_check'"
+  }
+ ]
+}

@@ -3,7 +3,9 @@
 | Route | Specification | Status |
 |---|---|---|
 | Statistics, figures and author-side staging | `analysis.yaml` | Versions inspected locally; fresh solve untested |
-| AlphaGenome and PyTorch Cerberus inference | `inference.yaml` | Record/template; CUDA resolution and GPU execution untested |
+| AlphaGenome inference | `inference.yaml` | Record/template; CUDA resolution untested; GPU parity checked in the existing research environment ([review](../../docs/reviews/gpu_parity_20261202.md)) |
+| PyTorch Cerberus inference | `cerberus.md` | Record of the validated Apptainer image and venv (torch 2.11.0+cu128); fresh build untested |
+| AlphaGenome 2 API calls and conditioning preparation | `alphagenome2.yaml` | Direct packages of the research AG2 environment (alphagenome 2.0.0); fresh solve untested |
 | Borzoi sequence-edit profiles | `requirements-borzoi.txt` | Direct requirements extracted from the archived Borzoi freeze; fresh environment untested |
 | Enformer sequence-edit profiles | `requirements-enformer.txt` | Direct requirements extracted from the archived Enformer freeze; fresh environment untested |
 
@@ -35,10 +37,17 @@ environments. Enformer loads the supplied SavedModel directly through
 `tf.saved_model.load`; this migrated route does not download a Hub model.
 Checkpoint paths and Borzoi/Cerberus parameter JSON paths remain local settings.
 Recorded source revisions identify the archived inputs; GPU equivalence of
-the migrated drivers remains untested.
+the migrated Borzoi and Enformer drivers remains untested.
 
 Author-side staging uses the CPU environment's NumPy, pandas, PyArrow and
 PyYAML plus Python's standard library. The sequence-edit XLSX reader uses
 `zipfile` and XML parsing; it does not require openpyxl. Public reproduction
 starts with staged artifacts and does not require the source workspaces,
 model environments or XLSX inputs.
+
+The AlphaGenome 2 rules that import the client (`alphagenome2_{permutation,gradient,conditioning}.py`
+for CRISPRi cohorts, `sequence_edits/ag2_profiles.py` for sequence edits) run
+`software.alphagenome2_python`, an interpreter of `alphagenome2.yaml`. The research environment additionally held matplotlib,
+seaborn and Qt packages, which the scorer does not import. The client needs
+outbound HTTPS to `gdmscience.googleapis.com:443` and the user's own API keys
+(`docs/scoring_new_data.md`).

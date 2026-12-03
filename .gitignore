@@ -2,6 +2,7 @@
 results/
 resources/data/
 config/local.yaml
+config/scoring/cohorts.yaml
 .snakemake/
 .cache/
 

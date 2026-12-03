@@ -48,8 +48,8 @@ endpoints, ABC overlaps, ties, bin boundaries and gene multiplicities.
 
 Heldout raw permutation files retain multiRNA track lists; the benchmark
 extracts the configured single unstranded track from `track_mean_lfcs`.
-Six-decimal per-track serialization is retained. GPU parity of newly migrated
-scorers is untested; see [scoring](../scoring/README.md). Current
+Six-decimal per-track serialization is retained. GPU parity of the migrated
+AG1 and Cerberus scorers was checked on subsets; see [scoring](../scoring/README.md). Current
 source/checkpoint hashes identify inspected artifacts and do not establish every
 historical generator revision. Manuscript discrepancies and pending prose
 corrections are in the review.

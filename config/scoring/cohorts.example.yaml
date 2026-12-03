@@ -1,0 +1,128 @@
+# User enhancer-gene cohorts scored with the manuscript's pinned settings.
+# Copy this file (any untracked location), edit it, and name it in
+# config/local.yaml:
+#
+#   scoring:
+#     cohorts: config/scoring/cohorts.yaml
+#
+# Relative paths resolve from the repository root. Unknown keys are errors.
+# config/scoring/runs.yaml is the manuscript preset and is not read from here.
+# Guide: docs/scoring_new_data.md.
+version: 1
+cohorts:
+  # Cohort name: letters, digits, '_', '.', '-'. Outputs go to
+  # results/predictions/scoring/cohorts/<name>/.
+  example_k562:
+    # EPCrisprBenchmark-format table (chrom, chromStart, chromEnd, name and
+    # measuredGeneEnsemblId or measuredGeneSymbol; labels optional) or a
+    # scorer-format table (element_chr, element_start, element_end,
+    # element_id, gene_id). See docs/input_formats.md.
+    pairs: path/to/my_pairs.tsv.gz
+    # Written to the CellType column of every score table. An existing
+    # CellType column in the pairs table must equal this value.
+    cell_type: K562
+    # Any of: ag1_permutation, ag1_gradient, cerberus_permutation,
+    # cerberus_gradient, ag2_permutation, ag2_gradient (AlphaGenome 2 needs
+    # your own API key; see the ag2 cohort below).
+    methods: [ag1_permutation, ag1_gradient, cerberus_permutation, cerberus_gradient]
+    ag1:
+      # Required. AlphaGenome ontology term of the experimental biosample,
+      # chosen by you. The code never picks or suggests another ontology;
+      # list its tracks first with workflow/scripts/scoring/select_tracks.py.
+      ontology_curie: 'EFO:0002067'
+      # Optional explicit permutation tracks (rna_seq indices of this
+      # ontology). Default: the single unstranded track, else the
+      # gene-strand tracks; several unstranded tracks require this key.
+      # permutation_tracks: [571]
+      # Optional. Ineligible gradient pairs get NaN (true, default, as in
+      # three of the four held-out manuscript routes) or 0 (false).
+      # gradient_nan_out_of_context: true
+    cerberus:
+      # The Cerberus RNA biosample, chosen by you: a target description of
+      # resources/reference/scoring/cerberus_rna_tracks.tsv and/or a list of
+      # ENCODE experiments (a list restricts the description). The code never
+      # picks or suggests another biosample; list its tracks first with
+      # select_tracks.py --model cerberus.
+      description: 'RNA:K562'
+      # experiments: [ENCSR000AEL, ENCSR000AEM]
+      # Optional. Keep only these experiments in the permutation category
+      # (the manuscript WTC11 cohort used [ENCSR450EXF]).
+      # permutation_experiments: [ENCSR000AEP]
+      # Optional explicit categories, overriding the manuscript rule. tracks is
+      # gene_strand, unstranded or strand_sum (both strands of a stranded
+      # library summed). The pilot runs both methods, so both are always set.
+      # gradient_categories:
+      #   - {assay_title: total RNA-seq, tracks: gene_strand}
+      #   - {assay_title: total RNA-seq, tracks: strand_sum}
+      # permutation_category: {assay_title: total RNA-seq, tracks: strand_sum}
+  # AlphaGenome 2 (hosted API). Keys: alphagenome2.api_key_files in
+  # config/local.yaml or SMB_ALPHAGENOME2_API_KEYS. Guide section "AlphaGenome 2".
+  example_wtc11_ag2:
+    pairs: path/to/my_wtc11_pairs.tsv.gz
+    cell_type: WTC11
+    methods: [ag2_permutation, ag2_gradient]
+    ag2:
+      # Any of proxy_rna, cond_rna, proxy_sc, cond_sc, cond_den. Each requested
+      # method runs every listed arm. cond_den reads the cond_sc permutation calls.
+      arms: [proxy_rna, proxy_sc, cond_rna, cond_sc, cond_den]
+      # Required with a proxy_* arm: the AG2 reference condition, chosen by you
+      # (a CURIE, or a composite such as 'UBERON:0002257_CL:0002592').
+      condition: 'EFO:0009747'
+      # Required with a cond_* arm: your AnnData of raw UMI counts and the cells
+      # to draw from, chosen by you. 256 cells are sampled with seed 42.
+      conditioning:
+        anndata: path/to/my_wtc11_raw_counts.h5ad
+        # 'all', {obs_column: <column>, values: [...]} or {barcodes: <file>}.
+        cells: all
+        # layer: counts         # raw counts in a layer instead of X
+        # gene_ids: gene_id     # var column of gene IDs instead of var_names
+        # name: wtc11_day0      # cell_condition_name; default the cohort name
+      # Required for ag2_permutation with proxy_rna / cond_rna: the RNA_SEQ
+      # protocol summed over the exon union, and strand '.' (unstranded) or
+      # 'gene' (the target gene's strand). List them with
+      # select_tracks.py --model ag2.
+      proxy_rna_track: {protocol: total RNA-seq-encode-paired-ended, strand: '.'}
+      cond_rna_track: {protocol: total RNA-seq-encode-paired-ended, strand: '.'}
+      # Optional permutation call shards, run as separate jobs (spread them
+      # over nodes); at most 5 calls are in flight per key across shards.
+      # shards: 4
+      # Or the manuscript settings of a deposited table, for example
+      # preset: primary_K562 (config/scoring/runs.yaml, alphagenome2).
+# User sequence-edit sets scored with the manuscript's native-profile methods
+# and the RNA readout (the target gene's GENCODE v46 exon union). A file may
+# hold cohorts, edit_cohorts or both. Guide: docs/scoring_new_edits.md.
+edit_cohorts:
+  # Outputs go to results/predictions/sequence_edits/cohorts/<name>/.
+  example_edits:
+    # TSV: edit_id, chrom, start, end (hg38, 0-based half-open), ref (checked
+    # against the FASTA; empty for an insertion), alt (empty for a deletion),
+    # measuredGeneEnsemblId or measuredGeneSymbol; optional edit_site; other
+    # columns pass through. See docs/input_formats.md.
+    edits: path/to/my_edits.tsv
+    # Required, no default: 'edit' centres every input on the edit site
+    # (edit_site, else start), 'tss' on the target gene's TSS.
+    anchor: edit
+    # Any of ag1_rna, cerberus_rna, ag2_rna (AlphaGenome 2 needs your own key).
+    methods: [ag1_rna, cerberus_rna, ag2_rna]
+    ag1:
+      # Required. Your AlphaGenome ontology; list its tracks with
+      # select_tracks.py --model ag1 --edit-tracks gene_strand --edit-output ...
+      ontology_curie: 'CL:0001054'
+      # gene_strand (the ontology's track on the target gene's strand),
+      # unstranded (its single unstranded track) or a list of rna_seq indices
+      # used for every edit. Your choice.
+      tracks: gene_strand
+    cerberus:
+      # Your Cerberus RNA biosample (description and/or ENCODE experiments).
+      description: 'RNA:CD14-positive monocyte female'
+      # experiments: [ENCSR000CUC]
+      tracks: gene_strand
+    ag2:
+      # proxy_rna (condition=) and/or cond_rna (cell_conditioning=). The
+      # single-cell arms are gene-level outputs and are not offered for edits.
+      arms: [proxy_rna]
+      condition: 'UBERON:0000178_CL:0001054'
+      # conditioning: {anndata: path/to/raw_counts.h5ad, cells: all}  # for cond_rna
+      # The RNA_SEQ protocol and strand '.' or 'gene' summed over the exon union.
+      proxy_rna_track: {protocol: polyA plus RNA-seq-encode-paired-ended, strand: gene}
+      # cond_rna_track: {protocol: polyA plus RNA-seq-encode-paired-ended, strand: '.'}

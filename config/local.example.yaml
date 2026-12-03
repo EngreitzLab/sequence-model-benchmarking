@@ -32,6 +32,12 @@ reference:
 checkpoints:
   alphagenome_all_folds: /path/to/model_all_folds.safetensors
 
+# Optional user enhancer-gene cohorts (docs/scoring_new_data.md) and sequence-edit
+# sets (edit_cohorts, docs/scoring_new_edits.md); template
+# config/scoring/cohorts.example.yaml. Unset for paper reproduction.
+# scoring:
+#   cohorts: config/scoring/cohorts.yaml
+
 # Author-side release staging only: root of the research workspace from which
 # workflow/scripts/release/ extracts release artifacts. Not used by analyses.
 research_root: null

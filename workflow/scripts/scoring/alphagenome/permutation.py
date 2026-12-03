@@ -18,7 +18,8 @@ Pairs are grouped by input window (chromosome, clipped start, context,
 element ID, left padding); a group shares one reference pass and one set of
 shuffled sequences. Seeds follow the research ``legacy-sequential`` policy:
 one master ``random.Random(seed)``; groups are visited in first-occurrence
-input order and each permutation draws the next master value. Resuming from a
+input order and each permutation draws the next master value
+(``permutation_groups``, shared with the AG2 replay). Resuming from a
 checkpoint skips ``n_permutations`` draws per completed group. Groups that end
 before the permutation loop (failed extraction, element outside the genomic
 part of the window, failed reference pass) draw nothing in a fresh run but are
@@ -43,7 +44,6 @@ from __future__ import annotations
 import gc
 import math
 import random
-from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -52,7 +52,8 @@ import pandas as pd
 import torch
 
 from ..annotation import Element, Gene, exon_mask
-from ..geometry import choose_context_window, element_in_real_sequence, window_center
+from ..geometry import element_in_real_sequence
+from ..permutation_groups import _Group, group_pairs, pair_key  # noqa: F401
 from ..sequence import IndexedFasta, extract_padded
 from ..shuffle import LegacySeedStream, permute_interval
 from ..tracks import TrackInfo, permutation_gene_tracks
@@ -81,45 +82,6 @@ class PermutationScore:
     track_mean_lfcs: list[float] = field(default_factory=list)
     perm_mean_lfcs: list[float] = field(default_factory=list)
     failure_reason: str = "scored"
-
-
-@dataclass(frozen=True)
-class _Group:
-    chromosome: str
-    actual_start: int
-    context: int
-    element_id: str
-    pad_left: int
-
-    @property
-    def desired_start(self) -> int:
-        return self.actual_start - self.pad_left
-
-
-def pair_key(element: Element, gene: Gene) -> tuple[str, int, int, str]:
-    return (element.chromosome, element.start, element.end, gene.gene_id)
-
-
-def group_pairs(
-    pairs: list[tuple[Element, Gene]],
-    center_strategy: str,
-    fixed_context: int | None,
-) -> tuple[list[tuple[Element, Gene]], dict[_Group, list[tuple[Element, Gene]]]]:
-    """Split pairs into those without a fitting context and window groups."""
-    out_of_range: list[tuple[Element, Gene]] = []
-    groups: dict[_Group, list[tuple[Element, Gene]]] = defaultdict(list)
-    for element, gene in pairs:
-        center = window_center(element, gene, center_strategy)
-        context = choose_context_window(center, element.center, gene.exons, fixed_context)
-        if context is None:
-            out_of_range.append((element, gene))
-            continue
-        desired_start = center - context // 2
-        actual_start = max(0, desired_start)
-        key = _Group(element.chromosome, actual_start, context, element.element_id,
-                     actual_start - desired_start)
-        groups[key].append((element, gene))
-    return out_of_range, groups
 
 
 def score_pairs(
