@@ -1,9 +1,9 @@
 # Resources
 
 `manifest.tsv` records release artifact identity, SHA-256 and byte count.
-The reserved data DOI is still a draft. `deposit_manifest.tsv` identifies its
-232 supplied artifact files; 35 additional files are marked `NOT_IN_DEPOSIT`
-in the complete 267-file manifest. Store the artifacts under the
+The [Zenodo deposit](https://doi.org/10.5281/zenodo.24738764) supplies the 232
+artifact files in `deposit_manifest.tsv`. The complete manifest marks the
+remaining 35 files `NOT_IN_DEPOSIT`. Store the artifacts under the
 configured `data_dir`; large releases and checkpoints are excluded from Git.
 
 `example/crispri/` contains the runnable inputs for `snakemake -s

@@ -1,16 +1,14 @@
 # Sequence model benchmarking
 
 Analysis code for *Benchmarking DNA sequence models on molecular features
-underlying enhancer-promoter communication*. The repository compares sequence
-model predictions with experimental perturbations and tests molecular features
-of enhancer-promoter regulation.
+underlying enhancer-promoter communication* by Simon K. Pritchard, Maya U.
+Sheth, Andreas R. Gschwind, Yingxuan Tan, Anshul Kundaje and Jesse M. Engreitz.
 
 The paper workflow calculates statistics and generates Figures 1, 2 and S1-S5
 from experimental observations and saved model predictions. Model inference is
-a separate workflow. The data deposit has reserved DOI
-[10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764) and is still a
-draft. It contains AG1, AG2 and comparator predictions. The small CRISPRi
-example is included in this repository.
+optional. The small CRISPRi example runs with the files in this repository.
+The data release includes study observations and saved predictions.
+[Zenodo](https://doi.org/10.5281/zenodo.24738764)
 
 ## Getting started
 
@@ -65,9 +63,16 @@ simulation artifacts. With those additional inputs, `paper_statistics` and
 predictions. [Input formats](docs/input_formats.md)
 describes the tables and example files. [Scoring](docs/scoring.md) describes
 CRISPRi inference; the other benchmark guides describe their inference routes.
-To score a new enhancer-gene dataset with the manuscript methods, see
-[scoring new data](docs/scoring_new_data.md); for sequence edits at any locus,
-see [scoring new sequence edits](docs/scoring_new_edits.md).
+
+## Apply the methods to new data
+
+For new CRISPRi pairs, run the manuscript gradient and permutation scorers, then
+benchmark the scores against experimental labels with CRISPR_comparison.
+For new sequence edits, the workflow returns target-gene RNA effects for
+comparison with your measurements. Both routes support AlphaGenome,
+AlphaGenome 2 and Cerberus. See the [enhancer-gene guide](docs/scoring_new_data.md)
+and [sequence-edit guide](docs/scoring_new_edits.md).
+
 GPU parity of the AG1 and Cerberus CRISPRi scoring and sequence-edit adapters
 was checked on subsets ([review](docs/reviews/gpu_parity_20261202.md)); the
 other inference adapters remain unvalidated on GPU. Live AG2 calls were checked

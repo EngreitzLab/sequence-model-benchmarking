@@ -29,7 +29,7 @@ protocol. S4c contains the human RNA comparison.
 
 Software versions describe retained production records. AG2 uses the hosted API with client 2.0.0 and model ALL_FOLDS. S3 records API conditions, track names and observed/imputed status; API response columns are not global track indices. Frozen source hashes are in `provenance/ag2_sources.json`. The ES-E14 Car2 contact track is imputed.
 
-Study-generated data use reserved DOI [10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764). The author confirmed that this record remains a draft. Local paths identify historical production inputs; the deposit manifest gives portable packaged paths. Active Table S2 uses this DOI; the archived package retains the earlier reserved identifier in its historical table snapshot.
+Table S2 identifies study inputs in the [published data archive](https://doi.org/10.5281/zenodo.24738764). Paths in its correspondence evidence are relative to the archive root. The archive includes an earlier copy of Table S2. Use the workbook or TSV linked above with the preprint.
 
 ## Pairwise statistics
 
@@ -55,8 +55,9 @@ Spearman uses average ranks for ties. Figure 2b uses its own 9,053-link cohort.
 ## Provenance and maintenance
 
 The [manifest](manifest.json) records current hashes, historical source hashes
-and retired Atlas rows. Its original manuscript hash identifies v17 provenance; `reviewed_against` identifies v22. The manuscript was not edited. The
-[validation record](validation.json) describes the checks performed on this set.
+and retired Atlas rows. Its original manuscript hash records v17.
+`reviewed_against` gives the December 4 preprint draft and its checksum.
+The [validation record](validation.json) describes the table checks.
 
 Edit active TSVs, then regenerate workbooks and output hashes:
 

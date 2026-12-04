@@ -40,9 +40,11 @@ window is normalized separately before averaging.
 K562 AG permutation uses unstranded track 571. Historical heldout raw files
 contain custom strand-selected RNA tracks. The paper builder selects only
 the configured unstranded track from `track_mean_lfcs`; preserve this selection
-and its six-decimal serialization. Scored zeros remain valid. Missing genes,
-out-of-context rows, failed rows and partial permutations remain distinguishable
-through status/count fields and are excluded by downstream benchmark contracts.
+and its six-decimal serialization. Scored zeros remain valid. For Figure 1,
+the benchmark retains every valid tested link and assigns zero to each
+predictor that could not score it.
+Status and count fields distinguish imputed zeros from computed zeros.
+Figure 2b uses a separate shared-eligibility cohort.
 
 Cerberus preserves the frozen library -> experiment -> assay/strand category
 aggregation. WTC11 permutation uses the sum of tracks 3878 and 3879 from

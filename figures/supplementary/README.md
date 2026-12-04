@@ -43,8 +43,8 @@ snakemake -s workflow/Snakefile -c1 paper_statistics paper_figures
 
 The [panel map](../../docs/figure_map.tsv) links every panel to its numerical
 output and renderer. CPU statistics and complete exports have been checked
-locally. The data DOI remains a draft and intentionally excludes inputs needed
-for ablations, ChIP and simulation panels. Fresh installation is untested. S2f retains
+locally. The public deposit excludes inputs needed
+for ablations, ChIP and simulation panels. S2f retains
 historical shuffle realizations with an
 [exact-replay limitation](../../docs/benchmarks/ablations.md#limitations).
 GPU inference is separate from these targets.

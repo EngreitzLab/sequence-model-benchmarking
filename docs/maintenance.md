@@ -64,8 +64,8 @@ metadata.
 
 ## Manuscript reconciliation
 
-The [v22 audit](reviews/v22_repository_audit_20261201.md) records the remaining
-manuscript corrections. Current calculation definitions include:
+The [v22 audit](reviews/v22_repository_audit_20261201.md) records the December 1
+manuscript review. Current calculation definitions include:
 
 | Location | Implemented definition |
 |---|---|
@@ -82,14 +82,11 @@ These notes do not modify the manuscript. Earlier implementation reviews retain
 their historical cohorts and panel numbering; use the benchmark guides for
 current definitions.
 
-## Draft data release
+## Published data release
 
-The author confirmed reserved DOI
-[10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764) for the draft
-data record. The December 1 archive `AG_benchmarking_data_v1.tar.gz` and its
-unpacked package exist locally. The archive SHA256 and package-manifest SHA256
-are pinned in [zenodo.yaml](../config/release/zenodo.yaml). The record remains
-unpublished; its public API currently returns 404.
+Zenodo published the December 1 archive on December 2, 2026. The archive and
+package-manifest SHA-256 values are pinned in the [release configuration](../config/release/zenodo.yaml).
+[Zenodo record](https://doi.org/10.5281/zenodo.24738764)
 
 From the repository root, import the unpacked package into a new artifact directory:
 
@@ -111,8 +108,7 @@ excluded ablation, ChIP and simulation artifacts. Optional profile crops are
 excluded as well. The full manifest verifier expects the complete artifact
 set; use `--artifact ARTIFACT_ID` to verify selected installed artifacts.
 
-After the author publishes the record, the downloader obtains file URLs from
-the Zenodo API and checks the pinned archive hash:
+To download and verify the published archive, run
 
 ```bash
 python workflow/scripts/release/download_zenodo.py --output results/downloads --extract
@@ -120,7 +116,7 @@ python workflow/scripts/release/import_zenodo.py \
   --package results/downloads/AG_benchmarking_data_v1 --output resources/data
 ```
 
-Before publication, reconcile the remaining manuscript references, refresh or
+Before releasing the preprint, reconcile the remaining manuscript references, refresh or
 document the deposit's older code snapshot, and confirm software citation and
 license metadata. Keep manuscript, software and data identifiers distinct.
 Preserve upstream license notices and complete original-study accessions in

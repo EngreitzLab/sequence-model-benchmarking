@@ -8,7 +8,7 @@ permutation settings.
 
 Run from the repository root in the analysis environment after staging the
 required artifacts. Complete S2 rendering requires the ablation inputs
-excluded from the draft deposit:
+excluded from the public deposit:
 
 ```bash
 snakemake -s workflow/Snakefile -c1 crispri_render_figure_s2 ablations_render_s2

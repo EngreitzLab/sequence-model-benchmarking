@@ -55,13 +55,13 @@
       "files": [
         {
           "file": "Table_S2_data_sources.tsv",
-          "bytes": 80215,
-          "sha256": "998b45fda8b79e2af23dc56e05e13c08ad54a35842ef81c7a0e634528a46a5de"
+          "bytes": 79655,
+          "sha256": "1bb978e0fdce099a65dda7413e0efa35e5a3776feca45fbad87b233fd398008d"
         },
         {
           "file": "Table_S2_data_sources.xlsx",
-          "bytes": 22875,
-          "sha256": "182fab5841cf3734721c7a36900ac962411c046dc8d46f658fa3ed16137cf9d4"
+          "bytes": 22904,
+          "sha256": "36b3535684ea87dd9e04e9f31ff7410b2d292997ee2d15575affaaf2217320a2"
         }
       ],
       "previous_table_number": "S2",
@@ -312,9 +312,9 @@
     "adjustment": "Published Figure 1 families; remaining pairs adjusted by BH within cohort and group"
   },
   "reviewed_against": {
-    "date": "2026-12-01",
-    "manuscript": "papers/simon/AG_benchmarking_versions/AG_Benchmarking_Outline_v22.docx",
-    "sha256": "ed97f310e5cdc785d5d3c202c33daf019a3357936c07343906a462d9401dd225",
+    "date": "2026-12-04",
+    "manuscript": "papers/simon/AG_benchmarking_versions/Sequence-Model-Benchmarking-Draft.docx",
+    "sha256": "bdae4ccdb1014a0c0f7800f09ffc728eb6395a14fbe2789e50c45c6d653b0c2c",
     "manuscript_modified": false
   },
   "ag2_provenance": {
@@ -323,8 +323,9 @@
   },
   "data_deposit": {
     "doi": "10.5281/zenodo.24738764",
-    "status": "draft",
+    "status": "published",
+    "published": "2026-12-02",
     "archive_sha256": "711939cdb68827fa2aacb1ea783ff62f3ee600bc0556980924a8aea8629af562",
-    "note": "Reserved DOI confirmed by the author; replaces the earlier reserved identifier in active Table S2. Archived source hashes remain historical."
+    "note": "Table S2 cites the published data and identifies archived inputs. The table snapshot inside the December 1 archive predates publication."
   }
 }

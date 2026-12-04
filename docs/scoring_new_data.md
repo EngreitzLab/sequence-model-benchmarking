@@ -36,6 +36,12 @@ Sequence edits use the same cohort file under `edit_cohorts`
 | AG2 API keys | `alphagenome2.api_key_files` or `SMB_ALPHAGENOME2_API_KEYS` | Your own keys; see [API keys](#api-keys) |
 | AG2 conditioning cells | `cohorts.<name>.ag2.conditioning` | AnnData of raw counts, for the `cond_*` arms |
 
+The unpacked [data deposit](https://doi.org/10.5281/zenodo.24738764) supplies
+`inference_setup/reference/gencode.v46.annotation.parquet` and
+`inference_setup/reference/track_metadata_human.parquet`. Set the corresponding
+reference paths to those files. Table S2 rows D01 and D07 identify the
+human genome and AG1 checkpoint.
+
 [Scoring](scoring.md) and [config/scoring/local.example.yaml](../config/scoring/local.example.yaml)
 describe the reference and checkpoint settings.
 
@@ -51,15 +57,11 @@ without its methods and methods without their section are errors.
 version: 1
 cohorts:
   my_k562_screen:
-    pairs: data/my_k562_screen.tsv.gz
+    pairs: resources/example/crispri/crispri_k562_benchmark_v1/k562_crispri_benchmark.tsv.gz
     cell_type: K562
-    methods: [ag1_permutation, ag1_gradient, cerberus_permutation, cerberus_gradient]
+    methods: [ag1_permutation, ag1_gradient]
     ag1:
       ontology_curie: 'EFO:0002067'
-      # permutation_tracks: [571]
-      # gradient_nan_out_of_context: true
-    cerberus:
-      description: 'RNA:K562'
 ```
 
 Name the file in `config/local.yaml` (`config/scoring/cohorts.yaml` is
@@ -68,7 +70,16 @@ ignored by Git):
 ```yaml
 scoring:
   cohorts: config/scoring/cohorts.yaml
+reference:
+  gencode_v46_annotation: results/downloads/AG_benchmarking_data_v1/inference_setup/reference/gencode.v46.annotation.parquet
+  alphagenome_track_metadata_human: results/downloads/AG_benchmarking_data_v1/inference_setup/reference/track_metadata_human.parquet
 ```
+
+With the archive unpacked as in the [reproduction guide](reproduction.md), `snakemake -s workflow/Snakefile -c1
+scoring_prepare_cohorts` prepares all 423 example pairs on CPU and selects
+K562 permutation track 571. Replace `pairs` with your own table and set the
+cell type and ontology for that screen. The [cohort template](../config/scoring/cohorts.example.yaml)
+includes Cerberus and AG2 settings.
 
 An invalid cohort file stops every Snakemake target, including the paper
 targets. Remove `scoring.cohorts` to return to manuscript-only configuration.
@@ -163,15 +174,21 @@ AG1 score rows are keyed by `chr, start, end, TargetGeneEnsemblID` and carry
 the remaining input columns. Input columns named like score columns are not
 repeated. Pairs whose gene is absent from GENCODE v46 have no score row; the
 preparation report counts them and the scorer `provenance.json` lists them.
-Use only rows with `failure_reason = scored` and `is_within_context` true;
-the [score contracts](scoring.md#score-contracts) define the reductions.
+For a Figure 1-style comparison, start with all valid tested links. Left-join
+each predictor by cell type, coordinates and version-stripped gene ID. Use
+`score_oriented` for permutation and `normalized_score` for gradient, and
+apply the method's eligibility and completion checks. Assign zero to a
+missing or ineligible score and keep an imputation flag. Starting with scored
+rows alone changes the denominator and can change AUPRC. For the paper's
+held-out estimand, supply the experimental case weights for both classes.
+See the [cohort and estimator definitions](benchmarks/crispri.md#cohorts-and-estimators).
 
 ## Validation
 
 | Checked | Not checked |
 |---|---|
 | Strict cohort and pairs validation on CPU fixtures | GPU execution of the cohort routes |
-| Rendered cohort commands equal the manuscript `primary_K562` commands up to paths, label, ontology and tracks | Numerical parity of the AG1 adapters with the research scorers on GPU |
+| Rendered cohort commands equal the manuscript `primary_K562` commands up to paths, label, ontology and tracks | Full-cohort GPU parity for a user-supplied dataset |
 | Manuscript commands unchanged with and without cohorts (`tests/scoring/test_manuscript_invariance.py`) | Predictive performance on new cell types or assays |
 | Generic preparation reproduces the manuscript K562 and held-out inputs | Symbols other than exact GENCODE v46 gene names |
 | The track rule selects the manuscript tracks for the five manuscript ontologies | Ontologies outside the manuscript |

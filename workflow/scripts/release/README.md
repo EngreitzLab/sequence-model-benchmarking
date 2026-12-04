@@ -5,9 +5,8 @@ records used by Figures 1, 2 and S1-S5. Author-side stagers read the research wo
 and write `<data_dir>/<artifact_id>/`, plus area-owned registry fragments and
 compact figure comparison tables. They do not modify research inputs or run
 models. Package stagers and `import_zenodo.py` use only the deposited package.
-The data DOI is reserved for a draft record; `download_zenodo.py` obtains API
-file links and verifies the archive after publication. No download endpoint is
-assumed while the record remains private.
+`download_zenodo.py` downloads the published Zenodo archive and checks its
+size and checksums.
 
 Each area source map under `config/release/` identifies original files and
 selected columns. `stage_ablation_designs.py` additionally prepares frozen
@@ -31,7 +30,7 @@ dataset or panel identities fail. Distinct model/track use records remain
 separate. The verifier checks every listed artifact's bytes and SHA-256; repeat
 `--artifact ARTIFACT_ID` to restrict verification to selected artifacts.
 
-All 267 staged files pass verification locally. The draft package supplies
+All 267 staged files pass verification locally. The published package supplies
 232 of them; `verify_manifest.py --deposited-only` checks that subset. The
 original workspace is required only for author-side staging. Final plot
 tables are comparison references, while the released pair, construct and

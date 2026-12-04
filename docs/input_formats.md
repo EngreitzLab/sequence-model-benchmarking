@@ -5,7 +5,7 @@ Paper reproduction reads versioned artifact directories at
 lists every file, its size and SHA-256. TSV files have a header; `.tsv.gz`
 files are gzip-compressed. Parquet files retain typed columns. JSON/YAML files
 record settings and sequence geometry. [Reproduction](reproduction.md) describes
-importing the draft December 1 package and the inputs excluded from that deposit.
+importing the published data package and the inputs excluded from that deposit.
 
 The [CRISPRi example](../resources/example/crispri/README.md) is runnable.
 [Table previews](../resources/example/table_previews/README.md) show the first
@@ -99,8 +99,8 @@ is version-stripped. Preparation stops on missing values, non-integer
 coordinates, `end < start`, duplicate `element_chr, element_start,
 element_end, gene_id` keys, unresolved or ambiguous symbols, a `CellType`
 column that differs from the cohort label, or a table in which no gene is
-in GENCODE v46. Zero-length elements are kept. Genes absent from GENCODE v46
-are counted and later omitted by the scorers.
+in GENCODE v46. Zero-length elements are kept. Preparation counts genes absent from GENCODE v46. AG1 omits those pairs
+from its score output. Cerberus and AG2 retain them with a failure status.
 
 ## User sequence edits
 

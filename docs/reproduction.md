@@ -30,37 +30,23 @@ Outputs are under `results/example/` (or the configured `results_dir`):
 
 ## Paper calculations
 
-The data DOI [10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764)
-is reserved for a draft record. The December 1 archive can be imported locally;
-public downloads become available after the author publishes the record.
-
-For an unpacked `AG_benchmarking_data_v1` directory:
-
-```bash
-python workflow/scripts/release/import_zenodo.py \
-  --package /path/to/AG_benchmarking_data_v1 --output resources/data
-python workflow/scripts/release/verify_manifest.py --data-dir resources/data --deposited-only
-```
-
-The importer verifies all package files, restores the original artifact layout
-and prepares AG2 inputs. It refuses to replace conflicting existing artifacts.
-Its provenance and conversion manifests are under `resources/data/.import/`.
-It does not modify the source archive or tracked repository manifests.
-
-After publication, this command obtains download links from the Zenodo API,
-checks the API checksum and the pinned SHA256, and extracts the archive:
+Download the [published dataset](https://doi.org/10.5281/zenodo.24738764) and
+import it from the repository root with the analysis environment active:
 
 ```bash
 python workflow/scripts/release/download_zenodo.py --output results/downloads --extract
 python workflow/scripts/release/import_zenodo.py \
   --package results/downloads/AG_benchmarking_data_v1 --output resources/data
+python workflow/scripts/release/verify_manifest.py --data-dir resources/data --deposited-only
 ```
 
-The download currently returns a clear error while the record remains a draft.
-It has not been tested against the unpublished file endpoint.
+The downloader checks Zenodo's checksum and the pinned SHA-256. If you already
+have the unpacked archive, pass its directory to the import command. The
+importer checks all 417 package files, prepares the AG2 inputs and writes its
+provenance under `resources/data/.import/`. It stops on conflicting files.
+The default `data_dir` is `resources/data`. If you import elsewhere, set
+`data_dir` to that path in `config/local.yaml`.
 
-Place each artifact at `<data_dir>/<artifact_id>/<file>` and set `data_dir`
-in `config/local.yaml` as described in [installation](installation.md#local-configuration).
 The archive supports CRISPRi, precise-edit, MPRA and CTCF readout statistics:
 
 ```bash
@@ -71,7 +57,22 @@ snakemake -s workflow/Snakefile -c1 deposited_statistics
 This target regenerates bootstraps and fitted parameters from observations and
 saved predictions. It includes AG2 and S5 agreement calculations. It does not
 require ablation, ChIP or simulation inputs, which were intentionally excluded
-from the deposit. Complete paper figures require those additional artifacts.
+from the deposit. With the default results directory, the public inputs support complete renders of
+Figures 1, S1 and S3:
+
+```bash
+snakemake -s workflow/Snakefile -c1 \
+  "$PWD/results/figures/figure_1/figure_1.svg" \
+  "$PWD/results/figures/figure_s1/figure_s1.svg" \
+  "$PWD/results/figures/figure_s3/figure_s3.svg"
+```
+
+A full render of Figures 2 and S2 requires ablation inputs. Figures 2, S4 and
+S5 also use ChIP profiles or simulation outputs. The published artwork for all
+seven figures is in the [figure index](../figures/README.md). The renderers
+recalculate panels and use their own layouts. Use the reference PNGs or SVGs
+for the manuscript artwork.
+
 With the complete input set, run:
 
 ```bash
@@ -107,9 +108,8 @@ For an installation containing only the deposited subset, run
 expects the complete artifact and output set.
 
 The CPU calculations and figure exports have been checked locally in an
-existing environment. Fresh installation and remote GitHub Actions execution
-remain untested. CPU preparation checks do not validate the numerical output
-of the GPU adapters, and the full production simulations have not been rerun.
+existing environment. The [hosted installation check](installation.md#requirements) also ran the
+small example. The full production simulations have not been rerun.
 
 S2f retains historical centered dinucleotide-shuffle predictions at 25%, 50%,
 75% and 100%. Their runs resumed partway through scoring; the saved records

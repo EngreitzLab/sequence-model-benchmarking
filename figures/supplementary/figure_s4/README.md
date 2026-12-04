@@ -5,7 +5,7 @@ and human RNA is c. This is the standard three-panel source composition.
 
 Run from the repository root in the analysis environment with CTCF artifacts
 staged. The complete figure requires ChIP and simulation inputs excluded
-from the draft deposit:
+from the public deposit:
 
 ```bash
 snakemake -s workflow/Snakefile -c1 ctcf_figure_s4

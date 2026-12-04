@@ -18,7 +18,7 @@ contact/expression comparisons. S5 contains AG1/AG2 agreement, reporter MPRA
 and CTCF results; the former S-LDSC figure remains excluded.
 
 Render all selected figures with `snakemake -s workflow/Snakefile -c1
-paper_figures` after staging the complete input set. The draft data deposit
+paper_figures` after staging the complete input set. The public data deposit
 excludes ablation, ChIP and simulation inputs needed for some panels; see
 [reproduction](../docs/reproduction.md). Numerical analysis stays in
 `workflow/scripts/`; the figure folders contain renderers, layouts, captions,

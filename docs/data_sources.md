@@ -2,10 +2,8 @@
 
 [resources/manifest.tsv](../resources/manifest.tsv) identifies individual artifact
 files by ID, version, SHA-256 and size. `staging_source` records the author-side
-source relative to the research root. The data deposit has reserved DOI
-[10.5281/zenodo.24738764](https://doi.org/10.5281/zenodo.24738764). The author
-confirmed on 2026-12-01 that it remains a draft, so public downloads are not
-yet available. This identifier is for data, not the manuscript or software.
+source relative to the research root. The December 2 data release is available on
+[Zenodo](https://doi.org/10.5281/zenodo.24738764).
 
 | Analysis | Starting inputs | Comparison references |
 |---|---|---|

@@ -32,6 +32,9 @@ tables are scored with [scoring new data](scoring_new_data.md).
 | AG2 interpreter and keys | `software.alphagenome2_python`; `alphagenome2.api_key_files` or `SMB_ALPHAGENOME2_API_KEYS` | As for [AG2 cohorts](scoring_new_data.md#api-keys) |
 | AG2 conditioning cells | `edit_cohorts.<name>.ag2.conditioning` | AnnData of raw counts, for `cond_rna` |
 
+The unpacked [data deposit](https://doi.org/10.5281/zenodo.24738764) contains
+the GENCODE annotation and human AG1 track metadata under `inference_setup/reference/`.
+
 ## Edit sets
 
 Edit sets are the `edit_cohorts` section of the user cohort file. One file

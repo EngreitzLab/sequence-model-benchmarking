@@ -47,8 +47,9 @@ remains identifiable through its status and imputation flag.
 Main K562 predictors: AlphaGenome 1 and 2 gradient/permutation, Cerberus
 gradient/permutation, ENCODE-rE2G Extended/DNase, ABC Extended/DNase, and
 negative absolute distance to TSS. Heldout omits Extended comparators.
-Permutation scores are negated so higher values imply stronger regulation;
-gradient and comparator scores retain their orientation. AlphaGenome requires
+For permutation, the oriented score is minus the mean alternate-to-reference
+log fold change. The AG2 input already contains this oriented score. Gradient
+and comparator scores retain their orientation. AlphaGenome requires
 in-context finite scores; permutation additionally requires scored status and
 ten shuffles. Cerberus requires scored status, all eight checkpoints and, for
 permutation, ten shuffles. All eligibility reasons are saved per pair.

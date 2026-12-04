@@ -15,8 +15,9 @@ Cerberus and AG2 methods to edits at other loci with the RNA readout.
 `config/release/sequence_edits.yaml` maps every source under research_root.
 `stage_sequence_edits.py` copies text cells and round-trip numerical values
 without changing scientific values. Output hashes, sizes and source mappings
-are in `resources/manifest_fragments/sequence_edits.tsv`; hosting is
-`UNRESOLVED`.
+are in `resources/manifest_fragments/sequence_edits.tsv`. The published archive
+contains the observations and member sums used for the paper statistics.
+[Data release](https://doi.org/10.5281/zenodo.24738764)
 
 | Source | Destination | Required resolution |
 |---|---|---|
