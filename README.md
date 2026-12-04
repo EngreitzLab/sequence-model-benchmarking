@@ -70,7 +70,8 @@ To score a new enhancer-gene dataset with the manuscript methods, see
 see [scoring new sequence edits](docs/scoring_new_edits.md).
 GPU parity of the AG1 and Cerberus CRISPRi scoring and sequence-edit adapters
 was checked on subsets ([review](docs/reviews/gpu_parity_20261202.md)); the
-other inference adapters remain unvalidated on GPU.
+other inference adapters remain unvalidated on GPU. Live AG2 calls were checked
+on subsets against the research code ([review](docs/reviews/ag2_parity_20261204.md)).
 
 ## Repository organization
 

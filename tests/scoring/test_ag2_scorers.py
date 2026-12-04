@@ -512,6 +512,7 @@ def test_proxy_rna_requests_and_scores(toy):
     assert table["failure_reason"].tolist() == ["scored"] * 4 + ["out_of_context",
                                                                  "missing_annotation", "scored"]
     assert table["Regulated"].tolist() == [True, False, True, False, False, True, False]
+    assert table["track_name"].eq(f"{CONDITION}_{PROTOCOL}").all() and table["track_strand"].eq(".").all()
     pairs = pd.read_parquet(plan_dir / "pairs.parquet")
     tasks = pd.read_parquet(plan_dir / "tasks_proxy_rna.parquet")
     expected = expected_rna_lfcs(toy.fasta, pairs, tasks, scale=lambda strand: 1.0)
@@ -724,7 +725,9 @@ def test_gradient_requests_scores_and_unresolved_genes(toy):
     table = pd.read_csv(scores, sep="\t")
     assert table.loc[table.TargetGeneEnsemblID.eq("ENSG00000099999"), "failure_reason"].tolist() == [
         "gene_not_in_server_annotation"]
-    assert (toy.root / "genes.tsv").exists()
+    genes = pd.read_csv(toy.root / "genes.tsv", sep="\t").set_index("gene_id")
+    assert json.loads(genes.loc["ENSG00000000001", "track_names"]) == [f"{CONDITION}_{PROTOCOL}"]
+    assert json.loads(genes.loc["ENSG00000000001", "track_strands"]) == ["."]
     weights = np.exp(-0.5 * (np.arange(-1200, 1200) / 300.0) ** 2)
     weights /= weights.sum()
     client = FakeClient(toy.fasta)

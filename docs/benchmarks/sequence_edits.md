@@ -187,7 +187,12 @@ the hosted API with your own key: AG2 manifests on the AG1 inputs with the
 deposited request tracks, one `ag2_profiles.py` job per condition label
 (`thp1`, `cd14`) and the Task 15 reduction to `member_sums.parquet`. Reducing
 all 2,892 saved research profiles with this code reproduces both deposited
-member-sum tables bitwise. These rules never feed publication targets.
+member-sum tables bitwise. Live calls for 3 Variant-EFFECTS and 3 SWAP-seq
+constructs on 2026-12-04 had the research sequence IDs and tracks, and member
+sums within 1.5% of the deposit except one SWAP-seq CAGE sum at 3.4%, after a
+hosted-model change; the research code run the same day gave bit-identical
+profiles ([review](../reviews/ag2_parity_20261204.md)). These rules
+never feed publication targets.
 Sequence edits at other loci use the RNA readout only:
 [scoring new sequence edits](../scoring_new_edits.md).
 

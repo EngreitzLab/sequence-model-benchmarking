@@ -75,7 +75,8 @@ dry-run examples above.
 ## Checks and limits
 
 CPU tests use analytic stub models to check reductions, gradients and geometry;
-AG2 tests use a fake client and fake keys, and make no API call.
+AG2 tests use a fake client and fake keys, and make no API call; live calls
+were checked on subsets ([review](../../../docs/reviews/ag2_parity_20261204.md)).
 `verify_saved_outputs.py` is an author-only comparison against frozen research
 inputs, windows, eligibility, categories and shuffles; its source map is not a
 publication or inference dependency. Frozen source/checkpoint hashes are in

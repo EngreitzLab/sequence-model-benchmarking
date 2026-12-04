@@ -186,6 +186,8 @@ def cmd_reduce(args) -> int:
     genes = pd.DataFrame([{"gene_id": g, **e["vals"], **{k: e["record"].get(k) for k in
                            ("attempts", "latency_seconds", "utc_end", "key_index")}}
                           for g, e in entries.items()])
+    for column in genes.columns:
+        genes[column] = genes[column].map(lambda v: json.dumps(v) if isinstance(v, list) else v)
     genes.to_csv(args.output.with_name("genes.tsv"), sep="\t", index=False)
     summary = grad.summary(table)
     print(json.dumps(summary))

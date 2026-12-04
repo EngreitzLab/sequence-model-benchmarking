@@ -177,7 +177,7 @@ the [score contracts](scoring.md#score-contracts) define the reductions.
 | The track rule selects the manuscript tracks for the five manuscript ontologies | Ontologies outside the manuscript |
 | The Cerberus category rule gives the manuscript categories and groups for the five manuscript descriptions; the shipped table reproduces the manuscript candidate rows | GPU execution of the Cerberus cohort routes and the cohort pilot checks |
 | Cerberus cohort preparation runs on CPU fixtures; rendered cohort commands equal the manuscript Cerberus commands up to paths | Cerberus biosamples outside the manuscript |
-| AG2 requests, reductions, keys, concurrency, retries and resume with a fake client; plans and reducer against the research and deposited AG2 runs ([AlphaGenome 2](#validation-and-limits)) | Live AG2 calls from this repository |
+| AG2 requests, reductions, keys, concurrency, retries and resume with a fake client; plans and reducer against the research and deposited AG2 runs; live calls on subsets, bit-identical to the research code on the same day ([AlphaGenome 2](#validation-and-limits)) | Live reproduction of the deposited AG2 permutation scores, which the hosted model no longer gives |
 
 Gene symbols resolve only by exact, unique GENCODE v46 names. Older symbols
 and names shared by several genes stop preparation with a list; supply
@@ -369,7 +369,7 @@ always for conditioned tracks, the call stage checks the track: a name and
 strand that do not match exactly one track of the response, or a reference
 track that is not observed, stop it with the response's track list. The cohort
 route writes the same table to `alphagenome2/tracks.tsv`. Gradient track sets
-are recorded per gene in `gradient/<arm>/genes.tsv`.
+are recorded per gene in `gradient/<arm>/genes.tsv` as JSON lists.
 
 ### Gradient calls and reduction
 
@@ -552,7 +552,11 @@ that the seed stream sees the same rows in the same order:
 routes; the manuscript scoring jobs are unchanged
 (`tests/scoring/test_manuscript_invariance.py`). Hosted-model outputs can
 change without a client change: the deposit records the client and model
-selection, and no server checkpoint checksum was supplied.
+selection, and no server checkpoint checksum was supplied. A change after
+2026-12-01 shifted single calls by about 0.1%, which moved K562 permutation
+`mean_lfc` by a median 1.8e-3, close to a typical score, while gradient scores
+moved by at most 2.6%. The research code gives the same values as this
+repository on the same day ([review](reviews/ag2_parity_20261204.md)).
 
 ### Validation and limits
 
@@ -563,9 +567,10 @@ selection, and no server checkpoint checksum was supplied.
 | Plan and reducer against the research Task 16 teloHCASMC run (local test) | Identical call manifests for the four call sets; scores of all five arms agree within 1e-12 |
 | Gradient eligibility and normalization against the deposit (fixture) | Equal on the fixture pairs |
 | Request construction, reductions, key handling, concurrency, retries, stall and resume | Fake-client CPU tests (`tests/scoring/test_ag2_*.py`) |
+| Live calls through the cohort rules on 2026-12-04: 51 K562 gradient genes, the first 50 K562 permutation window groups and 4 teloHCASMC pairs in all five arms ([review](reviews/ag2_parity_20261204.md)) | Requests, windows, shuffles, tracks and conditioning cells exact; per-call values within 0.7% above a near-zero floor and gradient scores within 2.6% of the research runs; permutation `mean_lfc` differs by up to 5.4e-3 (median 1.8e-3 on K562) because the hosted model changed after 2026-12-01; resume repeats no committed call. Run the same day, the research code and this repository give bit-identical K562 permutation, gradient and sequence-edit values |
 
-Not checked: live calls from this repository; gradient arrays against the
-research runs, which stored no gradients; `predict_variant` on windows that
+Not checked: live calls beyond the review subsets, including sharded
+permutation; gradient arrays against the research runs, which stored no gradients; `predict_variant` on windows that
 cross a chromosome end (no research run had one); conditioned arms on cohorts
 outside Task 16. The research conditioning sets built from Ensembl-indexed
 matrices kept valid IDs absent from GENCODE v46 (26 of 20,048 genes for the
