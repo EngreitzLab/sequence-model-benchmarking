@@ -17,8 +17,7 @@ The specification passed a fresh Linux installation in
 [GitHub Actions](https://github.com/EngreitzLab/sequence-model-benchmarking/actions/runs/46831174512)
 on 2026-12-01 (Pacific time). The hosted run passed 143 tests, skipped 56 checks
 requiring unavailable inputs or local software, and completed the small
-example. Complete paper calculations under R 4.5.3 remain untested; see the
-[CI diagnosis](reviews/ci_20261201.md). No GPU is needed for the example or
+example. Complete paper calculations under R 4.5.3 have not been rerun in that environment. No GPU is needed for the example or
 the paper calculations.
 
 ## Install and run the example

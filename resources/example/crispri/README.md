@@ -12,3 +12,5 @@ panel 1b2. The example requires no release download or model inference.
 
 `make_example.py --data-dir results/release --outdir resources/example/crispri`
 regenerates this subset from the release artifacts without changing values.
+
+The [external benchmarking example](../../../docs/scoring_new_data.md#benchmark-scores-against-crispri) uses the same experimental links and the AG1 normalized gradient. Its YAML and predictor configuration are in this directory.

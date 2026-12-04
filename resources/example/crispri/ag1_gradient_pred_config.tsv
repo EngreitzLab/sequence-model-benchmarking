@@ -1,0 +1,2 @@
+pred_id	pred_col	boolean	alpha	aggregate_function	fill_value	inverse_predictor	pred_name_long	color
+AG1	normalized_score	FALSE	0.02	max	0	FALSE	AG1 RNA gradient	steelblue

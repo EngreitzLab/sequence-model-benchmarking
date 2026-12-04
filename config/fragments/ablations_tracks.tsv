@@ -1,2 +1,2 @@
 model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
-alphagenome_permutation	human	rna_seq	571	polyA plus RNA-seq	K562	.	UNRESOLVED		Figure 2d; S2b-g
+alphagenome_permutation	human	rna_seq	571	polyA plus RNA-seq	K562	.	Not supplied in model metadata		Figure 2d; S2b-g

@@ -134,14 +134,11 @@ repeated MPRA `presp` values make observations dependent; no tests are run.
 
 | Element | Reporter | In-genome |
 |---|---|---|
-| Scorer | `sp_AlphaGenome/scripts/scoring/score_mpra_constructs.py`, sha256 `a408f203...` (identical snapshot in run `inputs/`) | `scripts/scoring/score_explicit_sequences.py`, current sha256 `36847fa7...` (not pinned by the run sidecar) |
-| Builder | the scorer; insert table from `scripts/prep/prepare_mpra_sequence_correction.py` (`5346bc5d...`) | `scripts/prep/build_end_cont_presp2.py` (`b40667c4...`, equals `build_report.json` code hash); `validate_end_cont_presp2.py` |
-| Model | alphagenome-pytorch 0.3.1.dev12+g0f1bd2e78.d20260928; `model_all_folds.safetensors` `8c1cde57...` | same checkpoint hash; package revision UNRESOLVED |
+| Model | alphagenome-pytorch 0.3.1.dev12+g0f1bd2e78.d20260928; `model_all_folds.safetensors` `8c1cde57...` | same checkpoint hash; original package revision unrecorded |
 | Track | `rna_seq` 571, K562 polyA+ RNA-seq, unstranded | same |
 | Geometry | 16,384 bp, construct at offset 6,212, forward strand, barcode `GTGCTCCCTCGATAAC`, flanks from hg38 chr1:4,275,899-4,288,934 dinucleotide-shuffled with seed 20260526 | 1,048,576 bp windows centered on host TSS; promoter footprint replaced at TSS; three shuffles, base seed 20261013 |
 | Readout | Sum over reporter exon union including barcode | Sum over host transcript exon union |
 | Sequence correction | 2026-11-10: exact assay inserts for eight enhancers (492 pairs) | Focal enhancers use verified genomic coordinates; their sequence hashes equal the exact assay inserts for all 165 enhancer/library IDs, so the correction does not change in-genome sequences |
-| Run | 2026-11-10, job 51818838 (A100, H200, H100) | 2026-10-13, job 47717333 |
 
 Regeneration when an upstream element changes:
 

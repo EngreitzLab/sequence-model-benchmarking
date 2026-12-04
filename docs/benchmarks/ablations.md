@@ -177,30 +177,9 @@ with 95% percentile intervals from 1,000 paired target-gene draws (R
 S2g: Spearman for the distributed layout over all pairs; scatter shows
 positives.
 
-## Prediction provenance
+## Prediction inputs
 
-| Family | Mask builder | Scorer and revision | Checkpoint, track, context | Seeds |
-|---|---|---|---|---|
-| Regional native (round 5) | `sp_AlphaGenome/scripts/prep/prepare_regional_ablation.py` | `scripts/scoring/run_regional_ablation.py` -> `variant_scorer.py` (`variant_scorer_common.py` sha256 `3ba21405...`) | `model_all_folds.safetensors`; track 571 exon sum; midpoint-centered adaptive context | focal `stable-pair-v1`, namespace `task9-focal-v1`, base seed 42 |
-| Regional exon-protected (round 6) | `prepare_regional_nonexonic.py` (snapshot in the round-6 `code/prep/`) | `run_regional_nonexonic.py`, same scorer checksum | same | reference `task9-reference-v1`, 3 backgrounds; focal as native |
-| Feature v3 | `prepare_neighborhood_ablation_production.py`, `build_internal_feature_ablation_manifests.py`, `build_perturbation_manifests.py`, `scoring/common/neighborhood_geometry.py`; feature catalog `internal_ablations/inputs/feature_catalog.tsv.gz` | `run_neighborhood_ablation_production.py` / `run_neighborhood_ablation_resume.py`, scorer `3ba21405...` | same model and track; adaptive context expanded to contain the domains, up to 1 Mb | as above; 3 focal shuffles |
-| Composition, historical (rounds 2-3; native) | round-2 centered and round-3 distributed/single-base specs (`internal_scramble*/inputs/`) | `variant_scorer.py` (no checksum recorded in sidecars); native `standard_permutation/...10perm.tsv`, RNA `reference_scores/...ref_only.tsv` | same model and track; midpoint adaptive context | global seed 42 (not pair-specific) |
-| Composition, round 4 | `prepare_internal_composition.py` with `config/task5_internal_composition_2026-10-09.json` | `run_internal_composition.py` -> `variant_scorer_composition.py` (sha256 `e231ae72...`) | same | `stable-pair-v1`, `inrepo-altschul` |
-
-The AlphaGenome implementation is the PyTorch port in `alphagenome-pytorch`
-(checkout revision `0f1bd2e`; the run sidecars do not record the revision
-used at scoring time). `prepare_task13_annotated_intervals.py` and
-`run_task13_annotated_intervals.py` (Task 13, focal-window composition) are
-not used by any selected panel.
-
-Regeneration if an upstream element changes: a scorer, checkpoint or track
-change requires rescoring every family. A change to regional mask geometry
-requires round 6 only (the native control is mask-independent) unless the
-focal seeds or context policy change, which requires the native too. A
-feature-catalog or translation change requires the 60 feature runs; the
-native `native_n3` changes only with context geometry. A composition spec
-change requires the affected round; the historical native is shared by all
-composition conditions.
+All ablations use the AlphaGenome all-folds model and K562 unstranded RNA track 571. The deposited designs specify each pair, protected interval and edited region. The [inference guide](../../workflow/scripts/ablations/README.md) gives the scoring rules and shuffle definitions. The public deposit omits the resulting ablation predictions used in Figure 2d and S2b-g.
 
 ## Verification
 

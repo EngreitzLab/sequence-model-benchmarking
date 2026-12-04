@@ -18,6 +18,18 @@ tables are scored with [scoring new data](scoring_new_data.md).
 | `cerberus_rna` | Cerberus, local weights | 8 checkpoints x 2 orientations | Your biosample's ENCODE RNA tracks |
 | `ag2_rna` | AG2, hosted API, your key | 2 orientations per arm | One `RNA_SEQ` track per arm (`proxy_rna`, `cond_rna`) |
 
+## Quick start
+
+Define `edit_cohorts.<name>` with your edit table, model and assay selection as in the [edit-set example](#edit-sets). Set the reference paths below. The preparation step validates edits on CPU and writes the per-allele sequence hashes and masks. Inspect these before running the model.
+
+```bash
+snakemake -s workflow/Snakefile -c1 prepare_edit_cohorts
+snakemake -s workflow/Snakefile -n inference_edit_cohorts
+snakemake -s workflow/Snakefile -c1 inference_edit_cohorts
+```
+
+Join the resulting [effects table](#outputs) to your measurements by `edit_id`. The AG1 and Cerberus user-defined edit routes have CPU preparation checks. Their GPU comparisons used the manuscript PPIF routes. [Validation results](inference_validation.md)
+
 ## Inputs
 
 | Input | Configuration key | Notes |
@@ -143,10 +155,10 @@ anchor, gene and tracks.
 
 | Step | AG1 | Cerberus | AG2 | Manuscript precedent |
 |---|---|---|---|---|
-| Input length | 1,048,576 bp | 786,432 bp | 1,048,576 bp (the AG1 inputs) | `inference_runs.json` `ve_ag`, `ve_cerberus`; Task 15 AG2 manifests |
+| Input length | 1,048,576 bp | 786,432 bp | 1,048,576 bp (the AG1 inputs) | `inference_runs.json` `ve_ag`, `ve_cerberus`; AG2 request manifests |
 | Window | `anchor_position - L/2`, hg38, zero shift | same | same | `prepare_inference.py` |
 | Assembly | Left boundary fixed; replacement inserted; native flank extended (deletion) or trimmed (insertion) at the right; identity edit must rebuild the reference | same | same | `native_sequence.assemble` |
-| Orientations | Forward and reverse complement | same | same | All Task 12 and Task 15 runs |
+| Orientations | Forward and reverse complement | same | same | All manuscript edit runs |
 | Members | 1 checkpoint x 2 | 8 checkpoints x 2 (bfloat16) | 1 call x 2 per arm (`ALL_FOLDS`) | `members` in `config/benchmarks/sequence_edits.yaml` |
 | Native output | 1 bp, `rna_seq` head | 24,576 bins of 32 bp, human head | 1 bp `RNA_SEQ` | Same runs |
 | Strand restoration | Reverse bins; exchange strand partners | same | same | `seqedits.restore_reverse_complement` |
@@ -178,7 +190,7 @@ padding is invented.
 
 ## AlphaGenome 2 calls
 
-`ag2_profiles.py` ports the research Task 15 driver on the client, keys,
+`ag2_profiles.py` ports the manuscript AG2 driver on the client, keys,
 retries and store of `workflow/scripts/scoring/alphagenome2`. Each job runs
 one arm (manuscript preset: one condition label):
 
@@ -192,7 +204,7 @@ predict_sequence(sequence=<input or its reverse complement>, organism=HOMO_SAPIE
 | Tracks | Each manifest track must match exactly one response track by name and strand; reference-condition tracks must be `observed` |
 | Profiles | float32, `profiles/<arm>/<orientation>/<id[:2]>/<id>.npz`, bound to the manifest SHA-256 |
 | Identity repeats | First input, forward, repeated before the bulk calls (rtol 1e-5, atol 1e-6; failure stops) and after them (recorded) |
-| Concurrency and retries | Every configured key, at most 5 calls in flight per key; the research Task 12 retry rule (`RESOURCE_EXHAUSTED`, `UNAVAILABLE`, `DEADLINE_EXCEEDED` from 15 s, doubling to 600 s, 8 attempts) |
+| Concurrency and retries | Every configured key, at most 5 calls in flight per key; the sequence-edit retry rule (`RESOURCE_EXHAUSTED`, `UNAVAILABLE`, `DEADLINE_EXCEEDED` from 15 s, doubling to 600 s, 8 attempts) |
 | Store and resume | `calls_<arm>.sqlite` records every committed call; a rerun repeats only uncommitted calls and refuses changed inputs, code or conditioning |
 | Keys | Never printed, logged or recorded; exit 2 without a key; exit 75 when stopped or stalled |
 
@@ -233,7 +245,7 @@ Rows keep the edit table order and join to it on `edit_id`. Use rows with
 `ag2_prime_editing_v1`: AG2 manifests on the AG1 inputs with the deposited
 `<study>_selected_tracks.tsv`, calls for `thp1` (`EFO:0001253`, CAGE) and
 `cd14` (`UBERON:0000178_CL:0001054`, `RNA_SEQ`; Variant-EFFECTS also `DNASE`),
-and the Task 15 reduction: THP-1 CAGE summed over both hCAGE strands in the
+and the manuscript readout: THP-1 CAGE summed over both hCAGE strands in the
 768 bp window and CD14 RNA (the AG1-41 equivalent) over the PPIF exon union.
 The output `reduced/<study>_ag2/member_sums.parquet` has the deposited schema.
 CAGE exists only in this preset.
@@ -245,7 +257,7 @@ CAGE exists only in this preset.
 | User edit sets from the released PPIF alleles (`tests/sequence_edits/test_edit_cohort_equivalence.py`, local) | All 686 AG1 and 686 Cerberus constructs: reference and alternate SHA-256, window start, context, wrapper and TSS-deletion flags equal the manuscript associations; masks are the 2,671 bp exon union; rules select tracks 41 and 3319 |
 | Manuscript jobs with and without edit sets (`tests/sequence_edits/test_manuscript_invariance.py`) | Unchanged against the recorded jobs |
 | Manuscript preparation before and after this route | Byte-identical manifests, associations and sequences for all eight study/model datasets |
-| AG2 reduction on saved research Task 15 profiles (fixture, and all 2,892 profiles locally) | Member sums bitwise equal to `ag2_prime_editing_v1` |
+| AG2 reduction on saved manuscript AG2 profiles (fixture, and all 2,892 profiles locally) | Member sums bitwise equal to `ag2_prime_editing_v1` |
 | AG2 request construction, track checks, resume, identity repeats, keys and the 5-call cap; RNA reduction | Fake-client and mock-backend CPU tests (`tests/sequence_edits/test_edit_cohorts.py`) |
 
 Not checked: GPU or live API runs of the user routes, and loci other than

@@ -1,5 +1,5 @@
 {
-  "description": "First five data records, preserving all columns. Documentation previews, not complete analysis inputs. Source identities are recorded in resources/manifest.tsv.",
+  "description": "First five records of selected release files. The CTCF RNA preview omits an author-side file path.",
   "files": [
     {
       "file": "sequence_edit_members.tsv",
@@ -47,7 +47,7 @@
       "file": "ctcf_rna_scores.tsv",
       "source": "ctcf_human_alphagenome_v1/rna_scores.tsv",
       "data_rows": 5,
-      "sha256": "e22058d07b3631996bd1663b2e1c40559fcf2166b2a208354c31ea5178c6eb9b"
+      "sha256": "b6e7ca6e8a656214b4b4e300b326e365a006cd7fa670f72968426632a0952a14"
     },
     {
       "file": "ctcf_contact_pixels.tsv",

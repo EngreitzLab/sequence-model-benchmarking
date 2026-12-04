@@ -188,6 +188,8 @@ def test_ag2_package_import_preserves_native_records(release_dir, tmp_path):
     manifest = read(fragment)
     assert len(manifest) == 10 and manifest.artifact_id.eq("ag2_prime_editing_v1").all()
     for row in manifest.itertuples():
+        assert not Path(row.staging_source).is_absolute()
+        assert (package / row.staging_source).is_file()
         assert (output / row.artifact_id / row.file).read_bytes() == (staged / row.file).read_bytes()
     record = json.loads((output / ".import/sequence_edits_staging/staging_record.json").read_text())
     assert len(record) == 10

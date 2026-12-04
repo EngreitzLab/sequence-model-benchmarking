@@ -1,8 +1,7 @@
 # Input table previews
 
 These files contain the first five data records of selected released tables,
-with all original columns. They document formats and preserve source cell
-values. They are incomplete examples: model members, baselines and join partners
+with the original data values. The CTCF RNA preview omits an author-side manifest path. They are incomplete examples: model members, baselines and join partners
 may be absent, so they must not be used as analysis inputs.
 
 [Input formats](../../../docs/input_formats.md) describes identifiers, units and

@@ -32,8 +32,7 @@ resume matching partial checkpoints. Partial legacy-sequential runs are
 refused because the frozen interval-reference engine cannot safely replay
 their RNG stream. Start a new output path and complete those runs without
 partial resume. This guard does not establish that frozen historical values
-are incorrect. The four-condition review plan is
-[round2_clean_rescoring.md](../../../docs/reviews/round2_clean_rescoring.md).
+are incorrect.
 
 Raw run sidecars and all collected labels, geometry/conditions and metadata
 are declared workflow files. Missing collected companions rerun collection.

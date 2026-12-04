@@ -124,3 +124,10 @@ Column definitions:
 
 Do not invent download URLs, DOIs, accessions or checksums. Use
 `UNRESOLVED` and describe what is missing.
+
+
+## Add an enhancer-gene model
+
+Implement the model-specific scorer under `workflow/scripts/scoring/`. Declare its biosample and track selection explicitly, record the reference assembly and model revision, and return a status for each tested link. For comparisons with the paper, document how the output resolution, strand convention and supported sequence context affect each score. Preserve the tested cohort, the score orientation and the treatment of ineligible links specified in the [CRISPRi methods](benchmarks/crispri.md).
+
+Register the validator in `MODEL_SECTIONS`, add the model field to `Cohort`, and register the methods and output directory in [cohorts.py](../workflow/scripts/scoring/cohorts.py). Add the preparation and inference rules in [scoring.smk](../workflow/rules/scoring.smk). Check a small cohort against the model's native implementation and run [the manuscript invariance tests](../tests/scoring/test_manuscript_invariance.py). The [worked CRISPR_comparison example](scoring_new_data.md#benchmark-scores-against-crispri) shows how to pass the resulting predictor to the experimental benchmark.

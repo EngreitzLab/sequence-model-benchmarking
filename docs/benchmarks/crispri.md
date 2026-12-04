@@ -19,12 +19,12 @@ path and size. The released package is imported separately with
 |---|---|---|
 | EPCrisprBenchmark K562 training table | `crispri_k562_benchmark_v1` | 10,356 tested pairs, 471 positives; original labels, eligibility and annotations |
 | Four-cell heldout CRISPRi table | `crispri_heldout_benchmark_v1` | 2,460 tested pairs; K562 excluded; frozen direct-effect weights |
-| Task 1 and Task 5 AlphaGenome scores | `alphagenome_crispri_k562_scores_v1` | Raw permutation/gradient scores, status/context fields, context-sweep scores |
-| Task 2 AlphaGenome scores | `alphagenome_crispri_heldout_scores_v1` | Raw pooled gradient and per-track permutation scores |
-| Task 15 saved AG2 predictions | `alphagenome2_crispri_scores_v1` | Single TSS-centered gradient and midpoint permutation; scored status and context flags retained |
-| Task 14 completed Cerberus runs | `cerberus_crispri_scores_v1` | Gradient/permutation for primary_K562 and four heldout cell types; checkpoint counts |
+| K562 AlphaGenome scores | `alphagenome_crispri_k562_scores_v1` | Raw permutation/gradient scores, status/context fields, context-sweep scores |
+| Held-out AlphaGenome scores | `alphagenome_crispri_heldout_scores_v1` | Raw pooled gradient and per-track permutation scores |
+| AlphaGenome 2 predictions | `alphagenome2_crispri_scores_v1` | Single TSS-centered gradient and midpoint permutation; scored status and context flags retained |
+| Cerberus predictions | `cerberus_crispri_scores_v1` | Gradient/permutation for primary_K562 and four heldout cell types; checkpoint counts |
 | Secondary benchmark r8_mainline_ag/r5_heldout and comparator sources | `crispri_comparator_scores_v1` | Comparator matrices, K562 ABC candidates, Extended LOCOCV CRISPRi predictions |
-| Task 9 cached feature tables | `crispri_k562_feature_table_v1` | Per-link DNase and Extended features; no new feature inference |
+| K562 feature tables | `crispri_k562_feature_table_v1` | Per-link DNase and Extended features; no new feature inference |
 
 Downstream scripts read release artifacts and repository references only.
 Ensembl versions are stripped for the documented gene joins; duplicate join keys
@@ -56,8 +56,7 @@ permutation, ten shuffles. All eligibility reasons are saved per pair.
 
 ENCODE-rE2G DNase and Extended use the unweighted arithmetic mean of matched
 candidate element scores for each tested link. The secondary matrices retain the
-same-cell target-gene matches and Ensembl repairs. Cerberus uses Task 14 r1
-gradients and r2 permutation scores, including the corrected WTC11 scores.
+same-cell target-gene matches and Ensembl repairs. Cerberus uses the deposited gradient and permutation scores for each cell type.
 
 K562 ABC DNase sums candidate scores for the same chromosome and
 version-stripped target gene whose intervals overlap the tested interval.

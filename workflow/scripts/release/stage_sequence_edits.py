@@ -431,9 +431,12 @@ def main() -> None:
                 if p.is_file():
                     source_hashes[s] = provenance.sha256(p)
             records[f"{artifact_id}/{filename}"] = {"sources": source_hashes or srcs, "selection": notes.get(filename, "all rows and columns")}
+            manifest_sources = srcs
+            if artifact_id == AG2:
+                manifest_sources = [Path(source).relative_to(args.package.resolve()).as_posix() for source in srcs]
             rows.append(dict(artifact_id=artifact_id, version="v1", file=filename, kind=kind,
                              sha256=provenance.sha256(path), bytes=path.stat().st_size,
-                             description=description, staging_source=";".join(srcs),
+                             description=description, staging_source=";".join(manifest_sources),
                              release_location="UNRESOLVED"))
     rows.extend(previous.loc[~previous.artifact_id.isin(stages)].to_dict("records"))
     fragment.parent.mkdir(parents=True, exist_ok=True)

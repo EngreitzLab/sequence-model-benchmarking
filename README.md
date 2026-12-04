@@ -35,8 +35,11 @@ A fresh Linux installation, unit checks and the example passed
 
 ## Analyses
 
+For Figure 1b-d the workflow starts with 10,356 tested K562 enhancer-gene links and 2,460 held-out links. Each predictor is evaluated on the full cohort, assigning zero to links outside its scoring criteria. The held-out curves weight both positive and negative links by the published direct-effect probabilities. The workflow uses 10,000 paired bootstrap draws for score comparisons. For Figure 1e-i it reduces model predictions to the same expression readout for each PPIF edit and compares them with measurements within each study and distance group.
+
 | Analysis | Panels | Comparison |
 |---|---|---|
+| [Model inputs and targets](figures/figure_2/assets/model_inputs_2a.svg) | 2a | Model input and target schematic |
 | [CRISPRi](docs/benchmarks/crispri.md) | 1a-d, S1a-h, 2b/c, S2a | Enhancer-gene prediction in K562 and held-out cell types; context and molecular-feature associations |
 | [Sequence edits](docs/benchmarks/sequence_edits.md) | 1e-i, S5a-d | PPIF expression effects and AG1/AG2 agreement on separately defined shared cohorts |
 | [Ablations](docs/benchmarks/ablations.md) | 2d, S2b-g | Contributions of sequence regions, genomic features and composition to AlphaGenome scores |
@@ -57,8 +60,7 @@ After importing it and configuring `data_dir`, the supported calculations are:
 snakemake -s workflow/Snakefile -c1 deposited_statistics
 ```
 
-The deposit intentionally excludes ablation predictions, ChIP profiles and
-simulation artifacts. With those additional inputs, `paper_statistics` and
+The deposit excludes the ablation predictions for Figure 2d and S2b-g, the Car2 CTCF ChIP profiles for S4a, and the outputs used for simulation overlays. With those additional inputs, `paper_statistics` and
 `paper_figures` reproduce the complete figure set. These targets use saved
 predictions. [Input formats](docs/input_formats.md)
 describes the tables and example files. [Scoring](docs/scoring.md) describes
@@ -73,10 +75,7 @@ comparison with your measurements. Both routes support AlphaGenome,
 AlphaGenome 2 and Cerberus. See the [enhancer-gene guide](docs/scoring_new_data.md)
 and [sequence-edit guide](docs/scoring_new_edits.md).
 
-GPU parity of the AG1 and Cerberus CRISPRi scoring and sequence-edit adapters
-was checked on subsets ([review](docs/reviews/gpu_parity_20261202.md)); the
-other inference adapters remain unvalidated on GPU. Live AG2 calls were checked
-on subsets against the research code ([review](docs/reviews/ag2_parity_20261204.md)).
+AG1 and Cerberus matched deposited predictions on GPU subsets of the manuscript routes. For user-defined cohorts and edit sets, validation covers CPU preparation. AG2 has separate live API subset checks. [Adding a new model](docs/development.md#add-an-enhancer-gene-model) requires a scorer and workflow changes. The MPRA and CTCF workflows use the study designs. [Validation results](docs/inference_validation.md)
 
 ## Repository organization
 
@@ -93,5 +92,8 @@ on subsets against the research code ([review](docs/reviews/ag2_parity_20261204.
 Developer instructions and release maintenance are in
 [development](docs/development.md). Use
 [GitHub Issues](https://github.com/EngreitzLab/sequence-model-benchmarking/issues)
-for questions about the code. Paper citation metadata and the repository license
-are pending; see [data sources](docs/data_sources.md).
+for questions about the code.
+
+## Citation
+
+Cite Simon K. Pritchard, Maya U. Sheth, Andreas R. Gschwind, Yingxuan Tan, Anshul Kundaje and Jesse M. Engreitz, *Benchmarking DNA sequence models on molecular features underlying enhancer-promoter communication*. Record the Git revision used for analysis and cite the [data release](https://doi.org/10.5281/zenodo.24738764) for saved predictions. [Software and data terms](docs/data_sources.md)

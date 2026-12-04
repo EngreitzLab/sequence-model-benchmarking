@@ -23,6 +23,8 @@ jobs:
         run: python -m pytest -q
       - name: Registry consistency
         run: python workflow/scripts/release/merge_registries.py --check
+      - name: Supplementary tables
+        run: python figures/supplementary/tables/export_workbooks.py --check
       - name: Workflow dry run
         run: snakemake -s workflow/Snakefile -n example
       - name: Small example

@@ -2,7 +2,7 @@
 
 [resources/manifest.tsv](../resources/manifest.tsv) identifies individual artifact
 files by ID, version, SHA-256 and size. `staging_source` records the author-side
-source relative to the research root. The December 2 data release is available on
+source relative to the research root or unpacked deposit. Readers can locate the deposited files using the archive-relative names in [the deposit manifest](../resources/deposit_manifest.tsv). The December 2 data release is available on
 [Zenodo](https://doi.org/10.5281/zenodo.24738764).
 
 | Analysis | Starting inputs | Comparison references |
@@ -20,9 +20,7 @@ not the validity of the original experiment or model output.
 
 The model and track registries retain analysis-specific settings as separate
 rows when necessary. A repeated model ID can denote different context lengths,
-checkpoint sets or use-specific records; it is not a unique lookup key. Track
-accessions and checkpoint metadata that cannot be established are marked
-`UNRESOLVED`. See [scoring](scoring.md) for implementation revisions and patches.
+checkpoint sets or use-specific records; it is not a unique lookup key. The track registry identifies accessions supplied by the model metadata. The model registry records available checkpoint and code revisions. See [scoring](scoring.md) for implementation revisions and patches.
 
 The [supplementary tables](../figures/supplementary/tables/README.md) provide
 software versions, experimental sources and model-track metadata. Tables
@@ -30,7 +28,7 @@ S4/S5 contain additional Figure 1 pairwise statistics.
 
 The [supplementary index](../figures/supplementary/README.md) records the current
 S1-S5 source selections. S4 uses the current standard three-panel assembly;
-S5 contains AG2 comparisons. The older S-LDSC figure remains outside scope.
+S5 contains AG2 comparisons.
 
 The repository license and final citation metadata remain pending. Existing third-party license notices are retained;
 their terms are not replaced by a repository-wide license.

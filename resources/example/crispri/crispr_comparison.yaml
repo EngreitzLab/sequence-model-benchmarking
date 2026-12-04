@@ -1,0 +1,12 @@
+# Run from CRISPR_comparison with the two repositories in the same directory.
+comparisons:
+  ag1_example:
+    pred:
+      AG1: ../sequence-model-benchmarking/results/example/ag1_gradient_predictions.tsv
+    expt: ../sequence-model-benchmarking/resources/example/crispri/crispri_k562_benchmark_v1/k562_crispri_benchmark.tsv.gz
+    gene_universe: resources/genome_annotations/CollapsedGeneBounds.hg38.bed
+    tss_universe: resources/genome_annotations/CollapsedGeneBounds.hg38.TSS500bp.bed
+    pred_config: ../sequence-model-benchmarking/resources/example/crispri/ag1_gradient_pred_config.tsv
+    expressed_genes: resources/genomic_features/K562_expressed_genes.tsv
+    dist_bins_kb: [0, 20, 100, 2500]
+    filter_pred_tss: false

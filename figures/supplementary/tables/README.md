@@ -5,31 +5,17 @@ independent of supplementary figure numbering.
 
 | Table | Title | Rows | Downloads |
 |---|---|---:|---|
-| S1 | Software used for prediction and analysis | 78 | [XLSX](Table_S1_software.xlsx), [TSV](Table_S1_software.tsv) |
-| S2 | Reference datasets and experimental sources | 48 | [XLSX](Table_S2_data_sources.xlsx), [TSV](Table_S2_data_sources.tsv) |
+| S1 | Software used for prediction and analysis | 80 | [XLSX](Table_S1_software.xlsx), [TSV](Table_S1_software.tsv) |
+| S2 | Reference datasets and experimental sources | 50 | [XLSX](Table_S2_data_sources.xlsx), [TSV](Table_S2_data_sources.tsv) |
 | S3 | DNA sequence model inference tracks and output metadata | 117 | [XLSX](Table_S3_inference_tracks.xlsx), [TSV](Table_S3_inference_tracks.tsv) |
 | S4 | Pairwise AUPRC comparisons and score correlations in K562 | 220 | [XLSX](Table_S4_K562_pairwise_AUPRC.xlsx), [TSV](Table_S4_K562_pairwise_AUPRC.tsv) |
 | S5 | Pairwise AUPRC comparisons and score correlations in held-out cell types | 36 | [XLSX](Table_S5_heldout_pairwise_AUPRC.xlsx), [TSV](Table_S5_heldout_pairwise_AUPRC.tsv) |
 
-The retired Atlas table is preserved as
-[old_Table_S3_Atlas_tracks.xlsx](old_Table_S3_Atlas_tracks.xlsx) and
-[TSV](old_Table_S3_Atlas_tracks.tsv), with 42 rows. Its historical references
-do not describe the active manuscript. Atlas-only software and dataset D28
-are excluded from active S1/S2; their rows remain in the manifest.
-Dataset IDs are stable, so S2 has gaps in its numbering.
+S1 gives the software versions and public code revisions. The AlphaGenome exon-index patch and the implementation of Lin's concordance correlation coefficient are linked in the table.
 
-The tables include corrected SWAP-seq design-group/replicate weighting,
-exact reporter MPRA inserts, inward-facing human CTCF cassettes and
-promoter-associated RNA masks. S3 includes mouse contact track 3 and CTCF
-ChIP track 96. Human contact in Figure 2n and selected S4b uses
-`mean(exp(condition log pixels)) / mean(exp(control log pixels))`.
-Car2 Figure 2l retains `exp(mean(condition log pixels) - mean(control log pixels))`.
-The natural-log convention is inferred from the stated Orca preprocessing
-protocol. S4c contains the human RNA comparison.
+S2 gives source accessions and filenames relative to the root of the [study archive](https://doi.org/10.5281/zenodo.24738764). The availability column distinguishes original inputs from deposited derivatives. The dataset IDs retain their original numbering. Use the five files linked above for the preprint. The December 2 archive includes earlier S1-S3 files with author-side paths and a superseded deposit identifier in S2.
 
-Software versions describe retained production records. AG2 uses the hosted API with client 2.0.0 and model ALL_FOLDS. S3 records API conditions, track names and observed/imputed status; API response columns are not global track indices. Frozen source hashes are in `provenance/ag2_sources.json`. The ES-E14 Car2 contact track is imputed.
-
-Table S2 identifies study inputs in the [published data archive](https://doi.org/10.5281/zenodo.24738764). Paths in its correspondence evidence are relative to the archive root. The archive includes an earlier copy of Table S2. Use the workbook or TSV linked above with the preprint.
+S3 lists one row per model track and strand. For AG1, indices are zero-based within each species and head. For Cerberus, Borzoi and Enformer they refer to the model's output targets. AG2 uses named tracks with the ALL_FOLDS model and API client 2.0.0. An empty track index indicates selection by name. The source column gives file or experiment accessions for local models and observed or imputed status for API tracks. A blank means the release metadata supply no individual accession. WTC11 is also called GM25256. Cerberus RNA track categories distinguish gradient and permutation inputs. For WTC11, tracks 3878/3879 contributed to both methods, and 4141/4142 contributed to gradients. See the [track selection and model-specific signal transforms](../../../docs/scoring.md) and [sequence-edit readouts](../../../docs/benchmarks/sequence_edits.md).
 
 ## Pairwise statistics
 
@@ -52,12 +38,9 @@ Pearson r and Spearman rho are unweighted correlations of the same predictor
 scores, reported for all links and for CRISPRi-positive links in each group.
 Spearman uses average ranks for ties. Figure 2b uses its own 9,053-link cohort.
 
-## Provenance and maintenance
+## Regenerate the tables
 
-The [manifest](manifest.json) records current hashes, historical source hashes
-and retired Atlas rows. Its original manuscript hash records v17.
-`reviewed_against` gives the December 4 preprint draft and its checksum.
-The [validation record](validation.json) describes the table checks.
+The [manifest](manifest.json) gives file checksums and dimensions. Excel stores numeric estimates and counts as numbers and preserves accessions and formatted P values as text.
 
 Edit active TSVs, then regenerate workbooks and output hashes:
 
@@ -82,8 +65,3 @@ Replace `--results results` with the configured output directory if different.
 The exporter uses recomputed 10,000-draw outputs, and the builder verifies its
 input hashes before exporting TSV and XLSX. `--check` compares numeric cells
 within `1e-12` for serialization differences and other cells exactly.
-The 2026-11-20 common-predictor bootstrap is retained under `provenance/`.
-
-Worksheet cells are text to preserve identifiers and numerical representations.
-The exporter checks the retired Atlas workbook without rewriting it.
-The paper targets do not replace these curated metadata tables.

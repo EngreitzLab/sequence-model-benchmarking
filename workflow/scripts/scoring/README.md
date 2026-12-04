@@ -4,8 +4,7 @@ This directory owns CRISPRi pair preparation, AlphaGenome permutation/RNA-gradie
 scoring, eight-checkpoint Cerberus scoring, AlphaGenome 2 (hosted API) cohort
 scoring and generic explicit-sequence forward inference. These outputs support Figures 1/S1, Figure 2b/c/S2a and assay-specific
 MPRA/CTCF analyses. [Scoring definitions](../../../docs/scoring.md) specify the
-estimators; [the review](../../../docs/reviews/ctcf_scoring.md) records validation
-and historical provenance limits.
+estimators.
 
 ## Contracts
 
@@ -76,7 +75,7 @@ dry-run examples above.
 
 CPU tests use analytic stub models to check reductions, gradients and geometry;
 AG2 tests use a fake client and fake keys, and make no API call; live calls
-were checked on subsets ([review](../../../docs/reviews/ag2_parity_20261204.md)).
+were checked on subsets ([review](../../../docs/inference_validation.md)).
 `verify_saved_outputs.py` is an author-only comparison against frozen research
 inputs, windows, eligibility, categories and shuffles; its source map is not a
 publication or inference dependency. Frozen source/checkpoint hashes are in
@@ -84,7 +83,7 @@ publication or inference dependency. Frozen source/checkpoint hashes are in
 under `workflow/envs/patches/`.
 
 AG1 and Cerberus GPU parity was checked on subsets of the released scores
-([GPU parity](../../../docs/reviews/gpu_parity_20261202.md)). Inspected AG/Baskerville revisions and
+([GPU parity](../../../docs/inference_validation.md)). Inspected AG/Baskerville revisions and
 matching preparation hashes do not prove every historical runtime version.
 Changing tracks, masks, checkpoints, shuffle order or precision requires a new
 score release and downstream comparisons. Preserve the legacy sequential RNG

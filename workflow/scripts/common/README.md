@@ -28,6 +28,4 @@ From the repository root, in the analysis environment:
 python -m pytest tests/common tests/crispri/test_auprc.py -q
 ```
 
-The vendor checksum checks passed locally. Full analysis checks and the
-remaining environment/inference limits are in
-[the integration review](../../../docs/reviews/integration.md).
+Full analysis checks are described in the [reproduction guide](../../../docs/reproduction.md).

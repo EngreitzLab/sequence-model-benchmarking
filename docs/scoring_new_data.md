@@ -5,9 +5,7 @@ manuscript's scoring methods. The manuscript settings in
 `config/scoring/runs.yaml` are a fixed preset. A user cohort runs the same
 scorers with its own pairs, its own AlphaGenome ontology, its own Cerberus
 RNA biosample and, for AlphaGenome 2, its own reference condition or
-conditioning cells. Outputs are pair-level score tables. Benchmarking new scores
-against CRISPRi labels (AUPRC) belongs to the separate
-[CRISPR_comparison](https://github.com/EngreitzLab/CRISPR_comparison) workflow.
+conditioning cells. Outputs are pair-level score tables. The [worked CRISPR_comparison example](#benchmark-scores-against-crispri) connects AG1 gradients to experimental labels.
 Sequence edits use the same cohort file under `edit_cohorts`
 ([scoring new sequence edits](scoring_new_edits.md)).
 
@@ -16,6 +14,18 @@ Sequence edits use the same cohort file under `edit_cohorts`
 | AlphaGenome (AG1) | `ag1_permutation`, `ag1_gradient` | Available |
 | Cerberus | `cerberus_permutation`, `cerberus_gradient` | Available ([Cerberus](#cerberus)) |
 | AlphaGenome 2 (hosted API) | `ag2_permutation`, `ag2_gradient` | Available ([AlphaGenome 2](#alphagenome-2)); needs your own API key |
+
+## Quick start
+
+Copy the K562 [cohort example](#cohort-file) into the two named configuration files and unpack the published reference annotation and track metadata. Run the first command on CPU. Inspect the track selection before starting inference with the required model weights or API credentials.
+
+```bash
+snakemake -s workflow/Snakefile -c1 scoring_prepare_cohorts
+snakemake -s workflow/Snakefile -n inference_cohorts
+snakemake -s workflow/Snakefile -c1 inference_cohorts
+```
+
+Scores are under `results/predictions/scoring/cohorts/<name>/`. The [worked benchmark](#benchmark-scores-against-crispri) can run with the included K562 scores.
 
 ## Inputs
 
@@ -183,7 +193,43 @@ rows alone changes the denominator and can change AUPRC. For the paper's
 held-out estimand, supply the experimental case weights for both classes.
 See the [cohort and estimator definitions](benchmarks/crispri.md#cohorts-and-estimators).
 
+## Benchmark scores against CRISPRi
+
+This example reads the included AG1 gradients for 423 K562 links. The experimental input keeps all 423 links. From the root of this repository, export the eligible predictions in the column format used by CRISPR_comparison. To use your AG1 gradients, set `source` to your cohort's `alphagenome/gradient/scores.tsv` and update the experimental table in the comparison configuration.
+
+```bash
+python - <<'PYTHON'
+from pathlib import Path
+import pandas as pd
+
+source = "resources/example/crispri/alphagenome_crispri_k562_scores_v1/rna_gradient_dual_window_1mb.tsv.gz"
+scores = pd.read_csv(source, sep="\t")
+eligible = scores["is_within_context"] & scores["normalized_score"].notna()
+if "failure_reason" in scores:
+    eligible &= scores["failure_reason"].eq("scored")
+scores["TargetGene"] = scores["measuredGeneSymbol"]
+fields = ["chr", "start", "end", "name", "TargetGene", "CellType", "normalized_score"]
+out = Path("results/example/ag1_gradient_predictions.tsv")
+out.parent.mkdir(parents=True, exist_ok=True)
+scores.loc[eligible, fields].to_csv(out, sep="\t", index=False)
+PYTHON
+```
+
+`TargetGene` must use the symbol in the experimental table. Twelve eligible example rows have a different GENCODE symbol for the same Ensembl gene. For input without `measuredGeneSymbol`, join the experimental symbol by the version-stripped Ensembl ID before exporting. Coordinates are GRCh38, zero-based and half-open. `CellType` must match the experimental table. The [predictor configuration](../resources/example/crispri/ag1_gradient_pred_config.tsv) names the score column, treats larger values as stronger predictions and assigns zero to unmatched experimental links. CRISPR_comparison matches by cell type, gene symbol and overlapping interval. This example uses the maximum when several intervals match and keeps predictions overlapping a TSS. Figure 1 uses exact link IDs and its own eligibility rules. Its held-out analysis additionally requires direct-effect weights for both classes.
+
+Place the [CRISPR_comparison repository](https://github.com/EngreitzLab/CRISPR_comparison/tree/50587422e6b11259ead6fbc6f867681c788f39b7) beside this repository. With its dependencies installed, run the named target inside CRISPR_comparison:
+
+```bash
+snakemake -s workflow/Snakefile --cores 1 --use-conda \
+  results/ag1_example/ag1_example_crispr_comparison.html \
+  --configfile ../sequence-model-benchmarking/resources/example/crispri/crispr_comparison.yaml
+```
+
+On the included example, the downstream report gives a K562 AG1 gradient AUPRC of 0.875476 in `performance_summary.txt`. The inputs contain 423 tested links and 417 eligible gradient predictions.
+
 ## Validation
+
+GPU comparisons covered the AG1 and Cerberus manuscript routes. CPU tests cover preparation of user-defined cohorts. AG2 also has live API comparisons on selected cohorts. [Validation results](inference_validation.md)
 
 | Checked | Not checked |
 |---|---|
@@ -541,7 +587,7 @@ permutation calls per second over 16 nodes with four keys; each pair costs 11
 ### Manuscript settings
 
 The deposited `alphagenome2_crispri_scores_v1` tables came from the research
-Task 15 runs (RNA-gradient 2026-11-18, permutation 2026-11-20). Their settings
+published AG2 runs (RNA-gradient 2026-11-18, permutation 2026-11-20). Their settings
 are the `alphagenome2` presets of `config/scoring/runs.yaml`:
 
 | Preset | Condition | `proxy_rna` permutation track |
@@ -573,23 +619,23 @@ selection, and no server checkpoint checksum was supplied. A change after
 2026-12-01 shifted single calls by about 0.1%, which moved K562 permutation
 `mean_lfc` by a median 1.8e-3, close to a typical score, while gradient scores
 moved by at most 2.6%. The research code gives the same values as this
-repository on the same day ([review](reviews/ag2_parity_20261204.md)).
+repository on the same day ([review](inference_validation.md)).
 
 ### Validation and limits
 
 | Checked | Result |
 |---|---|
-| Plan against the research Task 15 build, all 9,710 scoreable K562 and 2,284 held-out pairs | Identical failure reasons, windows, window SHA-256 (held-out), exon unions, seeds and all alternate hashes |
-| Reducer on the research Task 15 calls against the deposited permutation scores | All 10,356 K562 and 2,460 held-out rows; scores agree within 1.8e-15 |
-| Plan and reducer against the research Task 16 teloHCASMC run (local test) | Identical call manifests for the four call sets; scores of all five arms agree within 1e-12 |
+| Plan against the original manuscript inputs, all 9,710 scoreable K562 and 2,284 held-out pairs | Identical failure reasons, windows, window SHA-256 (held-out), exon unions, seeds and all alternate hashes |
+| Reducer on the saved manuscript calls against the deposited permutation scores | All 10,356 K562 and 2,460 held-out rows; scores agree within 1.8e-15 |
+| Plan and reducer against the original teloHCASMC run (local test) | Identical call manifests for the four call sets; scores of all five arms agree within 1e-12 |
 | Gradient eligibility and normalization against the deposit (fixture) | Equal on the fixture pairs |
 | Request construction, reductions, key handling, concurrency, retries, stall and resume | Fake-client CPU tests (`tests/scoring/test_ag2_*.py`) |
-| Live calls through the cohort rules on 2026-12-04: 51 K562 gradient genes, the first 50 K562 permutation window groups and 4 teloHCASMC pairs in all five arms ([review](reviews/ag2_parity_20261204.md)) | Requests, windows, shuffles, tracks and conditioning cells exact; per-call values within 0.7% above a near-zero floor and gradient scores within 2.6% of the research runs; permutation `mean_lfc` differs by up to 5.4e-3 (median 1.8e-3 on K562) because the hosted model changed after 2026-12-01; resume repeats no committed call. Run the same day, the research code and this repository give bit-identical K562 permutation, gradient and sequence-edit values |
+| Live calls through the cohort rules on 2026-12-04: 51 K562 gradient genes, the first 50 K562 permutation window groups and 4 teloHCASMC pairs in all five arms ([review](inference_validation.md)) | Requests, windows, shuffles, tracks and conditioning cells exact; per-call values within 0.7% above a near-zero floor and gradient scores within 2.6% of the research runs; permutation `mean_lfc` differs by up to 5.4e-3 (median 1.8e-3 on K562) because the hosted model changed after 2026-12-01; resume repeats no committed call. Run the same day, the research code and this repository give bit-identical K562 permutation, gradient and sequence-edit values |
 
 Not checked: live calls beyond the review subsets, including sharded
 permutation; gradient arrays against the research runs, which stored no gradients; `predict_variant` on windows that
 cross a chromosome end (no research run had one); conditioned arms on cohorts
-outside Task 16. The research conditioning sets built from Ensembl-indexed
+outside the tested teloHCASMC cohort. The research conditioning sets built from Ensembl-indexed
 matrices kept valid IDs absent from GENCODE v46 (26 of 20,048 genes for the
 WTC11 days, 230 of 62,710 for teloHCASMC; at most 0.05% of UMIs); this
 preparation maps every gene to v46, so such genes are dropped.

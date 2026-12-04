@@ -3,7 +3,7 @@
 | Route | Specification | Status |
 |---|---|---|
 | Statistics, figures and author-side staging | `analysis.yaml` | Versions inspected locally; fresh solve untested |
-| AlphaGenome inference | `inference.yaml` | Record/template; CUDA resolution untested; GPU parity checked in the existing research environment ([review](../../docs/reviews/gpu_parity_20261202.md)) |
+| AlphaGenome inference | `inference.yaml` | Record/template; CUDA resolution untested; GPU parity checked in the existing research environment ([review](../../docs/inference_validation.md)) |
 | PyTorch Cerberus inference | `cerberus.md` | Record of the validated Apptainer image and venv (torch 2.11.0+cu128); fresh build untested |
 | AlphaGenome 2 API calls and conditioning preparation | `alphagenome2.yaml` | Direct packages of the research AG2 environment (alphagenome 2.0.0); fresh solve untested |
 | Borzoi sequence-edit profiles | `requirements-borzoi.txt` | Direct requirements extracted from the archived Borzoi freeze; fresh environment untested |

@@ -2,9 +2,7 @@
 
 These scripts generate Figure 2j-n and S4a-c and AG2 S5m-q.
 [The benchmark](../../../docs/benchmarks/ctcf.md) defines readouts, baselines,
-coordinate conventions and simulation units;
-[the review](../../../docs/reviews/ctcf_scoring.md) records source selection,
-checks and scientific ambiguities. The Figure 2j architecture cartoon is an asset.
+coordinate conventions and simulation units. The Figure 2j architecture cartoon is an asset.
 
 ## Inputs and outputs
 

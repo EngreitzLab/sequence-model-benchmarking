@@ -221,8 +221,7 @@ def publish_figure1(args):
         raise ValueError("Expected 55 pairs per K562 group and 36 held-out pairs")
     manifest_path = args.tables_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    lineage = dict(analysis=os.path.relpath(analysis, args.tables_dir),
-                   manifest_sha256=digest(figure_manifest), inputs=inputs,
+    lineage = dict(manifest_sha256=digest(figure_manifest), inputs=inputs,
                    script_sha256=digest(script), bootstrap=metadata["bootstrap"],
                    adjustment="Published Figure 1 families; remaining pairs adjusted by BH within cohort and group")
     for table, filename, cohort, _, _ in TABLES:

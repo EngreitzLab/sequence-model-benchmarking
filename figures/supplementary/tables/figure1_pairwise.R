@@ -6,7 +6,7 @@ model_labels <- c(
   ag_rna_gradient_dual="AlphaGenome RNA-gradient", ag_permutation_midpoint="AlphaGenome permutation",
   cerberus_rna_gradient="Cerberus RNA-gradient", cerberus_permutation="Cerberus permutation",
   re2g_extended="ENCODE-rE2G Extended", re2g_dnase="ENCODE-rE2G DNase",
-  abc_extended="ABC Extended", abc_dnase="ABC DNase", distance_to_tss="Distance to TSS"
+  abc_extended="ABC (A = DNase x H3K27ac, C = ENCODE Hi-C)", abc_dnase="ABC (A = DNase, C = Average Hi-C)", distance_to_tss="Distance to TSS"
 )
 group_labels <- c(all="All distances", "0_20kb"="0-20 kb", "20_100kb"="20-100 kb",
                   "100kb_plus"="At least 100 kb")

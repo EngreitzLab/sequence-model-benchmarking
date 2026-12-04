@@ -61,7 +61,7 @@ the human head built by `build_cerberus_track_table.py` (provenance in
 
 The AG2 requests, arms and post-call steps are specified in
 [scoring new data](scoring_new_data.md#alphagenome-2). The deposited AG2 scores
-(`alphagenome2_crispri_scores_v1`) are frozen research Task 15 outputs; their
+(`alphagenome2_crispri_scores_v1`) are the deposited manuscript predictions; their
 settings are the `alphagenome2` presets of `config/scoring/runs.yaml`, which a
 user cohort can repeat with its own API key. No AG2 call is part of a
 manuscript route.
@@ -86,7 +86,7 @@ Use a scheduler profile or allocation suitable for each GPU route. Rule
 resources describe 64 GB host memory and four hours; full 1 Mb AG gradients
 require the historically validated H200 class. On H200 subsets, these
 adapters reproduced the released scores within float32/bf16 rounding
-([GPU parity](reviews/gpu_parity_20261202.md)); H100 and the user cohort
+([GPU parity](inference_validation.md)); H100 and the user cohort
 routes are untested. The environment specifications record existing
 versions; fresh installation has not been tested.
 
@@ -114,8 +114,7 @@ CPU stub models check reductions against independent analytic calculations.
 windows, eligibility, category selection and frozen shuffles. Its source map
 requires the research workspace and is never used by paper or inference
 rules. CPU geometry checks cannot establish numerical network parity; the
-GPU subset comparison is in [GPU parity](reviews/gpu_parity_20261202.md). Historical comparison reports
-are indexed under [release maintenance](maintenance.md).
+GPU subset comparison is in [GPU parity](inference_validation.md).
 
 ## Regeneration boundaries
 

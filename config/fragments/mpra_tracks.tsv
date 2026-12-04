@@ -1,4 +1,4 @@
 model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
-alphagenome_forward_mpra_reporter	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	UNRESOLVED (ENCODE track metadata in track_metadata_human.parquet sha256 ca3aa278a0b8)		Figure 2e-i; S3b-i
-alphagenome_forward_mpra_ingenome	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	UNRESOLVED (same metadata)		S3b; S3j-q
-alphagenome2_forward_mpra_reporter	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	EFO:0002067_polyA plus RNA-seq-encode-paired-ended		S5e-l
+alphagenome_forward_mpra_reporter	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	Not supplied in model metadata		Figure 2e-i; S3b-i
+alphagenome_forward_mpra_ingenome	human	rna_seq	571	polyA plus RNA-seq	K562 (EFO:0002067)	.	Not supplied in model metadata		S3b; S3j-q
+alphagenome2_forward_mpra_reporter	human	rna_seq	EFO:0002067_polyA plus RNA-seq-encode-paired-ended	polyA plus RNA-seq	K562 (EFO:0002067)	.	EFO:0002067_polyA plus RNA-seq-encode-paired-ended		S5e-l

@@ -1,11 +1,11 @@
 model_id	species	head	track_index	assay	biosample	strand	accession	proxy_for	used_in
-ag_sequence_edits	human	cage	148	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-ag_sequence_edits	human	cage	421	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-cerberus_sequence_edits	human	human	1222	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-cerberus_sequence_edits	human	human	1223	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-borzoi_sequence_edits	human	human	86	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-borzoi_sequence_edits	human	human	87	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-enformer_sequence_edits	human	human	4718	cage	THP-1	summed strands	UNRESOLVED		Figure1e-h
-ag_sequence_edits	human	rna_seq	41	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h
-cerberus_sequence_edits	human	human	3319	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h
-borzoi_sequence_edits	human	human	6292	rna	CD14 monocyte (proxy for THP-1)	+	UNRESOLVED	THP-1	Figure1e-h
+ag_sequence_edits	human	cage	148	cage	THP-1	summed strands	Not supplied in model metadata		Figure1f,h,i
+ag_sequence_edits	human	cage	421	cage	THP-1	summed strands	Not supplied in model metadata		Figure1f,h,i
+cerberus_sequence_edits	human	human	1222	cage	THP-1	summed strands	CNhs10724		Figure1e,h,i
+cerberus_sequence_edits	human	human	1223	cage	THP-1	summed strands	CNhs10724		Figure1e,h,i
+borzoi_sequence_edits	human	human	86	cage	THP-1	summed strands	CNhs10724		Figure1h,i
+borzoi_sequence_edits	human	human	87	cage	THP-1	summed strands	CNhs10724		Figure1h,i
+enformer_sequence_edits	human	human	4718	cage	THP-1	summed strands	CNhs10724		Figure1h,i
+ag_sequence_edits	human	rna_seq	41	rna	CD14 monocyte (proxy for THP-1)	+	Not supplied in model metadata	THP-1	Figure1h,i
+cerberus_sequence_edits	human	human	3319	rna	CD14 monocyte (proxy for THP-1)	+	ENCFF023YXV | ENCSR000CUC	THP-1	Figure1h,i
+borzoi_sequence_edits	human	human	6292	rna	CD14 monocyte (proxy for THP-1)	+	ENCFF023YXV | ENCSR000CUC	THP-1	Figure1h,i

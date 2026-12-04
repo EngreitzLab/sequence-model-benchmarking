@@ -4,8 +4,6 @@ These scripts generate Figure 1e-i from Variant-EFFECTS and SWAP-seq PPIF
 perturbations. Definitions, tracks and aggregation are in
 [the benchmark](../../../docs/benchmarks/sequence_edits.md) and
 [sequence_edits.yaml](../../../config/benchmarks/sequence_edits.yaml).
-[The review](../../../docs/reviews/crispri_sequence.md) records exact tested
-commands, source mappings and unresolved manuscript wording.
 
 ## Inputs and outputs
 
@@ -55,7 +53,7 @@ Optional rules start `inference_sequence_edits_` and never feed publication
 targets. Configure references and per-model checkpoints, params and interpreters
 in `config/local.yaml` as described in the benchmark. The AG1 and Cerberus
 profile routes reproduced the released member sums on GPU for six constructs
-([GPU parity](../../../docs/reviews/gpu_parity_20261202.md)); Borzoi and
+([GPU parity](../../../docs/inference_validation.md)); Borzoi and
 Enformer are untested on GPU. CPU mock tests establish runner/reduction
 contracts, not network predictions.
 Matching sequence/source hashes does not prove an unrecorded historical runtime

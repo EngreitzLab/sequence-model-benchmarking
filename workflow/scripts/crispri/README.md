@@ -2,8 +2,7 @@
 
 These scripts generate Figure 1b-d, S1c-h, Figure 2b/c and S2a from released
 pair-level observations, predictions and feature tables. Scientific definitions
-and source selection are in [the benchmark](../../../docs/benchmarks/crispri.md)
-and [the review](../../../docs/reviews/crispri_sequence.md). The Figure 1a and
+and source selection are in [the benchmark](../../../docs/benchmarks/crispri.md). The Figure 1a and
 S1a/b cartoons are figure assets rather than numerical analyses.
 
 ## Inputs and outputs

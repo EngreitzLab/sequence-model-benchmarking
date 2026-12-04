@@ -1,6 +1,6 @@
 # Release maintenance
 
-These instructions maintain the v22 release inputs and figure records.
+These instructions maintain the release inputs and figure records.
 Readers importing the deposited package should use [reproduction](reproduction.md).
 Author-side staging requires the analysis environment and access to the original
 research workspace; it does not run model inference.
@@ -50,37 +50,6 @@ S1-S5 artwork. The [supplementary tables](../figures/supplementary/tables/README
 include manuscript provenance and source/output manifests. Reference exports
 are snapshots for inspection; generated figures
 are written separately under `results/figures/`.
-
-The [review archive](reviews/README.md) retains the implementation reviews and
-execution records. Their dates, task boundaries and manuscript versions are
-historical. Current instructions and scientific limitations belong in the
-reproduction and benchmark guides.
-
-Before a paper release, reconcile the manuscript with the implemented cohort
-and aggregation definitions, assign public artifact URLs, and complete the
-paper/software citation metadata and repository license. Preserve upstream
-license notices. Do not substitute an inferred DOI or accession for missing
-metadata.
-
-## Manuscript reconciliation
-
-The [v22 audit](reviews/v22_repository_audit_20261201.md) records the December 1
-manuscript review. Current calculation definitions include:
-
-| Location | Implemented definition |
-|---|---|
-| Figure 1b-d and S1c/d | All 10,356 K562 links (471 positives), eleven predictors; all 2,460 held-out links (72 positives), nine predictors. Predictor-specific ineligible scores receive zero; eligibility and imputation flags are retained |
-| Figure 2b/c and S2a | Separate cohorts: 9,053/433, 9,055/434 and 9,090/439 links/positives. Figure 2c uses rE2G DNase; S2a uses Extended and includes experimental-label separation |
-| Figure 1e-i | CAGE scatterplots for Cerberus, AG1 and AG2; nine-readout CCC comparisons on 324 edits. SWAP-seq preserves percent-space design/replicate weighting |
-| S3 caption | Each reconstruction d-i uses 5,592 pairs; observed reconstructions are d-f. S3n has 325 mean-basal estimates; S3o has 3,419 host-specific values |
-| Figure 2n and S4b | AG1 human contact is float64 `mean(exp(condition pixels))/mean(exp(matched baseline pixels))`, followed by across-locus mean and SEM. Car2 retains geometric ratios |
-| S4a-c | Standard composition: Car2 CTCF ChIP in a, human contact in b and human RNA in c. RNA uses GENCODE v46 exons from transcripts starting within 500 bp of the nominated promoter |
-| S5a-q | AG1/AG2 agreement a-d; AG2 MPRA e-l; AG2 CTCF m-q. AG2 contact pixels are already linear O/E. Car2 uses imputed ES-E14 rather than AG1's mESC track |
-| Supplementary table list | S3 contains inference tracks; S4 and S5 contain K562 and held-out pairwise statistics |
-
-These notes do not modify the manuscript. Earlier implementation reviews retain
-their historical cohorts and panel numbering; use the benchmark guides for
-current definitions.
 
 ## Published data release
 

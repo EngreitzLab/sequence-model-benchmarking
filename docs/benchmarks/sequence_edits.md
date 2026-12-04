@@ -23,7 +23,7 @@ contains the observations and member sums used for the paper statistics.
 |---|---|---|
 | Variant-EFFECTS mmc4.xlsx Table S3, IGVF records and prepared alleles | `sequence_edits_observations_v1` | 222 distinct edits: 83 promoter substitutions, 41 promoter insertions, 98 enhancer substitutions; 219 Table S3 effects + 3 IGVF effects |
 | SWAP-seq media-3/4/8 source extracts and verified alleles | `sequence_edits_observations_v1` | 109 edit effects, barcode-by-replicate measurements, distances/categories, 464 designed cassette constructs and junction checks |
-| Task12 option_b and unified_thp1 member sums | `sequence_edits_predictions_v1/member_sums.tsv.gz` | Ref/alt masked sums per construct, checkpoint, orientation and readout; hg38 zero shift |
+| PPIF RNA and THP-1 CAGE member sums | `sequence_edits_predictions_v1/member_sums.tsv.gz` | Ref/alt masked sums per construct, checkpoint, orientation and readout; hg38 zero shift |
 | Frozen preparation/inference manifests and association records | `sequence_edits_predictions_v1` | Geometry, transforms, tracks, sequence hashes and eligibility |
 | Selected saved native profiles | `sequence_edits_profile_crops_v1` | Small native-bin crops with all checkpoint/orientation members for representative constructs |
 | Corrected 2026-11-10 edit-level analysis | Frozen `figures/figure_1/source_data/1e*-1i*` | Comparison references; never starting numerical inputs |
@@ -156,7 +156,7 @@ comparisons). Native-profile resume/reduction tests use a clearly identified
 CPU mock backend; they do not validate model predictions. Resume signatures
 hash checkpoint contents (all SavedModel files for Enformer), params and
 backend code. Reduction requires the bound manifest SHA and writes a SHA256
-audit for every consumed profile. The AG1 and Cerberus adapters reproduced the released member sums on GPU for three constructs per study ([GPU parity](../reviews/gpu_parity_20261202.md)); Borzoi and Enformer remain untested on GPU. Cerberus, Borzoi and
+audit for every consumed profile. The AG1 and Cerberus adapters reproduced the released member sums on GPU for three constructs per study ([GPU parity](../inference_validation.md)); Borzoi and Enformer remain untested on GPU. Cerberus, Borzoi and
 Enformer require their compatible model libraries and checkpoints; source
 implementation revisions not recorded in saved metadata remain unresolved.
 
@@ -186,13 +186,13 @@ rescoring. Package import copies AG2 records byte for byte.
 `inference_sequence_edits_ag2_{prepare,calls,reduce}` repeat this run through
 the hosted API with your own key: AG2 manifests on the AG1 inputs with the
 deposited request tracks, one `ag2_profiles.py` job per condition label
-(`thp1`, `cd14`) and the Task 15 reduction to `member_sums.parquet`. Reducing
+(`thp1`, `cd14`) and the manuscript reduction to `member_sums.parquet`. Reducing
 all 2,892 saved research profiles with this code reproduces both deposited
 member-sum tables bitwise. Live calls for 3 Variant-EFFECTS and 3 SWAP-seq
 constructs on 2026-12-04 had the research sequence IDs and tracks, and member
 sums within 1.5% of the deposit except one SWAP-seq CAGE sum at 3.4%, after a
 hosted-model change; the research code run the same day gave bit-identical
-profiles ([review](../reviews/ag2_parity_20261204.md)). These rules
+profiles ([review](../inference_validation.md)). These rules
 never feed publication targets.
 Sequence edits at other loci use the RNA readout only:
 [scoring new sequence edits](../scoring_new_edits.md).
