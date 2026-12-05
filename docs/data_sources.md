@@ -30,8 +30,8 @@ The [supplementary index](../figures/supplementary/README.md) records the curren
 S1-S5 source selections. S4 uses the current standard three-panel assembly;
 S5 contains AG2 comparisons.
 
-The repository license and final citation metadata remain pending. Existing third-party license notices are retained;
-their terms are not replaced by a repository-wide license.
+Vendored third-party code and fonts keep their own license notices. Final
+citation metadata remain pending.
 
 ## Deposit contents and limits
 

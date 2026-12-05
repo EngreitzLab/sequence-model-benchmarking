@@ -86,7 +86,7 @@ python workflow/scripts/release/import_zenodo.py \
 ```
 
 Before releasing the preprint, reconcile the remaining manuscript references, refresh or
-document the deposit's older code snapshot, and confirm software citation and
-license metadata. Keep manuscript, software and data identifiers distinct.
+document the deposit's older code snapshot, and confirm software citation
+metadata. Keep manuscript, software and data identifiers distinct.
 Preserve upstream license notices and complete original-study accessions in
 registry source fragments; merge and verify the registries after changes.
