@@ -30,8 +30,9 @@ The [supplementary index](../figures/supplementary/README.md) records the curren
 S1-S5 source selections. S4 uses the current standard three-panel assembly;
 S5 contains AG2 comparisons.
 
-Vendored third-party code and fonts keep their own license notices. Final
-citation metadata remain pending.
+The repository code is released under the [MIT License](../LICENSE). Vendored
+third-party code and fonts keep their own license notices. Final citation
+metadata remain pending.
 
 ## Deposit contents and limits
 
