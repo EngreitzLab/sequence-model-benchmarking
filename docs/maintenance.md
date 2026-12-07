@@ -85,8 +85,6 @@ python workflow/scripts/release/import_zenodo.py \
   --package results/downloads/AG_benchmarking_data_v1 --output resources/data
 ```
 
-Before releasing the preprint, reconcile the remaining manuscript references, refresh or
-document the deposit's older code snapshot, and confirm software citation
-metadata. Keep manuscript, software and data identifiers distinct.
+Keep manuscript, software and data identifiers distinct.
 Preserve upstream license notices and complete original-study accessions in
 registry source fragments; merge and verify the registries after changes.

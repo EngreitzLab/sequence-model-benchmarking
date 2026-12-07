@@ -23,7 +23,7 @@ path and size. The released package is imported separately with
 | Held-out AlphaGenome scores | `alphagenome_crispri_heldout_scores_v1` | Raw pooled gradient and per-track permutation scores |
 | AlphaGenome 2 predictions | `alphagenome2_crispri_scores_v1` | Single TSS-centered gradient and midpoint permutation; scored status and context flags retained |
 | Cerberus predictions | `cerberus_crispri_scores_v1` | Gradient/permutation for primary_K562 and four heldout cell types; checkpoint counts |
-| Secondary benchmark r8_mainline_ag/r5_heldout and comparator sources | `crispri_comparator_scores_v1` | Comparator matrices, K562 ABC candidates, Extended LOCOCV CRISPRi predictions |
+| ENCODE-rE2G, ABC and distance comparators for K562 and held-out cells | `crispri_comparator_scores_v1` | Comparator matrices, K562 ABC candidates, Extended LOCOCV CRISPRi predictions |
 | K562 feature tables | `crispri_k562_feature_table_v1` | Per-link DNase and Extended features; no new feature inference |
 
 Downstream scripts read release artifacts and repository references only.

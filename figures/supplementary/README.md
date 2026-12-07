@@ -14,9 +14,9 @@ viewed without installing software or downloading the paper inputs.
 
 ## Source selection
 
-Source paths below are relative to the research
-`sp_analysis/sp_AlphaGenome/figures/supplementary/` directory. They identify
-provenance; reproduction uses the files in this repository and released artifacts.
+Source paths below are relative to the authors' supplementary figure directory.
+They identify provenance; reproduction uses the files in this repository and
+released artifacts.
 
 | Figure | Selected source | Status |
 |---|---|---|
